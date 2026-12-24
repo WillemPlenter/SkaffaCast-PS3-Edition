@@ -1,4 +1,4 @@
-﻿SkaffaCast 1.4.1   |   Broncode voor Windows x64
+﻿SkaffaCast 1.5.0   |   Broncode voor Windows x64
 
 Uitpakken in een aparte map. Bouwen met de .NET Framework 4.8-compiler
 en WPF. Start in deze map vanuit PowerShell het volgende commando.
@@ -22,6 +22,18 @@ preferredAudio en preferredSubs bevatten de onafhankelijke voorkeuren.
 Taskbar.cs gebruikt de taakbalk-ID SkaffaWilly.SkaffaCast.PS3Edition en
 de pictogramgroep 32512 van de .NET Framework-compiler. Behoud /win32icon
 en de ingesloten SkaffaCast.ico bij een eigen build.
+
+Een release maken
+
+Gebruik een stabiele GitHub-release met tag vX.Y.Z die overeenkomt met de
+assemblyversie en de Windows-zip SkaffaCast-PS3-Edition-vX.Y.Z-Windows-x64.zip.
+Gebruik de map SkaffaCast PS3 Edition X.Y.Z in de zip. Neem daarin
+SkaffaCast.exe, ffmpeg.exe, ffprobe.exe, Read me.txt, Lees mij.txt,
+FFmpeg-info/GPL-3.txt en FFmpeg-info/README.txt op. De updater gebruikt
+de SHA-256-waarde van de GitHub-release en werkt alleen die zeven bestanden
+bij. De voorbeeldfilm blijft bij een bestaande installatie ongemoeid.
+De tests gebruiken een nagebootste GitHub-server en een tijdelijke instelling
+voor opstarten met Windows. Ze veranderen de Windows-aanmelding niet.
 
 Optionele lokale integratietest in een aparte werkmap
 Kopieer ook ffmpeg.exe en ffprobe.exe hierheen. De onderstaande opdrachten maken een

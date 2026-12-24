@@ -2,14 +2,34 @@
 Made By SkaffaWilly
 Mede ontwikkeld met OpenAI Codex.
 
-Versie 1.4.1   |   Windows 10 en 11 (64-bit)
+Versie 1.5.0   |   Windows 10 en 11 (64-bit)
 
-HET TAAKBALKPICTOGRAM IN VERSIE 1.4.1
+UPDATES EN OPSTARTEN MET WINDOWS
 
-Pak deze versie uit in een nieuwe map en start SkaffaCast.exe vanuit die map.
-Zie je nog een oud vastgemaakt pictogram, maak dat dan los van de taakbalk.
-Klik met rechts op de draaiende versie en kies ‘Aan de taakbalk vastmaken’.
-De app gebruikt de gekleurde S van SkaffaCast als Windows-pictogram.
+Gebruik je versie 1.4.1 of ouder? Sluit die versie en pak 1.5.0 eenmalig uit
+in een map waar je mag schrijven. Start SkaffaCast.exe vanuit die map.
+Je bibliotheek blijft in je Windows-profiel staan. Maak zo nodig het oude
+taakbalkpictogram los en maak de nieuwe app vast.
+
+Bij het openen kijkt SkaffaCast op GitHub of er een nieuwere stabiele versie
+is. De app stuurt je versienummer mee. Je bibliotheek en instellingen
+blijven op je pc. Je kunt de app ook zonder internet gebruiken. Via Updates
+kun je opnieuw controleren of een uitgestelde update alsnog installeren.
+
+Stop de server en wacht tot het zoeken naar sporen klaar is. Kies
+‘Installeren en herstarten’ om de Windows-zip te downloaden. SkaffaCast
+controleert de grootte en SHA-256-controlesom aan de hand van GitHub.
+Daarna vervangt de app de programmabestanden in dezelfde map en start
+opnieuw. Behoud de naam SkaffaCast.exe. Als de installatie mislukt probeert
+de app de vorige versie te herstellen. Je kunt ook een nieuw exemplaar
+downloaden op de volgende pagina.
+https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/latest
+
+Zet ‘SkaffaCast starten met Windows’ aan bij de eerste start
+of in Instellingen en kies Opslaan. Standaard staat de optie uit. Dit geldt
+alleen voor je huidige Windows-account. Pas na ‘Start server’ worden je
+bestanden gedeeld. Zet de optie uit voordat je de map verwijdert of
+verplaatst. Na verplaatsen kun je hem in de nieuwe map weer inschakelen.
 
 TAAL EN AUTOMATISCHE SPOORKEUZE
 

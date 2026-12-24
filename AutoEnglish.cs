@@ -23,6 +23,7 @@ internal partial class Interface {
         PreferenceLabels();B("Apply").Focus();
     }
     void AnswerEnglish(bool enabled){
+        if(!SaveStartup())return;
         bool audio=Find<CheckBox>("AutoAudio").IsChecked==true;
         var prefAudio=Preferred("AudioLang");var prefSubs=Preferred("SubLang");
         bool newAudio=prefAudio!=lib.PreferredAudio,newSubs=prefSubs!=lib.PreferredSubs;
@@ -125,6 +126,7 @@ internal partial class Interface {
                 }
             }
         }catch(Exception e){if(!closing)Message(L.T("errors")+" "+e.Message);}
+        finally{if(!closing&&updatesOpen)RefreshUpdates();}
     }
     void FlushScan(){
         if(!scanDirty)return;

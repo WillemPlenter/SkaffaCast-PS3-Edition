@@ -31,6 +31,7 @@ internal static class L {
         }
     }
     public static string Valid(string code){return Codes.Contains(code)?code:"en";}
+    public static string For(string code,string key){return data[key][Array.IndexOf(Codes,Valid(code))+1];}
     public static string T(string key){return data[key][column];}
     public static string F(string key,params object[] args){return String.Format(Culture,T(key),args);}
     public static void Set(string code,Window w){

@@ -237,6 +237,7 @@ internal partial class Checks {
         TestCaptions();
         TestAutoEnglish();
         TestPreferences();
+        TestUpdates();
     }
 }
 }

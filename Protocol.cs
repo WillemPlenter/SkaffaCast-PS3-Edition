@@ -52,7 +52,7 @@ internal class Catalog {
         return Xml(new XElement(D+"root",new XAttribute(XNamespace.Xmlns+"dlna",Dlna),Spec(D),new XElement(D+"URLBase",host),
             new XElement(D+"device",new XElement(D+"deviceType",Device),new XElement(D+"friendlyName","SkaffaCast PS3 Edition"),
                 new XElement(D+"manufacturer","SkaffaWilly"),new XElement(D+"modelDescription","DLNA Media Server"),
-                new XElement(D+"modelName","SkaffaCast PS3 Edition"),new XElement(D+"modelNumber","1.4.1"),new XElement(D+"serialNumber",uuid),
+                new XElement(D+"modelName","SkaffaCast PS3 Edition"),new XElement(D+"modelNumber","1.5.0"),new XElement(D+"serialNumber",uuid),
                 new XElement(D+"UDN","uuid:"+uuid),new XElement(Dlna+"X_DLNADOC","DMS-1.50"),
                 new XElement(D+"iconList",new XElement(D+"icon",new XElement(D+"mimetype","image/png"),new XElement(D+"width",120),new XElement(D+"height",120),new XElement(D+"depth",32),new XElement(D+"url","/icon.png"))),
                 new XElement(D+"serviceList",Service("ContentDirectory",CD,"content"),Service("ConnectionManager",CM,"connection")))));

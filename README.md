@@ -8,7 +8,7 @@ Stream movies and music from a Windows PC to a PlayStation 3 over your home netw
 
 **Made By SkaffaWilly** · Developed with assistance from **OpenAI Codex**.
 
-**[Download v1.4.1 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v1.4.1/SkaffaCast-PS3-Edition-v1.4.1-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.4.1) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
+**[Download v1.5.0 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v1.5.0/SkaffaCast-PS3-Edition-v1.5.0-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.5.0) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
 
 ![SkaffaCast library with the included test movie](docs/images/library.png)
 
@@ -21,6 +21,16 @@ Stream movies and music from a Windows PC to a PlayStation 3 over your home netw
 5. On the PS3 enable **Settings → Network Settings → Media Server Connection**. Open **Video → SkaffaCast PS3 Edition → Movies**. If the server is missing, choose **Search for Media Servers**.
 
 Keep the PC awake while streaming. By default, devices on the selected local subnet can read and copy shared media while the server is running. To restrict access to your console, enter its IPv4 address in **Settings**.
+
+## Updates and Windows startup
+
+**Moving from v1.4.1 or earlier?** Close SkaffaCast and extract [v1.5.0](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.5.0) into a writable folder once. Your library and preferences stay in your Windows profile.
+
+- **[Updates](docs/images/updates.png)** checks for a newer stable GitHub release each time SkaffaCast opens. The check runs in the background. You can also select **Check for updates** yourself. The app works offline.
+- **Install and restart** downloads the Windows ZIP, checks the file size and GitHub's SHA-256 digest, updates the application in the same folder and reopens it. Choose **Later** to keep using your current version. Stop the server and let track scans finish before installing.
+- **[Settings](docs/images/settings.png) → Open SkaffaCast when I sign in to Windows** starts the app for the current Windows user. It defaults to off. The media server stays off until you click **Start server**. If you move the app, turn off startup before moving and enable it again in the new location.
+
+The version check contacts the public GitHub Releases API with the app version. It sends no library entries, media files or settings. Only an installation request downloads the release.
 
 ## Pick audio and subtitles independently
 
@@ -40,7 +50,7 @@ Track recognition depends on the language tags and titles in the file. The app a
 - Compatible files can play directly. For local, unprotected MKV files, the included FFmpeg tools convert video during playback. Blu-ray menus, discs, ISO images and protected media are unsupported.
 - Start with 720p. For 1080p, use a fast PC and a wired connection. If playback stutters or you want to seek, use **Make PS3 copy** to save a separate file with the selected tracks.
 - To check subtitle fallback, enable automatic subtitles and choose a language other than Dutch or English. Play the included test movie and look for the English subtitles.
-- If an old taskbar shortcut shows a generic icon, unpin it, start version 1.4.1 from the new folder and pin the running app.
+- If an old taskbar shortcut shows a generic icon, unpin it, start the new version from the new folder and pin the running app.
 
 ## Build and test
 

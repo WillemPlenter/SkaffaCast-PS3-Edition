@@ -45,7 +45,7 @@ internal class Lan {
     }
 }
 internal partial class Server : IDisposable {
-    const string Agent="Windows/10.0 UPnP/1.0 SkaffaCast/1.4.1 DLNADOC/1.50";
+    const string Agent="Windows/10.0 UPnP/1.0 SkaffaCast/1.5.0 DLNADOC/1.50";
     readonly Lan lan;
     readonly IPAddress only;
     readonly string uuid;

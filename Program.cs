@@ -17,12 +17,13 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("SkaffaCast")]
 [assembly: AssemblyCompany("SkaffaWilly")]
 [assembly: AssemblyDescription("Made By SkaffaWilly")]
-[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 namespace SkaffaCast {
 internal class Program {
     [STAThread] public static int Main(string[] args){
         bool test=args.Contains("--test");
         try{
+            if(args.Length>0&&args[0]=="--apply-release")return Installer.Apply(args);
             Taskbar.IdentifyProcess();
             var app=new Application();
 #if TEST
@@ -32,7 +33,7 @@ internal class Program {
 #endif
             bool created;
             using(var mutex=new Mutex(true,@"Local\SkaffaCastPS3-8a3574dc",out created)){
-                if(!created){MessageBox.Show(L.T("running"),"SkaffaCast");return 0;}
+                if(!created){if(!args.Contains("--startup"))MessageBox.Show(L.T("running"),"SkaffaCast");return 0;}
                 var ui=new Interface(false);
                 app.Run(ui.window);
             }
@@ -87,7 +88,7 @@ internal partial class Interface {
             var oldPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"LumenPS3","bibliotheek.xml");
             lib.Load(!File.Exists(path)&&File.Exists(oldPath)?oldPath:path);
         }
-        SetupLanguages();SetupCaptions();
+        SetupLanguages();SetupCaptions();SetupUpdates(test);
         B("Sound").Click+=(s,e)=>OpenAudio();
         B("AudioReset").Click+=(s,e)=>ApplyAudio(true);
         ReloadNetworks();
@@ -132,15 +133,16 @@ internal partial class Interface {
             if(!DialogOpen()&&e.Key==System.Windows.Input.Key.Delete&&rows.IsKeyboardFocusWithin&&!busy)Remove();
         };
         window.Closing+=(s,e)=>{
+            if(installing){e.Cancel=true;CancelDownload();return;}
             if(subJob!=null)subJob.Cancel();
             if(busy){e.Cancel=true;if(cancel!=null){cancel.Cancel();Message(L.T("stopping"));}return;}
-            closing=true;if(scanJob!=null)scanJob.Cancel();
+            closing=true;checkCancel.Cancel();if(scanJob!=null)scanJob.Cancel();
             if(scanDirty)Save();
             if(server!=null)server.Dispose();
         };
         Taskbar.Attach(window);
         State();Refresh();Message(L.T("privacy"));
-        if(!test)window.Loaded+=(s,e)=>InitializeEnglish();
+        if(!test)window.Loaded+=(s,e)=>OnLaunch(Environment.GetCommandLineArgs().Skip(1).ToArray());
     }
     void ReloadNetworks(){
         var list=Lan.List();networks.ItemsSource=list;networks.SelectedItem=list.FirstOrDefault(x=>x.Name==lib.Network)??list.FirstOrDefault();
@@ -150,6 +152,8 @@ internal partial class Interface {
     }
     bool DialogOpen(){return Find<Grid>("Overlay").Visibility==Visibility.Visible;}
     void CloseDialog(){
+        if(installing){CancelDownload();return;}
+        updatesOpen=false;Show("UpdatePanel",false);
         if(subJob!=null)subJob.Cancel();
         if(preparing)return;
         if(L.Code!=lib.Locale){SetLanguage(lib.Locale,lib.PreferredAudio,lib.PreferredSubs);State();Refresh();Message(L.T("privacy"));}
@@ -160,13 +164,14 @@ internal partial class Interface {
         Show("Overlay",false);
         foreach(var el in ((Grid)Find<Grid>("Overlay").Parent).Children.OfType<FrameworkElement>().Take(2))el.IsEnabled=true;
         if(wasMovie)QueueEnglish();
+        if(showUpdate)window.Dispatcher.BeginInvoke(new Action(PromptUpdate));
     }
     void Dialog(bool settings){
         if(settings&&server==null)ReloadNetworks();
         T("DialogTitle").Text=settings?L.T("settings"):L.T("guideTitle");
         Show("Prefs",settings);Show("Back",settings);Show("Guide",!settings);
         Show("AutoPanel",settings);
-        if(settings||askingEnglish)SetLanguage(lib.Locale,lib.PreferredAudio,lib.PreferredSubs);
+        if(settings||askingEnglish){SetLanguage(lib.Locale,lib.PreferredAudio,lib.PreferredSubs);ReadStartup();}
         Find<CheckBox>("AutoEnglish").IsChecked=lib.AutoEnglish==true;
         Find<CheckBox>("AutoAudio").IsChecked=lib.AutoAudio==true;
         client.Text=lib.Client;res.SelectedIndex=lib.HD?1:0;
@@ -178,6 +183,7 @@ internal partial class Interface {
         Show("Overlay",true);B("Apply").Focus();
     }
     void Apply(){
+        if(updatesOpen){if(nextRelease!=null)InstallRelease();else CheckUpdates(false);return;}
         if(askingEnglish){AnswerEnglish(Find<CheckBox>("AutoEnglish").IsChecked==true);return;}
         if(audioOpen){ApplyAudio(false);return;}
         if(subMovie!=null){ApplyCaptions();return;}
@@ -186,6 +192,7 @@ internal partial class Interface {
             if(client.Text.Trim()!=""&&(!IPAddress.TryParse(client.Text.Trim(),out a)||n==null||!n.Local(a)||a.Equals(n.Address))){
                 T("Lock").Text=L.T("badIp");return;
             }
+            if(!SaveStartup())return;
             lib.Client=client.Text.Trim();lib.Network=n==null?"":n.Name;lib.HD=res.SelectedIndex==1;
             State();
         }
@@ -242,7 +249,7 @@ internal partial class Interface {
         B("Mode").Content=t!=null&&t.ForceLive?L.T("originalMode"):L.T("mode");
     }
     void Busy(bool value){
-        busy=value;B("Folder").IsEnabled=B("Files").IsEnabled=B("Settings").IsEnabled=!value;
+        busy=value;B("Updates").IsEnabled=!value;if(!value)PromptUpdate();B("Folder").IsEnabled=B("Files").IsEnabled=B("Settings").IsEnabled=!value;
         B("Start").IsEnabled=!value||server!=null;Selection();
     }
     void Update(){

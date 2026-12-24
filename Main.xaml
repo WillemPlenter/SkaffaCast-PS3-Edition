@@ -101,15 +101,22 @@
   <Border Background="#161D2B" Padding="17,26,17,20" BorderBrush="#272F40" BorderThickness="0,0,1,0">
    <DockPanel>
     <StackPanel DockPanel.Dock="Top">
-     <Image Name="Logo" Width="172" Height="172" Margin="0,-21,0,18" AutomationProperties.Name="SkaffaCast PS3 Edition" RenderOptions.BitmapScalingMode="Fant" Stretch="Uniform"/>
+     <Image Name="Logo" Width="172" Height="172" Margin="0,-23,0,9" AutomationProperties.Name="SkaffaCast PS3 Edition" RenderOptions.BitmapScalingMode="Fant" Stretch="Uniform"/>
      <TextBlock Style="{StaticResource caption}" Text="{DynamicResource libCap}" Margin="13,0,0,10"/>
      <RadioButton Name="All" IsChecked="True" Tag="&#xECA5;" Content="{DynamicResource all}" ToolTip="0"/>
      <RadioButton Name="Films" Tag="&#xE8B2;" Content="{DynamicResource movies}" ToolTip="0"/>
      <RadioButton Name="Music" Tag="&#xE8D6;" Content="{DynamicResource music}" ToolTip="0"/>
     </StackPanel>
     <StackPanel DockPanel.Dock="Bottom">
-     <Button Name="Settings" Padding="0,9" Background="Transparent"><StackPanel Orientation="Horizontal" Width="154"><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="30" VerticalAlignment="Center"/><TextBlock Text="{DynamicResource settings}"/></StackPanel></Button>
-     <Button Name="Help" Padding="0,9" Background="Transparent"><StackPanel Orientation="Horizontal" Width="154"><TextBlock Text="&#xE897;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="30" VerticalAlignment="Center"/><TextBlock Text="{DynamicResource connect}"/></StackPanel></Button>
+     <Button Name="Settings" Padding="0,7" Background="Transparent"><StackPanel Orientation="Horizontal" Width="154"><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="30" VerticalAlignment="Center"/><TextBlock Text="{DynamicResource settings}"/></StackPanel></Button>
+     <Button Name="Updates" Padding="0,7" Background="Transparent">
+      <Grid Width="154"><Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition/><ColumnDefinition Width="12"/></Grid.ColumnDefinitions>
+       <TextBlock Text="&#xE895;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center"/>
+       <TextBlock Grid.Column="1" Text="{DynamicResource updates}"/>
+       <Ellipse Name="UpdateDot" Grid.Column="2" Width="9" Height="9" Fill="{StaticResource mint}" Visibility="Collapsed"/>
+      </Grid>
+     </Button>
+     <Button Name="Help" Padding="0,7" Background="Transparent"><StackPanel Orientation="Horizontal" Width="154"><TextBlock Text="&#xE897;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="30" VerticalAlignment="Center"/><TextBlock Text="{DynamicResource connect}"/></StackPanel></Button>
      <Border BorderBrush="#303747" BorderThickness="0,1,0,0" Padding="12,13,0,1" Margin="0,10,0,0">
       <StackPanel><TextBlock Name="FF" Foreground="{StaticResource mint}" FontSize="13"/><TextBlock Name="Quality" Margin="0,4,0,0" Foreground="{StaticResource soft}" FontSize="12"/></StackPanel>
      </Border>
@@ -195,8 +202,20 @@
   </Grid>
   <Grid Grid.ColumnSpan="2" Background="#B5090C14" Name="Overlay" Visibility="Collapsed">
    <Border Width="586" Background="#1B2333" BorderBrush="#354359" BorderThickness="1" Padding="24,19" CornerRadius="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
     <StackPanel>
      <TextBlock Name="DialogTitle" FontSize="23" FontWeight="SemiBold" Margin="0,0,0,12"/>
+     <StackPanel Name="UpdatePanel" Visibility="Collapsed">
+      <TextBlock Name="Version" Foreground="{StaticResource soft}" FontSize="14" Margin="0,0,0,18"/>
+      <Border Background="#122E40" CornerRadius="10" Padding="16">
+       <StackPanel>
+        <TextBlock Name="UpdateTitle" Foreground="{StaticResource mint}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Name="UpdateInfo" Margin="0,8,0,0" TextWrapping="Wrap" LineHeight="21" Foreground="{StaticResource soft}"/>
+        <ProgressBar Name="DownloadBar" Margin="0,16,0,0" Minimum="0" Maximum="100" Height="8" Background="#26384F" Foreground="{StaticResource mint}" Visibility="Collapsed"/>
+       </StackPanel>
+      </Border>
+      <TextBlock Margin="0,14,0,5" FontSize="12" Foreground="{StaticResource soft}" Text="GitHub   ·   WillemPlenter/SkaffaCast-PS3-Edition"/>
+     </StackPanel>
      <StackPanel Name="Intro" Visibility="Collapsed">
       <TextBlock Text="{DynamicResource intro}" TextWrapping="Wrap" Foreground="#C3D0E0" LineHeight="21" Margin="0,0,0,12"/>
      </StackPanel>
@@ -261,6 +280,11 @@
          <TextBlock Margin="0,4,0,0" Text="{DynamicResource fallback}" Foreground="#BDCFDF" TextWrapping="Wrap" FontSize="13"/>
         </StackPanel>
        </Border>
+       <DockPanel Margin="1,11,13,1">
+        <CheckBox DockPanel.Dock="Right" Name="Startup" Template="{StaticResource Switch}" Cursor="Hand" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource winStart}"/>
+        <TextBlock FontWeight="SemiBold" Text="{DynamicResource winStart}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0"/>
+       </DockPanel>
+       <TextBlock Name="StartError" Text="{DynamicResource startupError}" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#FFCA7D" Margin="0,6,0,0"/>
       </StackPanel>
      </Border>
      <StackPanel Name="Prefs">
@@ -277,6 +301,7 @@
      <TextBlock Name="Guide" TextWrapping="Wrap" LineHeight="22" Foreground="#D1D9E7"/>
      <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,13,0,0"><Button Name="Back" Content="{DynamicResource back}" Margin="0,0,10,0"/><Button Name="Apply" Content="{DynamicResource save}" Style="{StaticResource primary}"/></StackPanel>
     </StackPanel>
+    </ScrollViewer>
    </Border>
   </Grid>
  </Grid>

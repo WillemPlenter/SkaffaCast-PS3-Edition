@@ -1,13 +1,29 @@
 ﻿SkaffaCast  •  PS3 Edition
 Made By SkaffaWilly
 Developed with assistance from OpenAI Codex.
-Version 1.4.1   |   Windows 10 and 11 (64-bit)
+Version 1.5.0   |   Windows 10 and 11 (64-bit)
 
-TASKBAR ICON IN VERSION 1.4.1
+UPDATES AND WINDOWS STARTUP
 
-Extract the ZIP to a new folder. If an old pinned icon remains, unpin it,
-start SkaffaCast.exe from this folder, then pin the running app again.
-Version 1.4.1 uses the colored S from the SkaffaCast logo on the taskbar.
+Moving from 1.4.1 or earlier? Close the app and extract 1.5.0 into a
+writable folder. Open SkaffaCast.exe there. Your library stays in your
+Windows profile. If necessary, unpin the old shortcut and pin the new app.
+
+SkaffaCast checks GitHub for a newer stable version on launch. The request
+includes the app version. Library entries and settings stay on your PC.
+The app also works offline. Open Updates to check again or install later.
+
+Stop the server and wait for any active track scan. Select Install and
+restart. The app checks the ZIP size and SHA-256 digest against GitHub,
+replaces the program files in the same folder and restarts. Keep the name
+SkaffaCast.exe. If installation fails, the updater attempts to restore the
+previous files. You can also download and extract a fresh copy from
+https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/latest
+
+Enable Open SkaffaCast when I sign in to Windows during setup or in
+Settings and save. This is off by default. It opens the app only for the
+current Windows user. Sharing still requires Start server. Turn this option
+off before moving or deleting the folder and re-enable it after moving.
 
 GET STARTED
 
