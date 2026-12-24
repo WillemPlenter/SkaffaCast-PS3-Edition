@@ -45,7 +45,8 @@ internal class Lan {
     }
 }
 internal partial class Server : IDisposable {
-    const string Agent="Windows/10.0 UPnP/1.0 SkaffaCast/1.5.0 DLNADOC/1.50";
+    const string Agent="Windows/10.0 UPnP/1.0 SkaffaCast/1.6.0 DLNADOC/1.50";
+    internal Traffic Meter=new Traffic();
     readonly Lan lan;
     readonly IPAddress only;
     readonly string uuid;
@@ -172,7 +173,7 @@ internal partial class Server : IDisposable {
         if(verb=="GET"||head){
             if(path=="/device.xml")Reply(s,200,cat.Description(uuid),head);
             else if(path=="/content.xml"||path=="/connection.xml")Reply(s,200,Catalog.Scpd(path=="/content.xml"),head);
-            else if(path=="/icon.png"){Headers(s,200,"image/png",icon.Length,"");if(!head)s.Write(icon,0,icon.Length);}
+            else if(path==Catalog.IconPath||path=="/icon.png"){Headers(s,200,"image/png",icon.Length,"");if(!head)s.Write(icon,0,icon.Length);}
             else if(path.StartsWith("/media/",StringComparison.Ordinal)){
                 Track t;
                 if(!cat.Tracks.TryGetValue(path.Substring(7).Split('.')[0],out t)||path!="/media/"+t.Id+t.OutExt){Reply(s,404,"",head);return;}
@@ -224,31 +225,55 @@ internal partial class Server : IDisposable {
             if(head)return;
             note(L.F("stream",ip)+"   •   "+t.Title);
             file.Position=start;var buf=new byte[131072];
-            while(left>0&&!stopped){int r=file.Read(buf,0,(int)Math.Min(left,buf.Length));if(r==0)break;s.Write(buf,0,r);left-=r;}
+            using(var transfer=Meter.Begin(t,ip))
+            while(left>0&&!stopped){int r=file.Read(buf,0,(int)Math.Min(left,buf.Length));if(r==0)break;s.Write(buf,0,r);transfer.Sent(r);left-=r;}
         }
     }
+    internal bool Accelerate;
+    // Probe the actual movie. An unsupported driver can reject a listed codec.
+    internal string[] Encoders={"h264_nvenc","h264_qsv","h264_amf"};
+    volatile string preferredEncoder;
     void Live(NetworkStream s,IPAddress ip,Track t,string extra){
+        var choices=Accelerate&&!t.Music?Encoders:new string[0];
+        var preferred=preferredEncoder;
+        foreach(var encoder in choices.OrderByDescending(c=>c==preferred)){
+            if(TryLive(s,ip,t,extra,encoder))return;
+        }
+        TryLive(s,ip,t,extra,null);
+    }
+    bool TryLive(NetworkStream s,IPAddress ip,Track t,string extra,string encoder){
         string exe=Converter.FFmpeg();
-        if(exe==null){Reply(s,503,"",true);return;}
-        var si=new ProcessStartInfo(exe,"-nostdin -hide_banner -loglevel error"+Converter.Input+"\""+t.FileName+"\" "+Converter.Options(t,hd)+" pipe:1"){
+        if(exe==null){Reply(s,503,"",true);return true;}
+        var si=new ProcessStartInfo(exe,"-nostdin -hide_banner -loglevel error"+Converter.Input+"\""+t.FileName+"\" "+Converter.Options(t,hd,encoder)+" pipe:1"){
             WorkingDirectory=Converter.Folder(t),CreateNoWindow=true,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true};
         using(var p=new Process{StartInfo=si}){
             string error="";
             p.ErrorDataReceived+=(o,a)=>{if(!String.IsNullOrEmpty(a.Data)&&error=="")error=a.Data;};
             lock(gate){
-                if(stopped||encoders.Count>=2){Reply(s,503,"",true);return;}
+                if(stopped||encoders.Count>=2){Reply(s,503,"",true);return true;}
                 p.Start();encoders.Add(p);
             }
+            using(Usage.Watch(p))
             try{
                 p.BeginErrorReadLine();
-                note(L.F("stream",ip)+"   •   "+t.Title);
                 byte[] buf=new byte[65536];var output=p.StandardOutput.BaseStream;
                 int n=output.Read(buf,0,buf.Length);
-                if(n==0){p.WaitForExit();Reply(s,500,"",true);if(!stopped)note(L.T("ffFail")+" "+error);return;}
+                if(n==0){
+                    p.WaitForExit();
+                    if(stopped)return true;
+                    if(encoder!=null)return false;
+                    Reply(s,500,"",true);note(L.T("ffFail")+" "+error);return true;
+                }
+                // Never restart a movie after sending the HTTP headers or media.
+                if(encoder!=null)preferredEncoder=encoder;
+                string mode=t.Music?"":encoder==null?"CPU":"GPU · "+encoder.Substring(5).ToUpperInvariant();
+                note(L.F("stream",ip)+"   •   "+t.Title+"   "+mode);
                 Headers(s,200,t.Mime,-1,extra);
-                while(n>0&&!stopped){s.Write(buf,0,n);n=output.Read(buf,0,buf.Length);}
+                using(var transfer=Meter.Begin(t,ip,mode))
+                while(n>0&&!stopped){s.Write(buf,0,n);transfer.Sent(n);n=output.Read(buf,0,buf.Length);}
                 p.WaitForExit();
                 if(!stopped&&p.ExitCode!=0)note(L.T("ffFail")+" "+error);
+                return true;
             }finally{
                 lock(gate)encoders.Remove(p);
                 try{if(!p.HasExited)p.Kill();}catch{}

@@ -23,7 +23,8 @@ internal partial class Interface {
         PreferenceLabels();B("Apply").Focus();
     }
     void AnswerEnglish(bool enabled){
-        if(!SaveStartup())return;
+        if(!SaveStartup()){if(editingSettings)PersonalPage(true);return;}
+        if(editingSettings)SavePersonal();
         bool audio=Find<CheckBox>("AutoAudio").IsChecked==true;
         var prefAudio=Preferred("AudioLang");var prefSubs=Preferred("SubLang");
         bool newAudio=prefAudio!=lib.PreferredAudio,newSubs=prefSubs!=lib.PreferredSubs;
@@ -65,8 +66,8 @@ internal partial class Interface {
         if(rows.SelectedItem!=null)Selection();
         if(scanJob==null&&pending.Count>0)ScanEnglish();
     }
-    static Caption ChooseEnglish(Track movie,string xml,string preferred,CancellationToken cancel){
-        var candidates=Languages.BestCaptions(Caption.ParseStreams(xml),preferred);
+    static Caption ChooseEnglish(Track movie,string xml,string preferred,List<Caption> external,CancellationToken cancel){
+        var candidates=Languages.BestCaptions(Caption.ParseStreams(xml).Concat(external),preferred);
         Exception last=null;
         foreach(var sub in candidates){
             cancel.ThrowIfCancellationRequested();
@@ -79,6 +80,7 @@ internal partial class Interface {
     }
     async void ScanEnglish(){
         int done=0,selected=0,errors=0;
+        var sidecars=new Sidecars();bool evaluated=false;
         string lastError="";
         var saved=DateTime.UtcNow;
         try{
@@ -93,10 +95,14 @@ internal partial class Interface {
                         job.Token.ThrowIfCancellationRequested();
                         var tracks=NeedAudio(movie)?AudioTrack.Parse(xml):null;
                         var sound=tracks==null?null:AudioTrack.Best(tracks,lib.PreferredAudio);
-                        Caption choice=null;
+                        Caption choice=null;string sidecarStamp="";
                         if(NeedSubs(movie)){
                             var preferred=lib.PreferredSubs;
-                            try{choice=await Task.Run(()=>ChooseEnglish(movie,xml,preferred,job.Token));}
+                            try{choice=await Task.Run(()=>{
+                                var external=sidecars.Find(movie);
+                                sidecarStamp=Sidecars.Stamp(external);
+                                return ChooseEnglish(movie,xml,preferred,external,job.Token);
+                            });}
                             catch(IOException ex){errors++;lastError=movie.Title+" — "+ex.Message;}
                         }
                         if(closing||job.IsCancellationRequested||movie==subMovie||!NeedsScan(movie))continue;
@@ -107,7 +113,7 @@ internal partial class Interface {
                             movie.AudioIndex=sound==null?-1:sound.Index;movie.AudioLanguage=sound==null?"":sound.Code;
                             movie.Notify();
                         }
-                        if(choice!=null){movie.Scanned=true;movie.Sub=choice;}
+                        if(choice!=null){evaluated=true;movie.SidecarStamp=sidecarStamp;movie.Scanned=true;movie.Sub=choice;}
                         if((choice!=null&&choice.Enabled)||sound!=null)selected++;
                         done++;scanDirty=true;
                         if((DateTime.UtcNow-saved).TotalSeconds>1.5){
@@ -126,7 +132,13 @@ internal partial class Interface {
                 }
             }
         }catch(Exception e){if(!closing)Message(L.T("errors")+" "+e.Message);}
-        finally{if(!closing&&updatesOpen)RefreshUpdates();}
+        finally{
+            if(!closing){
+                if(updatesOpen)RefreshUpdates();
+                if(evaluated&&lib.NotifyMissing&&lib.AutoEnglish==true)missingPending=true;
+                UpdateMissingBadge();PromptMissing();
+            }
+        }
     }
     void FlushScan(){
         if(!scanDirty)return;

@@ -22,7 +22,7 @@ internal partial class Checks {
     }
     static Release ParseTest(string json){
         using(var stream=new MemoryStream(Encoding.UTF8.GetBytes(json)))
-            return Release.Parse(stream,new Version(1,5,0,0));
+            return Release.Parse(stream,Release.Installed);
     }
     static void Reject(Action action,string name){
         bool failed=false;
@@ -39,7 +39,7 @@ internal partial class Checks {
         json=json.Replace('\'','"');
         var release=ParseTest(json);
         Check(release.Version==v&&release.Digest==digest,"numeric update ordering and GitHub asset metadata");
-        Check(ParseTest(json.Replace("1.10.0","1.5.0"))==null&&ParseTest(json.Replace("1.10.0","1.4.1"))==null,"no offer for same or older version");
+        Check(ParseTest(json.Replace("1.10.0",Release.Installed.ToString()))==null&&ParseTest(json.Replace("1.10.0","1.5.0"))==null,"no offer for same or older version");
         Check(ParseTest(json.Replace("false","true"))==null,"exclude drafts and prereleases");
         Reject(()=>ParseTest(json.Replace("sha256:","")),"require SHA-256");
         Reject(()=>ParseTest(json.Replace("github.com","example.org")),"reject wrong repo URL");

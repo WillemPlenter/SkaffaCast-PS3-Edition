@@ -1,4 +1,4 @@
-﻿SkaffaCast 1.5.0   |   Broncode voor Windows x64
+﻿SkaffaCast 1.6.0   |   Broncode voor Windows x64
 
 Uitpakken in een aparte map. Bouwen met de .NET Framework 4.8-compiler
 en WPF. Start in deze map vanuit PowerShell het volgende commando.
@@ -9,8 +9,8 @@ Het resultaat is SkaffaCast.exe. Plaats ffmpeg.exe en ffprobe.exe uit het draagb
 in dezelfde map voor het uitlezen van sporen, live omzetting en PS3-kopieën.
 
 Het meegeleverde originele logo SkaffaCast.png wordt rechtstreeks in de
-toepassing opgenomen. BuildIcons.ps1 maakt de Windows- en DLNA-pictogrammen
-van de S. Deze pictogrammen zijn al inbegrepen.
+toepassing opgenomen. BuildIcons.ps1 maakt de Windows-pictogrammen
+van de S en gebruikt voor DLNA het volledige logo met PS3 Edition.
 
 De vertalingen staan in Languages.txt. De kolommen zijn de sleutel en de
 teksten in het Engels, Nederlands, Duits, Frans, Spaans, vereenvoudigd

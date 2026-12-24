@@ -26,7 +26,8 @@ internal partial class Checks {
     static void TestPreferences(){
         var movie=Path.GetFullPath("multiaudio.mkv");
         var file=Path.GetFullPath("test-ui.xml");
-        var ui=new Interface(true);ui.lib.Add(new[]{movie,"sample.mkv","single.mp4","Test & résumé.mp3"});ui.Refresh();
+        File.Copy("sample.mkv","No tracks.mkv",true);
+        var ui=new Interface(true);ui.lib.Add(new[]{movie,"No tracks.mkv","single.mp4","Test & résumé.mp3"});ui.Refresh();
         var film=ui.lib.Items.Single(t=>t.FileName==movie);
         var rows=ui.Find<ListBox>("Items");
         var autoSub=ui.Find<CheckBox>("AutoEnglish");var autoAudio=ui.Find<CheckBox>("AutoAudio");
@@ -49,7 +50,7 @@ internal partial class Checks {
         Check(film.AudioLanguage=="eng"&&film.AudioIndex==1&&film.AudioScanned&&film.Sub.Enabled&&film.Sub.Index==1&&film.Sub.Name=="Nederlands","missing Japanese audio falls back to English, Dutch captions retained");
         var single=ui.lib.Items.Single(x=>x.Title=="single");
         Check(single.AudioIndex==0&&single.AudioLanguage=="eng"&&single.Direct,"single English track does not require transcoding MP4");
-        var empty=ui.lib.Items.Single(x=>x.Title=="sample");
+        var empty=ui.lib.Items.Single(x=>x.Title=="No tracks");
         Check(empty.AudioScanned&&empty.AudioIndex==-1&&empty.Scanned&&!empty.Sub.Enabled,"no suitable audio or captions keeps original and subtitles off");
         Check(!ui.lib.Items.Single(x=>x.Music).AudioScanned,"never scan music for audio language");
         var restored=new Library();restored.Load(file);

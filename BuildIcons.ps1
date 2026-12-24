@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 Add-Type -AssemblyName System.Drawing
-# Use the S in the supplied square artwork as the viewport for small icons.
+# Keep the full square logo on DLNA. Windows icons use the S at small sizes.
 $art=[Drawing.Bitmap]::new((Join-Path $PSScriptRoot 'SkaffaCast.png'))
-$region=[Drawing.Rectangle]::new(239,126,738,738)
+$region=[Drawing.Rectangle]::new(0,0,$art.Width,$art.Height)
 function Get-IconData([int]$pixels){
     $frame=[Drawing.Bitmap]::new($pixels,$pixels,[Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $surface=[Drawing.Graphics]::FromImage($frame)
@@ -18,6 +18,7 @@ function Get-IconData([int]$pixels){
 }
 try {
     [IO.File]::WriteAllBytes((Join-Path $PSScriptRoot 'logo.png'),(Get-IconData 120))
+    $region=[Drawing.Rectangle]::new(239,126,738,738)
     $sizes=16,20,24,32,40,48,64,96,128,256
     $writer=[IO.BinaryWriter]::new([IO.File]::Create((Join-Path $PSScriptRoot 'SkaffaCast.ico')))
     try{

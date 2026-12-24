@@ -178,10 +178,16 @@ internal partial class Checks {
             }
             var host=server.Host;
             Check(XElement.Parse(c.DownloadString(host+"device.xml")).Descendants(Catalog.D+"friendlyName").Single().Value=="SkaffaCast PS3 Edition","device description");
-            var iconBytes=c.DownloadData(host+"icon.png");
+            var advertised=XElement.Parse(c.DownloadString(host+"device.xml")).Descendants(Catalog.D+"icon").Single();
+            var iconBytes=c.DownloadData(new Uri(new Uri(host),advertised.Element(Catalog.D+"url").Value));
+            Check(iconBytes.SequenceEqual(c.DownloadData(host+"icon.png")),"new and cached DLNA icon URLs serve identical artwork");
+            File.WriteAllBytes("received-icon.png",iconBytes);
             using(var iconData=new MemoryStream(iconBytes)){
                 var serverLogo=BitmapFrame.Create(iconData,BitmapCreateOptions.None,BitmapCacheOption.OnLoad);
                 Check(iconBytes.SequenceEqual(Interface.Logo())&&serverLogo.PixelWidth==120&&serverLogo.PixelHeight==120,"SkaffaCast DLNA icon");
+                var pixels=new byte[120*120*4];
+                new FormatConvertedBitmap(serverLogo,PixelFormats.Bgra32,null,0).CopyPixels(pixels,120*4,0);
+                Check(Enumerable.Range(106*120,7*120).Count(i=>pixels[i*4+3]>64&&pixels[i*4+2]>70)>75,"PS3 Edition lettering present at bottom");
             }
             Check(((BitmapSource)ui.Find<Image>("Logo").Source).PixelWidth==1254,"original logo resource");
             foreach(string scpd in new[]{"content","connection"})Check(XElement.Parse(c.DownloadString(host+scpd+".xml")).Descendants(Catalog.P+"action").Count()>=3,"SCPD "+scpd);
@@ -197,13 +203,16 @@ internal partial class Checks {
             var mkv=copy.Items.Single(x=>x.Ext==".mkv");
             Check(Browse(c,host,mkv.Id,0,0,true).Descendants(Catalog.Didl+"res").Single().Value==live,"metadata");
             using(var head=Request(original,"HEAD").GetResponse())Check(head.ContentLength==new FileInfo(source).Length&&head.ContentType=="video/mpeg","HEAD");
+            Check(server.Meter.Session==10,"HEAD and browsing excluded from media bytes");
             var get=Request(original,"GET");get.AddRange(123,456);
             using(var r=(HttpWebResponse)get.GetResponse())using(var stream=new MemoryStream()){
                 r.GetResponseStream().CopyTo(stream);Check(r.StatusCode==HttpStatusCode.PartialContent&&stream.ToArray().SequenceEqual(File.ReadAllBytes(source).Skip(123).Take(334)),"range bytes");
             }
             var bad=Request(original,"GET");bad.AddRange(99999999);
             try{bad.GetResponse();throw new Exception("expected 416");}catch(WebException e){Check((int)((HttpWebResponse)e.Response).StatusCode==416,"416 range rejected");e.Response.Close();}
+            Check(server.Meter.Session==344,"partial transfers counted exactly");
             c.DownloadFile(live,"live.mpg");Check(new FileInfo("live.mpg").Length>120000,"1080p MKV live over HTTP");
+            Check(server.Meter.Session==344+new FileInfo("live.mpg").Length,"transcoded media byte count");
             string tmp=Path.GetFullPath("converted-"+Guid.NewGuid()+".mpg");
             Converter.Copy(mkv,tmp,false,CancellationToken.None,x=>{});
             Check(new FileInfo(tmp).Length>120000,"720p pre-conversion");File.Copy(tmp,"offline.mpg",true);File.Delete(tmp);
@@ -238,6 +247,7 @@ internal partial class Checks {
         TestAutoEnglish();
         TestPreferences();
         TestUpdates();
+        TestSix();
     }
 }
 }

@@ -86,7 +86,7 @@ internal partial class Interface {
                 foreach(var c in found)
                     if(!subtitles.Items.Cast<Caption>().Any(x=>x.Id==c.Id))subtitles.Items.Add(c);
                 if(lib.AutoEnglish==true&&!movie.ManualSub&&!movie.Scanned&&external==null&&subtitles.SelectedItem==saved){
-                    var best=Languages.BestCaptions(found,lib.PreferredSubs).FirstOrDefault();
+                    var best=Languages.BestCaptions(subtitles.Items.Cast<Caption>(),lib.PreferredSubs).FirstOrDefault();
                     if(best!=null)subtitles.SelectedItem=best;
                 }
                 if(subtitles.SelectedItem!=null)subtitles.ScrollIntoView(subtitles.SelectedItem);

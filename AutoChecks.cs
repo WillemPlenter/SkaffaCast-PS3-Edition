@@ -53,7 +53,7 @@ internal partial class Checks {
         Check(picked.Sub.Bitmap&&picked.Sub.Index==1&&picked.Sub.Name=="English"&&!picked.ManualSub&&picked.Scanned,"English PGS wins over first default English SDH");
         Check(app.lib.Items.Single(t=>t.Title=="Avond aan zee").ManualSub&&app.lib.Items.Single(t=>t.Title=="Avond aan zee").Sub.Name=="Dutch","v1.2 Dutch choice preserved");
         Check(app.lib.Items.Single(t=>t.Title=="pgstest").Scanned&&!app.lib.Items.Single(t=>t.Title=="pgstest").Sub.Enabled,"other languages never selected");
-        Check(!app.lib.Items.Single(t=>t.Music).Scanned&&!app.lib.Items.Single(t=>t.Title=="sample").Sub.Enabled,"music and adjacent SRT ignored");
+        Check(!app.lib.Items.Single(t=>t.Music).Scanned&&app.lib.Items.Single(t=>t.Title=="sample").Sub.Source.EndsWith("sample.en.srt"),"skip music and use language-tagged adjacent SRT");
         var resumed=new Interface(true);resumed.lib.Load(file);resumed.Refresh();resumed.InitializeEnglish();
         Check(resumed.lib.AutoEnglish==true&&!resumed.Scanning&&resumed.Find<Grid>("Overlay").Visibility!=Visibility.Visible&&resumed.lib.Items.Single(t=>t.FileName==pgs).Sub.Index==1,"Yes persists, no repeat scan");
         resumed.Add(new[]{demo});

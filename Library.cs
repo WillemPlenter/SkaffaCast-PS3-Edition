@@ -22,6 +22,7 @@ internal class Track : System.ComponentModel.INotifyPropertyChanged {
     public string Color { get {return Music?"#57E3C0":"#AEABFF";} }
     public string Size { get {return Missing?"—":Library.Human(Bytes);} }
     public bool ManualSub, Scanned;
+    public string SidecarStamp="";
     public bool ManualAudio, AudioScanned, SingleAudio;
     public bool RequiresAudioMap{get{return AudioIndex>=0&&(!SingleAudio||ManualAudio);}}
     public int AudioIndex=-1;
@@ -68,7 +69,7 @@ internal class Track : System.ComponentModel.INotifyPropertyChanged {
 }
 internal class Library {
     internal static readonly string[] Audio=".mp3 .wav .m4a .wma .flac .ogg .opus .aac .aiff .aif .alac .m4b .weba".Split(' ');
-    static readonly string[] Video=".mp4 .m4v .mpg .mpeg .mpe .avi .wmv .vob .divx .m2ts .mts .ts .mkv .webm .mov .flv .3gp .ogv .mxf .asf".Split(' ');
+    internal static readonly string[] Video=".mp4 .m4v .mpg .mpeg .mpe .avi .wmv .vob .divx .m2ts .mts .ts .mkv .webm .mov .flv .3gp .ogv .mxf .asf".Split(' ');
     public static string Filter {get{return String.Join(";",Audio.Concat(Video).Select(x=>"*"+x));}}
     public static readonly Dictionary<string,string> Mimes=new Dictionary<string,string>{
         {".mp3","audio/mpeg"},{".wav","audio/wav"},{".m4a","audio/mp4"},{".wma","audio/x-ms-wma"},
@@ -91,7 +92,8 @@ internal class Library {
         return true;
     }
     public string Uuid=Guid.NewGuid().ToString(), Network="", Client="";
-    public bool HD;
+    public bool HD,AutoServer,StartInTray,ShowUsage,NotifyMissing,Accelerate;
+    public string Accent="#61E7FA";
     public bool? AutoEnglish;
     public bool? AutoAudio;
     public string Locale="en",PreferredAudio="eng",PreferredSubs="eng";
@@ -127,8 +129,9 @@ internal class Library {
                 i.ManualAudio?new XAttribute("manualAudio",true):null,
                 i.AudioIndex>=0?new XAttribute("audioIndex",i.AudioIndex):null,
                 i.AudioIndex>=0?new XAttribute("audioLanguage",i.AudioLanguage):null,
-                i.Scanned?new XAttribute("scanned",i.Stamp):null,i.Sub.Save())));
-        root.Add(new XAttribute("hd",HD));
+                i.Scanned?new XAttribute("scanned",i.Stamp):null,
+                i.Scanned&&i.SidecarStamp!=""?new XAttribute("sidecars",i.SidecarStamp):null,i.Sub.Save())));
+        root.Add(new XAttribute("hd",HD),new XAttribute("autoServer",AutoServer),new XAttribute("tray",StartInTray),new XAttribute("gpu",Accelerate),new XAttribute("notifyMissing",NotifyMissing),new XAttribute("showUsage",ShowUsage),new XAttribute("accent",Accent));
         if(AutoEnglish.HasValue)root.Add(new XAttribute("autoEnglish",AutoEnglish.Value));
         if(AutoAudio.HasValue)root.Add(new XAttribute("autoAudio",AutoAudio.Value));
         root.Add(new XAttribute("locale",Locale));
@@ -140,6 +143,13 @@ internal class Library {
         if(!File.Exists(path))return;
         var root=XElement.Load(path);
         HD=(bool?)root.Attribute("hd")??false;
+        AutoServer=(bool?)root.Attribute("autoServer")??false;
+        StartInTray=(bool?)root.Attribute("tray")??false;
+        Accelerate=(bool?)root.Attribute("gpu")??false;
+        NotifyMissing=(bool?)root.Attribute("notifyMissing")??false;
+        ShowUsage=(bool?)root.Attribute("showUsage")??false;
+        Accent=(string)root.Attribute("accent")??"#61E7FA";
+        var sidecars=new Sidecars();
         AutoEnglish=(bool?)root.Attribute("autoEnglish");
         AutoAudio=(bool?)root.Attribute("autoAudio");
         Locale=L.Valid((string)root.Attribute("locale"));
@@ -152,6 +162,10 @@ internal class Library {
             // Version 1.2 stored only explicit subtitle selections.
             t.ManualSub=(bool?)e.Attribute("manualSub")??t.Sub.Enabled;
             t.Scanned=!t.ManualSub&&AutoEnglish==true&&!t.Missing&&(long?)e.Attribute("scanned")==t.Stamp&&t.Sub.Ready;
+            if(t.Scanned){
+                t.SidecarStamp=(string)e.Attribute("sidecars")??"";
+                if(t.SidecarStamp!=Sidecars.Stamp(sidecars.Find(t)))t.Scanned=false;
+            }
             if(!t.ManualSub&&!t.Scanned)t.Sub=new Caption();
             if(!t.Music&&!t.Missing&&(long?)e.Attribute("audioStamp")==t.Stamp){
                 t.SingleAudio=(bool?)e.Attribute("singleAudio")??false;
@@ -169,7 +183,7 @@ internal class Library {
 internal class Converter {
     public const string Input=" -protocol_whitelist file -format_whitelist aac,aiff,asf,avi,flac,flv,matroska,webm,mov,mp4,m4a,3gp,3g2,mj2,mp3,mpeg,mpegts,mpegvideo,mxf,ogg,wav -i ";
     public static bool Available=FFmpeg()!=null;
-    public static string Options(Track t,bool hd){
+    public static string Options(Track t,bool hd,string encoder=null){
         if(t.Music)return "-map 0:a:0 -vn -ac 2 -ar 44100 -c:a libmp3lame -b:a 256k -f mp3";
         string scale=hd?"1920:1080":"1280:720";
         string rate=hd?"-b:v 14500k -maxrate 22000k -bufsize 6000k":"-b:v 6500k -maxrate 9000k -bufsize 1835k";
@@ -182,6 +196,10 @@ internal class Converter {
             map="-map 0:V:0 -vf \""+vf+"\"";
         }
         string audio=t.AudioIndex<0?"0:a:0?":"0:a:"+t.AudioIndex.ToString(CultureInfo.InvariantCulture);
+        if(encoder!=null){
+            return map+" -map "+audio+" -dn -c:v "+encoder+" -profile:v high -level:v 4.1 -g 25 -bf 0 "+rate+
+                " -c:a aac -profile:a aac_low -ac 2 -ar 48000 -b:a 192k -f mpegts";
+        }
         return map+" -map "+audio+" -dn -c:v mpeg2video -g 15 -bf 2 "+rate+" -c:a ac3 -ac 2 -ar 48000 -b:a 192k -f vob";
     }
     public static string Folder(Track t){return t.Sub.Enabled&&!t.Sub.Bitmap?Caption.Cache:AppDomain.CurrentDomain.BaseDirectory;}
@@ -203,6 +221,7 @@ internal class Converter {
                 p.ErrorDataReceived+=(s,a)=>{if(!String.IsNullOrEmpty(a.Data)&&error==null)error=a.Data;};
                 p.OutputDataReceived+=(s,a)=>{if(a.Data!=null&&a.Data.StartsWith("out_time=")&&a.Data.Length>=17)progress(a.Data.Substring(9,8));};
                 p.Start();p.BeginErrorReadLine();p.BeginOutputReadLine();
+                using(Usage.Watch(p))
                 using(cancel.Register(()=>{try{p.Kill();}catch{}}))p.WaitForExit();
                 cancel.ThrowIfCancellationRequested();
                 if(p.ExitCode!=0||!File.Exists(tmp)||new FileInfo(tmp).Length==0)throw new Exception(L.T("convertFail")+" "+error);

@@ -8,7 +8,7 @@ Stream movies and music from a Windows PC to a PlayStation 3 over your home netw
 
 **Made By SkaffaWilly** · Developed with assistance from **OpenAI Codex**.
 
-**[Download v1.5.0 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v1.5.0/SkaffaCast-PS3-Edition-v1.5.0-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.5.0) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
+**[Download v1.6.0 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v1.6.0/SkaffaCast-PS3-Edition-v1.6.0-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.6.0) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
 
 ![SkaffaCast library with the included test movie](docs/images/library.png)
 
@@ -24,11 +24,13 @@ Keep the PC awake while streaming. By default, devices on the selected local sub
 
 ## Updates and Windows startup
 
-**Moving from v1.4.1 or earlier?** Close SkaffaCast and extract [v1.5.0](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.5.0) into a writable folder once. Your library and preferences stay in your Windows profile.
+**On v1.5.0?** Open **Updates → Check for updates**, then choose **Install and restart**. A running app checks again when you ask or relaunch it.
+
+**Moving from v1.4.1 or earlier?** Close SkaffaCast and extract [v1.6.0](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.6.0) into a writable folder once. Your library and preferences stay in your Windows profile.
 
 - **[Updates](docs/images/updates.png)** checks for a newer stable GitHub release each time SkaffaCast opens. The check runs in the background. You can also select **Check for updates** yourself. The app works offline.
 - **Install and restart** downloads the Windows ZIP, checks the file size and GitHub's SHA-256 digest, updates the application in the same folder and reopens it. Choose **Later** to keep using your current version. Stop the server and let track scans finish before installing.
-- **[Settings](docs/images/settings.png) → Open SkaffaCast when I sign in to Windows** starts the app for the current Windows user. It defaults to off. The media server stays off until you click **Start server**. If you move the app, turn off startup before moving and enable it again in the new location.
+- **[Settings → Startup & appearance](docs/images/personal.png) → Open SkaffaCast when I sign in to Windows** starts the app for the current Windows user. Starting with Windows, starting the server and minimizing to the system tray are independent and off by default. Automatic sharing uses the saved network and client restriction. Click the tray icon to restore the window or right-click it for server controls and Exit. If you move the app, turn off startup before moving and enable it again in the new location.
 
 The version check contacts the public GitHub Releases API with the app version. It sends no library entries, media files or settings. Only an installation request downloads the release.
 
@@ -44,6 +46,15 @@ For example, choose Japanese audio and Dutch subtitles. If a movie contains Japa
 | [Interface](docs/images/first-run.png) | English, Dutch, German, French, Spanish, Simplified Chinese and Japanese. |
 
 Track recognition depends on the language tags and titles in the file. The app adds selected subtitles to the video frames. To change tracks, choose them on the PC and restart playback on the PS3.
+
+## Search, subtitles and playback
+
+- Search by title or folder. Typing `blue shores` finds `Blue.Shores.S03E01`, even with dashes, underscores or different capitalization.
+- Automatic subtitles include language-tagged SRT, VTT, ASS and SSA files alongside a movie or in subtitle directories such as `Subs`, `Subtitles` and `Captions`. Both `Blue.Shores.S03E01.en.srt` and `Subs/Blue.Shores.S03E01/2_English.srt` work. Episode names may also use `3x01` or `Season 3 Episode 1`. Re-add the folder or reopen SkaffaCast after changing subtitle files.
+- Under **Startup & appearance**, enable **Show videos without matching subtitles after a scan** to see a [single report](docs/images/report.png) after automatic subtitle selection. Click **CC** to reopen it. The list excludes music and titles set to Off by hand. Unlabelled files can be selected manually.
+- Choose an accent on the color wheel, adjust brightness or enter a hex color. **Back** discards your preview.
+- During transfers the [library banner](docs/images/activity.png) shows the title, client and active encoder. **Resources** shows CPU and RAM for the app and its FFmpeg tools, current speed, and media bytes sent this session and across sessions. These are local network transfers, including retransmitted ranges. Buffering can finish before playback does.
+- To try GPU encoding, stop the server, enable **Use GPU for live video conversion (beta)** under **Media & network**, save and start the server. SkaffaCast tries NVIDIA, Intel and AMD H.264 encoders with AAC-LC audio in MPEG-TS, then retries on CPU if none can start. Video decoding, subtitle rendering and PS3 copies still use the CPU. Driver and console compatibility vary. Disable the option if playback fails.
 
 ## Playback tips
 

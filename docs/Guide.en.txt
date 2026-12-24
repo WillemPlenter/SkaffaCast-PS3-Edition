@@ -1,11 +1,11 @@
 ﻿SkaffaCast  •  PS3 Edition
 Made By SkaffaWilly
 Developed with assistance from OpenAI Codex.
-Version 1.5.0   |   Windows 10 and 11 (64-bit)
+Version 1.6.0   |   Windows 10 and 11 (64-bit)
 
 UPDATES AND WINDOWS STARTUP
 
-Moving from 1.4.1 or earlier? Close the app and extract 1.5.0 into a
+Moving from 1.4.1 or earlier? Close the app and extract 1.6.0 into a
 writable folder. Open SkaffaCast.exe there. Your library stays in your
 Windows profile. If necessary, unpin the old shortcut and pin the new app.
 
@@ -22,8 +22,48 @@ https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/latest
 
 Enable Open SkaffaCast when I sign in to Windows during setup or in
 Settings and save. This is off by default. It opens the app only for the
-current Windows user. Sharing still requires Start server. Turn this option
+current Windows user. Server startup has its own switch. Turn this option
 off before moving or deleting the folder and re-enable it after moving.
+
+STARTUP, COLORS AND TRANSFERS
+
+Open Settings → Startup & appearance. Starting the media server and
+starting in the system tray are separate options, both off by default.
+Automatic sharing uses your saved network and optional PS3 address.
+The server waits briefly if the network is unavailable. Click the tray
+icon to restore SkaffaCast. Right-click for server controls or Exit.
+Use the color wheel, brightness slider, presets or a hex value. Back
+restores the saved color.
+
+The banner shows the title being sent and the client. A buffered transfer
+can finish before playback does. Resources shows CPU and RAM for the app
+and its FFmpeg tools, live speed and sent media per session and in total.
+Counts include repeated requests. The total is stored in traffic.txt
+beside your library and starts at zero when you first use this version.
+
+SEARCH AND EXTERNAL SUBTITLES
+
+A search for blue shores also finds Blue.Shores or Blue_Shores. With
+automatic subtitles enabled, try Movie.en.srt next to Movie.mkv or
+Subs\Blue.Shores.S03E01\2_English.srt for Blue.Shores.S03E01.mkv.
+Subtitles and Captions folders also work. Give each episode its own
+folder with a matching title or a clear season and episode identifier.
+Re-add the folder or reopen the app after changing subtitle files.
+Unlabelled files can be selected by hand.
+
+Enable the subtitle report under Startup & appearance to see videos
+without matches in your preferred language or English after a scan.
+Click CC to reopen the list, select a video and click Subtitles.
+Music and titles you manually set to Off are excluded.
+
+LIVE GPU ENCODING (BETA)
+
+Stop the server and open Settings → Media & network. Enable GPU encoding
+and restart the server. SkaffaCast tries NVIDIA, Intel and AMD H.264
+encoders with AAC-LC audio in MPEG-TS. If none starts, it uses CPU
+conversion before sending video. Look for GPU or CPU in the banner.
+Decoding, subtitles and saved copies still use the CPU. Disable this
+option if the PS3 cannot play a stream or the picture breaks up.
 
 GET STARTED
 
@@ -56,8 +96,7 @@ Each track preference has its own switch. On a new installation both are off.
 Selecting a different preferred language turns on the corresponding switch.
 A previous automatic English subtitles setting is retained after an upgrade.
 
-For each enabled switch the app looks for the selected language inside the
-movie. If unavailable, it tries English for that track. If neither language
+For each enabled switch the app looks for the selected language among available tracks. If unavailable, it tries English for that track. If neither language
 is found, audio stays at the usual setting and automatic subtitles stay off.
 For example, if you prefer Japanese speech and Dutch subtitles, a movie with
 Japanese audio and English subtitles alone will play in Japanese with English
@@ -88,7 +127,7 @@ PLAYBACK AND TROUBLESHOOTING
 • MKV files are converted as you watch. Selecting a specific audio track or
   adding subtitles may require conversion even for MP4. An automatic choice
   of the only audio track preserves direct playback where possible.
-  Converted movies use MPEG-2 video at 25 fps and AC-3 stereo. Without a
+  By default, conversion uses MPEG-2 video at 25 fps and AC-3 stereo. Without a
   selection, conversion uses the first audio track, if present. The app
   handles local, unprotected files. Discs, ISO images, Blu-ray menus and
   HDR tone mapping are unsupported.

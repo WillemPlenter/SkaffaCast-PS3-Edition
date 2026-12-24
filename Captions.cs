@@ -14,7 +14,7 @@ namespace SkaffaCast {
 internal sealed class Caption {
     public string Source="",Codec="",Label="",CacheId="";
     public int Index=-1,Size=1,Delay;
-    internal int EnglishRank=-1,Rank=-1;
+    internal int EnglishRank=-1,Rank=-1,SortOrder;
     internal string TrackCode="";
     public bool Embedded {get{return Index>=0;}}
     public bool Bitmap {get{return Codec=="hdmv_pgs_subtitle"||Codec=="dvd_subtitle"||Codec=="dvb_subtitle";}}
@@ -38,15 +38,7 @@ internal sealed class Caption {
         return new Caption{Source=path,Label=Path.GetFileName(path),Codec=Path.GetExtension(path).TrimStart('.').ToLowerInvariant()};
     }
     public static IEnumerable<Caption> Neighbours(Track movie){
-        string prefix=movie.Title+".";
-        var list=new List<Caption>();
-        try{
-            foreach(string path in Directory.EnumerateFiles(movie.Location)){
-                if(!IsTextFile(path)||!Path.GetFileName(path).StartsWith(prefix,StringComparison.OrdinalIgnoreCase))continue;
-                try{list.Add(External(path));}catch(IOException){}catch(UnauthorizedAccessException){}
-            }
-        }catch(IOException){}catch(UnauthorizedAccessException){}
-        return list.OrderBy(x=>x.Name);
+        return new Sidecars().Find(movie);
     }
     internal static string Tag(XElement s,string k){
         var tag=s.Descendants("tag").FirstOrDefault(t=>String.Equals((string)t.Attribute("key"),k,StringComparison.OrdinalIgnoreCase));
@@ -71,6 +63,7 @@ internal sealed class Caption {
         var info=new ProcessStartInfo(exe,args){UseShellExecute=false,CreateNoWindow=true,RedirectStandardError=true,RedirectStandardOutput=true,StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8};
         using(var p=new Process{StartInfo=info}){
             p.Start();
+            using(Usage.Watch(p))
             using(cancel.Register(()=>{try{p.Kill();}catch{}})){
                 var result=p.StandardOutput.ReadToEndAsync();
                 var err=p.StandardError.ReadToEndAsync();

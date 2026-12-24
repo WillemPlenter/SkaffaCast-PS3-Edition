@@ -91,7 +91,7 @@ internal sealed class Languages {
         return String.Join("  ·  ",pieces.Distinct(StringComparer.OrdinalIgnoreCase));
     }
     public static IEnumerable<Caption> BestCaptions(IEnumerable<Caption> list,string pref){
-        return list.Where(x=>x.Rank>=0&&(x.TrackCode==pref||x.TrackCode=="eng")).OrderBy(x=>x.TrackCode!=pref).ThenBy(x=>x.Rank).ThenBy(x=>x.Index);
+        return list.Where(x=>x.Rank>=0&&(x.TrackCode==pref||x.TrackCode=="eng")).OrderBy(x=>x.TrackCode!=pref).ThenBy(x=>x.Rank).ThenBy(x=>!x.Embedded).ThenBy(x=>x.SortOrder).ThenBy(x=>x.Index);
     }
 }
 internal partial class Interface {

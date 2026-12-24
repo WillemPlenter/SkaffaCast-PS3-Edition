@@ -69,7 +69,7 @@ internal partial class Interface {
             if(args[0]=="--update-failed")MessageBox.Show(window,L.T("rolledBack"),"SkaffaCast",MessageBoxButton.OK,MessageBoxImage.Warning);
             else Message(L.F("updated",Release.Installed));
         }
-        CheckUpdates(true);
+        StartDesktop();CheckUpdates(true);
     }
     internal async void CheckUpdates(bool automatic){
         if(checkRunning||closing||installing)return;
@@ -89,7 +89,7 @@ internal partial class Interface {
         }
     }
     void PromptUpdate(){
-        if(showUpdate&&!closing&&!busy&&!DialogOpen()&&server==null)OpenUpdates();
+        if(showUpdate&&!inTray&&!closing&&!busy&&!DialogOpen()&&server==null)OpenUpdates();
     }
     void OpenUpdates(){
         if(busy||DialogOpen())return;

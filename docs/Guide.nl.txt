@@ -2,11 +2,11 @@
 Made By SkaffaWilly
 Mede ontwikkeld met OpenAI Codex.
 
-Versie 1.5.0   |   Windows 10 en 11 (64-bit)
+Versie 1.6.0   |   Windows 10 en 11 (64-bit)
 
 UPDATES EN OPSTARTEN MET WINDOWS
 
-Gebruik je versie 1.4.1 of ouder? Sluit die versie en pak 1.5.0 eenmalig uit
+Gebruik je versie 1.4.1 of ouder? Sluit die versie en pak 1.6.0 eenmalig uit
 in een map waar je mag schrijven. Start SkaffaCast.exe vanuit die map.
 Je bibliotheek blijft in je Windows-profiel staan. Maak zo nodig het oude
 taakbalkpictogram los en maak de nieuwe app vast.
@@ -27,9 +27,50 @@ https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/latest
 
 Zet ‘SkaffaCast starten met Windows’ aan bij de eerste start
 of in Instellingen en kies Opslaan. Standaard staat de optie uit. Dit geldt
-alleen voor je huidige Windows-account. Pas na ‘Start server’ worden je
-bestanden gedeeld. Zet de optie uit voordat je de map verwijdert of
+alleen voor je huidige Windows-account. De server heeft een eigen schakelaar. Zet de optie uit voordat je de map verwijdert of
 verplaatst. Na verplaatsen kun je hem in de nieuwe map weer inschakelen.
+
+OPSTARTEN, KLEUREN EN VERBRUIK
+
+Ga naar Instellingen → Opstarten en uiterlijk. De server automatisch
+starten en openen in het systeemvak zijn aparte opties. Beide staan
+standaard uit. Automatisch delen gebruikt het bewaarde netwerk en het
+eventueel ingestelde PS3-adres. Bij een vertraagde netwerkverbinding
+probeert de server het nog even. Klik op het pictogram om SkaffaCast
+te openen of klik met rechts voor de serverknoppen en Afsluiten.
+Gebruik het kleurenwiel, de helderheid, een kleurvoorbeeld of een
+hexcode. Terug herstelt de opgeslagen kleur.
+
+Bovenaan zie je de titel en het apparaat dat het bestand ontvangt.
+Door buffering kan de overdracht eerder stoppen dan de film. Verbruik
+toont CPU en RAM van de app en de FFmpeg-processen, de huidige snelheid
+en verzonden media per sessie en in totaal. Opnieuw verzonden stukken
+tellen mee. Het totaal begint bij deze versie en staat in traffic.txt
+naast het bestand van je bibliotheek.
+
+ZOEKEN EN LOSSE ONDERTITELS
+
+Met blue shores vind je ook Blue.Shores en Blue_Shores. Zet automatische
+ondertiteling aan. Gebruik bijvoorbeeld Film.nl.srt naast Film.mkv of
+Subs\Blue.Shores.S03E01\2_English.srt bij Blue.Shores.S03E01.mkv.
+Subtitles en Captions werken ook. Geef elke aflevering een aparte map
+met dezelfde titel of een herkenbaar seizoen en afleveringsnummer.
+Voeg na wijzigingen de map opnieuw toe of heropen de app. Je kunt
+bestanden zonder taalaanduiding zelf selecteren.
+
+Onder Opstarten en uiterlijk kun je na de scan één overzicht laten zien
+van video’s zonder selectie in je voorkeurstaal of Engels. Klik op CC
+om de lijst opnieuw te openen. Selecteer een video en klik op Ondertiteling.
+Muziek en video’s waarvoor je zelf Uit koos, blijven buiten de lijst.
+
+LIVE OMZETTEN MET DE GPU (BÈTA)
+
+Stop de server, zet de GPU-optie aan in Instellingen → Media en netwerk
+en start de server opnieuw. SkaffaCast probeert H.264 via NVIDIA, Intel
+en AMD met AAC-LC in MPEG-TS. Als geen encoder start, neemt de CPU het
+over vóór de overdracht. Bovenaan zie je GPU of CPU. Het uitlezen van
+video, de ondertitels en PS3-kopieën blijven CPU-werk. Zet de optie uit
+als je PS3 de stream niet afspeelt of het beeld hapert.
 
 TAAL EN AUTOMATISCHE SPOORKEUZE
 
@@ -43,7 +84,7 @@ Als je de taalkeuze in versie 1.4 al hebt gemaakt, wordt die overgenomen.
 • Kies apart je voorkeur voor geluid en ondertiteling. Elke keuze heeft een
   eigen schakelaar. Een andere taal kiezen schakelt die optie in. Controleer
   beide schakelaars en klik op ‘Opslaan en doorgaan’.
-• De app controleert bestaande en nieuwe films op ingebouwde sporen. Ontbreekt
+• De app controleert bestaande en nieuwe films op sporen en losse ondertitels. Ontbreekt
   jouw taal, dan zoekt hij voor dat spoor naar Engels. Is Engels ook afwezig,
   dan blijft de gewone geluidskeuze van kracht en blijft automatische
   ondertiteling uit. Dit werkt per spoor en staat los van de taal van de app.
@@ -104,7 +145,7 @@ SNEL BEGINNEN
 
 6. De pc moet aan en wakker blijven. Je kunt SkaffaCast minimaliseren.
    Klik op 'Stop server' of sluit SkaffaCast om alle streams te stoppen.
-   De server start nooit automatisch bij het openen van de app.
+   Automatisch starten van de server staat standaard uit.
 
 
 ONDERTITELING KIEZEN
@@ -146,7 +187,7 @@ Een lokaal, onbeveiligd MKV-bestand wordt tijdens het afspelen omgezet.
 Je hoeft een grote film dus niet vooraf te kopiëren. SkaffaCast leest het
 eerste videospoor zonder albumhoes en het gekozen audiospoor. Zonder keuze
 wordt bij omzetting het eerste aanwezige geluidsspoor gebruikt.
-De meegeleverde FFmpeg-versie maakt MPEG-2-video met AC-3-stereogeluid.
+Standaard maakt FFmpeg MPEG-2-video met AC-3-stereogeluid.
 De uitvoer is 25 beelden per seconde. HDR-tonemapping wordt niet toegepast.
 SkaffaCast leest geen schijven, Blu-raymenu's, ISO-images of beveiligde media.
 
