@@ -17,7 +17,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("SkaffaCast")]
 [assembly: AssemblyCompany("SkaffaWilly")]
 [assembly: AssemblyDescription("Made By SkaffaWilly")]
-[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyVersion("1.6.1.0")]
 namespace SkaffaCast {
 internal class Program {
     [STAThread] public static int Main(string[] args){
@@ -55,7 +55,23 @@ internal partial class Interface {
     TextBox search,client;
     ComboBox networks,res;
     internal static byte[] Logo(){
-        using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png"))using(var ms=new MemoryStream()){s.CopyTo(ms);return ms.ToArray();}
+        // Keep the 1.6.0 DLNA artwork at its original size. The PS3 otherwise
+        // puts its silver text on a white menu tile.
+        using(var source=Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png"))
+        using(var original=new System.Drawing.Bitmap(source))
+        using(var tile=new System.Drawing.Bitmap(original.Width,original.Height))
+        using(var ms=new MemoryStream()){
+            using(var g=System.Drawing.Graphics.FromImage(tile)){
+                g.Clear(System.Drawing.Color.FromArgb(9,15,29));
+                // Explicit pixel coordinates avoid DPI scaling of the 120x120 resource.
+                g.InterpolationMode=System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+                g.PixelOffsetMode=System.Drawing.Drawing2D.PixelOffsetMode.Half;
+                var area=new System.Drawing.Rectangle(0,0,original.Width,original.Height);
+                g.DrawImage(original,area,area,System.Drawing.GraphicsUnit.Pixel);
+            }
+            tile.Save(ms,System.Drawing.Imaging.ImageFormat.Png);
+            return ms.ToArray();
+        }
     }
     internal T Find<T>(string id)where T:class{return window.FindName(id) as T;}
     TextBlock T(string id){return Find<TextBlock>(id);}
@@ -88,7 +104,7 @@ internal partial class Interface {
             var oldPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"LumenPS3","bibliotheek.xml");
             lib.Load(!File.Exists(path)&&File.Exists(oldPath)?oldPath:path);
         }
-        SetupLanguages();SetupCaptions();SetupUpdates(test);SetupAppearance();SetupMonitor(test);SetupMissing();
+        SetupLanguages();SetupCaptions();SetupUpdates(test);SetupAppearance();SetupMonitor(test);SetupMissing();SetupGpu();
         B("Sound").Click+=(s,e)=>OpenAudio();
         B("AudioReset").Click+=(s,e)=>ApplyAudio(true);
         ReloadNetworks();
@@ -136,7 +152,7 @@ internal partial class Interface {
             if(installing){e.Cancel=true;CancelDownload();return;}
             if(subJob!=null)subJob.Cancel();
             if(busy){e.Cancel=true;if(cancel!=null){cancel.Cancel();Message(L.T("stopping"));}return;}
-            closing=true;checkCancel.Cancel();if(scanJob!=null)scanJob.Cancel();
+            closing=true;CancelGpuCheck();checkCancel.Cancel();if(scanJob!=null)scanJob.Cancel();
             if(scanDirty)Save();
             if(server!=null)server.Dispose();
             ShutdownDesktop();
@@ -153,7 +169,7 @@ internal partial class Interface {
     bool DialogOpen(){return Find<Grid>("Overlay").Visibility==Visibility.Visible;}
     void CloseDialog(){
         if(installing){CancelDownload();return;}
-        updatesOpen=false;Show("UpdatePanel",false);
+        CancelGpuCheck();updatesOpen=false;Show("UpdatePanel",false);
         if(subJob!=null)subJob.Cancel();
         if(preparing)return;
         if(editingSettings){PickHex(lib.Accent,true);editingSettings=false;}
@@ -178,6 +194,8 @@ internal partial class Interface {
         Find<CheckBox>("AutoEnglish").IsChecked=lib.AutoEnglish==true;
         Find<CheckBox>("AutoAudio").IsChecked=lib.AutoAudio==true;
         Find<CheckBox>("Gpu").IsChecked=lib.Accelerate;
+        Find<ComboBox>("GpuChoice").SelectedIndex=GpuOptions.Index(lib.GpuEncoder);
+        UpdateGpuPanel();
         client.Text=lib.Client;res.SelectedIndex=lib.HD?1:0;
         Find<StackPanel>("Prefs").IsEnabled=server==null;
         T("Lock").Text=server!=null?L.T("lock"):"";
@@ -199,6 +217,7 @@ internal partial class Interface {
             }
             if(!SaveStartup()){PersonalPage(true);return;}
             lib.Accelerate=Find<CheckBox>("Gpu").IsChecked==true;
+            lib.GpuEncoder=ChosenGpu();
             lib.Client=client.Text.Trim();lib.Network=n==null?"":n.Name;lib.HD=res.SelectedIndex==1;
             State();
         }

@@ -103,6 +103,9 @@ internal partial class Checks {
         networks.ItemsSource=new[]{new Lan{Name="Ethernet",Address=IPAddress.Parse("192.168.1.10")}};networks.SelectedIndex=0;
         Snap(settings,"preview-switch",1084,689);
         Snap(settings,"settings-small",930,578);
+        settings.Find<CheckBox>("Gpu").IsChecked=true;
+        settings.Find<ComboBox>("GpuChoice").SelectedIndex=1;
+        Snap(settings,"preview-gpu",1084,689);
         Click(settings,"Back");
         var online=new Interface(true);
         online.lib.Add(new[]{demo,pgs});online.Refresh();

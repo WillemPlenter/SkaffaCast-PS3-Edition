@@ -87,12 +87,23 @@ internal partial class Checks {
         Check(((SolidColorBrush)app.window.Resources["accent"]).Color.R==97,"cancel restores accent");
         Click(app,"Settings");
         app.Find<CheckBox>("Gpu").IsChecked=true;
+        var gpuChoice=app.Find<ComboBox>("GpuChoice");gpuChoice.SelectedIndex=1;
+        Check(app.Find<StackPanel>("GpuPanel").Visibility==Visibility.Visible,"GPU encoder selector appears");
+        Click(app,"GpuTest");Until(()=>!app.TestingGpu,"silent encoder test finishes");
+        Check(app.Find<TextBlock>("GpuResult").Text.Contains("NVENC"),"GPU test reports the selected encoder");
         Click(app,"PersonalTab");
         foreach(string name in new[]{"AutoServe","TraySwitch","WarnSubs"})app.Find<CheckBox>(name).IsChecked=true;
         color.Text="#AF92FF";Snap(app,"preview-personal",1084,689);
         Click(app,"Apply");Click(app,"UsageButton");
         var again=new Library();again.Load(Path.GetFullPath("test-ui.xml"));
         Check(again.NotifyMissing&&again.StartInTray&&again.AutoServer&&again.ShowUsage&&again.Accelerate&&again.Accent=="#AF92FF","save both tabs, resources and accent color");
+        Check(again.GpuEncoder=="h264_nvenc"&&again.Accelerate,"NVIDIA preference persists");
+        var old=System.Xml.Linq.XElement.Load("test-ui.xml");
+        old.Attribute("gpuEncoder").Remove();old.Save("test-160.xml");
+        var migrated=new Library();migrated.Load(Path.GetFullPath("test-160.xml"));
+        Check(!migrated.Accelerate&&migrated.AutoServer&&migrated.StartInTray&&migrated.Accent==again.Accent,"reset old AAC GPU toggle only");
+        Check(GpuOptions.Candidates("h264_nvenc",GpuOptions.All).SequenceEqual(new[]{"h264_nvenc","h264_amf","h264_qsv"}),"NVIDIA first, then AMD and Intel before CPU");
+        Check(GpuOptions.Candidates("auto",GpuOptions.All).First()=="h264_nvenc","NVIDIA first on every automatic attempt");
         var example=item(first).Snapshot();example.FileName=@"D:\Movies\Blue Shores S03E01.mkv";
         app.lib.Items.Add(example);app.Refresh();
         var report=new Interface(true);
@@ -123,6 +134,11 @@ internal partial class Checks {
         Check(fresh.Total==8192&&fresh.Session==0,"lifetime traffic separate from session");
         var movie=new Track(Path.GetFullPath("multiaudio.mkv"),"");
         movie.Sub=Caption.Probe(movie,CancellationToken.None).First();movie.Sub.Prepare(movie,CancellationToken.None);
+        movie.AudioIndex=1;
+        foreach(var codec in GpuOptions.All){
+            var args=Converter.Options(movie,true,codec);
+            Check(args.Contains("-map 0:a:1 ")&&args.Contains("-c:a ac3 -ac 2 -ar 48000 -b:a 192k")&&!args.Contains("-c:a aac"),"selected stereo AC-3 track for "+codec);
+        }
         string mode="";
         using(var gpu=new Server(lan,null,ui.lib.Uuid,false,Interface.Logo(),msg=>mode=msg){Accelerate=true})
         using(var web=new WebClient{Proxy=null,Encoding=Encoding.UTF8}){
@@ -130,9 +146,30 @@ internal partial class Checks {
             var url=Browse(web,gpu.Host,movie.Id,0,0,true).Descendants(Catalog.Didl+"res").Single().Value;
             web.DownloadFile(url,"auto-gpu.mpg");
             Check(new FileInfo("auto-gpu.mpg").Length>60000&&(mode.Contains("GPU")||mode.Contains("CPU")),"automatic video encoder with subtitles and audio");
-            gpu.Encoders=new[]{"invalid_hardware_encoder"};
+            int count=PacketCount("auto-gpu.mpg");
+            Check(count>=30&&count<35,"one second of selected AC-3 in live stream");
+            gpu.GpuEncoder="h264_nvenc";gpu.Encoders=new[]{"h264_qsv","h264_amf"};
+            web.DownloadFile(url,"alternate-gpu.mpg");
+            Check(!mode.Contains("NVENC")&&PacketCount("alternate-gpu.mpg")>=30,
+                "unavailable NVIDIA tried remaining GPUs with audio, used "+(mode.Contains("AMF")?"AMF":mode.Contains("QSV")?"QSV":"CPU"));
+            gpu.Encoders=new string[0];
             web.DownloadFile(url,"cpu-retry.mpg");
-            Check(new FileInfo("cpu-retry.mpg").Length>60000&&mode.Contains("CPU"),"failed hardware encoder retries CPU before headers");
+            Check(new FileInfo("cpu-retry.mpg").Length>60000&&mode.Contains("CPU"),"only use software once all GPUs are unavailable");
+            count=PacketCount("cpu-retry.mpg");
+            Check(count>=30&&count<35,"matched AC-3 audio on CPU fallback");
+            gpu.GpuEncoder="auto";gpu.Encoders=new[]{"invalid_hardware_encoder"};
+            web.DownloadFile(url,"auto-retry.mpg");
+            Check(mode.Contains("CPU")&&PacketCount("auto-retry.mpg")>=30,"failed encoder startup retries with audio before headers");
+        }
+        var surround=new Track(Path.GetFullPath("test-surround.mkv"),"");
+        surround.Sub=Caption.Probe(surround,CancellationToken.None).Single();surround.AudioIndex=0;
+        using(var fixedGpu=new Server(lan,null,ui.lib.Uuid,true,Interface.Logo(),msg=>mode=msg){Accelerate=true,GpuEncoder="h264_nvenc"})
+        using(var web=new WebClient{Proxy=null,Encoding=Encoding.UTF8}){
+            fixedGpu.Start(new[]{surround});
+            var url=Browse(web,fixedGpu.Host,surround.Id,0,0,true).Descendants(Catalog.Didl+"res").Single().Value;
+            web.DownloadFile(url,"fixed-1080.mpg");
+            Check((mode.Contains("CPU")||mode.Contains("GPU"))&&PacketCount("fixed-1080.mpg")>=60,
+                "1080p with PGS and 5.1 source, stereo output via "+(mode.Contains("NVENC")?"NVENC":mode.Contains("AMF")?"AMF":mode.Contains("QSV")?"QSV":"CPU fallback"));
         }
         foreach(string language in L.Codes){
             L.Set(language,app.window);

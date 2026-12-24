@@ -48,12 +48,12 @@ internal class Catalog {
             new XElement(D+"SCPDURL","/"+path+".xml"),new XElement(D+"controlURL","/control/"+path),new XElement(D+"eventSubURL","/event/"+path));
     }
     static XElement Spec(XNamespace ns){return new XElement(ns+"specVersion",new XElement(ns+"major",1),new XElement(ns+"minor",0));}
-    internal const string IconPath="/icon-ps3-edition.png";
+    internal const string IconPath="/icon-ps3-edition-161.png";
     internal string Description(string uuid){
         return Xml(new XElement(D+"root",new XAttribute(XNamespace.Xmlns+"dlna",Dlna),Spec(D),new XElement(D+"URLBase",host),
             new XElement(D+"device",new XElement(D+"deviceType",Device),new XElement(D+"friendlyName","SkaffaCast PS3 Edition"),
                 new XElement(D+"manufacturer","SkaffaWilly"),new XElement(D+"modelDescription","DLNA Media Server"),
-                new XElement(D+"modelName","SkaffaCast PS3 Edition"),new XElement(D+"modelNumber","1.6.0"),new XElement(D+"serialNumber",uuid),
+                new XElement(D+"modelName","SkaffaCast PS3 Edition"),new XElement(D+"modelNumber","1.6.1"),new XElement(D+"serialNumber",uuid),
                 new XElement(D+"UDN","uuid:"+uuid),new XElement(Dlna+"X_DLNADOC","DMS-1.50"),
                 new XElement(D+"iconList",new XElement(D+"icon",new XElement(D+"mimetype","image/png"),new XElement(D+"width",120),new XElement(D+"height",120),new XElement(D+"depth",32),new XElement(D+"url",IconPath))),
                 new XElement(D+"serviceList",Service("ContentDirectory",CD,"content"),Service("ConnectionManager",CM,"connection")))));

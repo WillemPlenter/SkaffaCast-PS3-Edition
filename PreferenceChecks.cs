@@ -13,13 +13,14 @@ using System.Xml.Linq;
 namespace SkaffaCast {
 internal partial class Checks {
     static int PacketCount(string file){
-        var info=new ProcessStartInfo(Path.GetFullPath("ffprobe.exe"),"-v error -select_streams a -count_packets -show_entries stream=codec_name,nb_read_packets -of xml "+file){
+        var info=new ProcessStartInfo(Path.GetFullPath("ffprobe.exe"),"-v error -select_streams a -count_packets -show_entries stream=codec_name,nb_read_packets,channels,sample_rate,bit_rate -of xml "+file){
             UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true
         };
         using(var p=Process.Start(info)){
             var audio=XElement.Parse(p.StandardOutput.ReadToEnd()).Element("streams").Elements("stream").Single();
             p.WaitForExit();
-            Check(p.ExitCode==0&&(string)audio.Attribute("codec_name")=="ac3","AC-3 stream in "+file);
+            Check(p.ExitCode==0&&(string)audio.Attribute("codec_name")=="ac3"&&(int)audio.Attribute("channels")==2&&
+                    (int)audio.Attribute("sample_rate")==48000&&(int)audio.Attribute("bit_rate")==192000,"48 kHz stereo AC-3 stream in "+file);
             return (int)audio.Attribute("nb_read_packets");
         }
     }

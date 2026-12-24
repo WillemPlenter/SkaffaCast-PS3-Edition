@@ -45,7 +45,7 @@ internal class Lan {
     }
 }
 internal partial class Server : IDisposable {
-    const string Agent="Windows/10.0 UPnP/1.0 SkaffaCast/1.6.0 DLNADOC/1.50";
+    const string Agent="Windows/10.0 UPnP/1.0 SkaffaCast/1.6.1 DLNADOC/1.50";
     internal Traffic Meter=new Traffic();
     readonly Lan lan;
     readonly IPAddress only;
@@ -173,7 +173,7 @@ internal partial class Server : IDisposable {
         if(verb=="GET"||head){
             if(path=="/device.xml")Reply(s,200,cat.Description(uuid),head);
             else if(path=="/content.xml"||path=="/connection.xml")Reply(s,200,Catalog.Scpd(path=="/content.xml"),head);
-            else if(path==Catalog.IconPath||path=="/icon.png"){Headers(s,200,"image/png",icon.Length,"");if(!head)s.Write(icon,0,icon.Length);}
+            else if(path==Catalog.IconPath||path=="/icon-ps3-edition.png"||path=="/icon.png"){Headers(s,200,"image/png",icon.Length,"");if(!head)s.Write(icon,0,icon.Length);}
             else if(path.StartsWith("/media/",StringComparison.Ordinal)){
                 Track t;
                 if(!cat.Tracks.TryGetValue(path.Substring(7).Split('.')[0],out t)||path!="/media/"+t.Id+t.OutExt){Reply(s,404,"",head);return;}
@@ -230,18 +230,18 @@ internal partial class Server : IDisposable {
         }
     }
     internal bool Accelerate;
-    // Probe the actual movie. An unsupported driver can reject a listed codec.
-    internal string[] Encoders={"h264_nvenc","h264_qsv","h264_amf"};
-    volatile string preferredEncoder;
+    internal string GpuEncoder=GpuOptions.Auto;
+    internal string[] Encoders=GpuOptions.All;
     void Live(NetworkStream s,IPAddress ip,Track t,string extra){
-        var choices=Accelerate&&!t.Music?Encoders:new string[0];
-        var preferred=preferredEncoder;
-        foreach(var encoder in choices.OrderByDescending(c=>c==preferred)){
-            if(TryLive(s,ip,t,extra,encoder))return;
+        bool accelerated=Accelerate&&!t.Music;
+        if(accelerated){
+            foreach(var encoder in GpuOptions.Candidates(GpuEncoder,Encoders)){
+                if(TryLive(s,ip,t,extra,encoder,false))return;
+            }
         }
-        TryLive(s,ip,t,extra,null);
+        TryLive(s,ip,t,extra,null,accelerated);
     }
-    bool TryLive(NetworkStream s,IPAddress ip,Track t,string extra,string encoder){
+    bool TryLive(NetworkStream s,IPAddress ip,Track t,string extra,string encoder,bool fallback){
         string exe=Converter.FFmpeg();
         if(exe==null){Reply(s,503,"",true);return true;}
         var si=new ProcessStartInfo(exe,"-nostdin -hide_banner -loglevel error"+Converter.Input+"\""+t.FileName+"\" "+Converter.Options(t,hd,encoder)+" pipe:1"){
@@ -265,8 +265,7 @@ internal partial class Server : IDisposable {
                     Reply(s,500,"",true);note(L.T("ffFail")+" "+error);return true;
                 }
                 // Never restart a movie after sending the HTTP headers or media.
-                if(encoder!=null)preferredEncoder=encoder;
-                string mode=t.Music?"":encoder==null?"CPU":"GPU · "+encoder.Substring(5).ToUpperInvariant();
+                string mode=t.Music?"":encoder!=null?"GPU · "+GpuOptions.Name(encoder):fallback?L.F("cpuFallback","GPU"):"CPU";
                 note(L.F("stream",ip)+"   •   "+t.Title+"   "+mode);
                 Headers(s,200,t.Mime,-1,extra);
                 using(var transfer=Meter.Begin(t,ip,mode))

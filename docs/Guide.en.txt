@@ -1,11 +1,11 @@
 ﻿SkaffaCast  •  PS3 Edition
 Made By SkaffaWilly
 Developed with assistance from OpenAI Codex.
-Version 1.6.0   |   Windows 10 and 11 (64-bit)
+Version 1.6.1   |   Windows 10 and 11 (64-bit)
 
 UPDATES AND WINDOWS STARTUP
 
-Moving from 1.4.1 or earlier? Close the app and extract 1.6.0 into a
+Moving from 1.4.1 or earlier? Close the app and extract 1.6.1 into a
 writable folder. Open SkaffaCast.exe there. Your library stays in your
 Windows profile. If necessary, unpin the old shortcut and pin the new app.
 
@@ -58,12 +58,21 @@ Music and titles you manually set to Off are excluded.
 
 LIVE GPU ENCODING (BETA)
 
-Stop the server and open Settings → Media & network. Enable GPU encoding
-and restart the server. SkaffaCast tries NVIDIA, Intel and AMD H.264
-encoders with AAC-LC audio in MPEG-TS. If none starts, it uses CPU
-conversion before sending video. Look for GPU or CPU in the banner.
-Decoding, subtitles and saved copies still use the CPU. Disable this
-option if the PS3 cannot play a stream or the picture breaks up.
+Stop the server. Open Settings → Media & network. After upgrading from
+v1.6.0 the GPU option starts off, even if you previously enabled it.
+To try it again, turn it on, choose an encoder and click Test GPU.
+This tests video encoding silently on this PC. It does not test the PS3.
+Save, restart the server and start playback at low volume.
+
+Choose NVIDIA · NVENC to try NVIDIA first. If unavailable, SkaffaCast
+tries AMD and Intel before the CPU. Each stream retries your preference. Check the banner for the active encoder. The Windows ZIP
+includes a build compatible with NVIDIA's 570 and 580 driver series.
+Keep the included FFmpeg and FFprobe together when updating manually.
+
+Both conversion paths use stereo AC-3 at 48 kHz. GPU video uses H.264 in
+MPEG-TS. Decoding, subtitles and saved copies still use the CPU. If the
+console plays video without audio, stop the server, turn off GPU encoding
+and restart playback at low volume. Direct playback is unchanged.
 
 GET STARTED
 
@@ -149,10 +158,9 @@ are stored per Windows user in %LOCALAPPDATA%\SkaffaCastPS3\bibliotheek.xml.
 The Ondertitels subfolder stores extracted text and can be cleared after
 closing the app. You may then need to select text tracks again. The portable
 ZIP contains no personal media or settings. On another PC select local files
-there. The server stays off until you start it.
+there. Server auto-start is off by default.
 
 SkaffaCast is an independent application. FFmpeg and FFprobe are separate,
-unmodified programs from the Gyan 9.1 Essentials build. See FFmpeg-info for
+unmodified programs from FFmpeg-Builds 8.1.4. See FFmpeg-info for
 the GNU GPL v3 license and build information, and Lees mij.txt for source
 links and the original archive checksum.
-

@@ -181,12 +181,32 @@ internal partial class Checks {
             var advertised=XElement.Parse(c.DownloadString(host+"device.xml")).Descendants(Catalog.D+"icon").Single();
             var iconBytes=c.DownloadData(new Uri(new Uri(host),advertised.Element(Catalog.D+"url").Value));
             Check(iconBytes.SequenceEqual(c.DownloadData(host+"icon.png")),"new and cached DLNA icon URLs serve identical artwork");
+            Check(iconBytes.SequenceEqual(c.DownloadData(host+"icon-ps3-edition.png")),"v1.6.0 icon address preserved");
+            using(var art=typeof(Interface).Assembly.GetManifestResourceStream("logo.png"))
+            using(var sha=System.Security.Cryptography.SHA256.Create()){
+                Check(BitConverter.ToString(sha.ComputeHash(art)).Replace("-","")=="9C2477CA504F456542D3666A5C8492EC0D2145C69DA3EAB5FBECB7CAAF792612",
+                    "exact original DLNA artwork and lettering from v1.6.0");
+            }
             File.WriteAllBytes("received-icon.png",iconBytes);
             using(var iconData=new MemoryStream(iconBytes)){
                 var serverLogo=BitmapFrame.Create(iconData,BitmapCreateOptions.None,BitmapCacheOption.OnLoad);
                 Check(iconBytes.SequenceEqual(Interface.Logo())&&serverLogo.PixelWidth==120&&serverLogo.PixelHeight==120,"SkaffaCast DLNA icon");
                 var pixels=new byte[120*120*4];
                 new FormatConvertedBitmap(serverLogo,PixelFormats.Bgra32,null,0).CopyPixels(pixels,120*4,0);
+                using(var art=typeof(Interface).Assembly.GetManifestResourceStream("logo.png")){
+                    var reference=new byte[pixels.Length];
+                    new FormatConvertedBitmap(BitmapFrame.Create(art),PixelFormats.Bgra32,null,0).CopyPixels(reference,120*4,0);
+                    var background=new[]{29,15,9};
+                    for(int i=0;i<reference.Length;i+=4){
+                        int alpha=reference[i+3];
+                        for(int channel=0;channel<3;channel++){
+                            int expected=(reference[i+channel]*alpha+background[channel]*(255-alpha)+127)/255;
+                            if(Math.Abs(pixels[i+channel]-expected)>2)throw new Exception("DPI scaling or clipping in server icon at pixel "+i/4);
+                        }
+                    }
+                    Check(true,"all 14,400 DLNA pixels preserve the original artwork over the background");
+                }
+                Check(pixels[3]==255&&pixels[2]<30&&pixels[1]<30&&pixels[0]<30,"dark backing for the silver lettering");
                 Check(Enumerable.Range(106*120,7*120).Count(i=>pixels[i*4+3]>64&&pixels[i*4+2]>70)>75,"PS3 Edition lettering present at bottom");
             }
             Check(((BitmapSource)ui.Find<Image>("Logo").Source).PixelWidth==1254,"original logo resource");

@@ -369,6 +369,18 @@
        <CheckBox DockPanel.Dock="Right" Name="Gpu" Template="{StaticResource Switch}" Cursor="Hand" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource gpuLive}"/>
        <TextBlock Text="{DynamicResource gpuLive}" Margin="0,0,10,0" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center"/>
       </DockPanel>
+      <StackPanel Name="GpuPanel" Visibility="Collapsed" Margin="0,8,0,0">
+       <DockPanel>
+        <Button Name="GpuTest" DockPanel.Dock="Right" Content="{DynamicResource testGpu}" Padding="14,6" Margin="9,0,0,0"/>
+        <ComboBox Name="GpuChoice" Padding="7" AutomationProperties.Name="{DynamicResource gpuLive}">
+         <ComboBoxItem Content="{DynamicResource gpuAuto}"/>
+         <ComboBoxItem Content="NVIDIA  ·  NVENC"/>
+         <ComboBoxItem Content="Intel  ·  Quick Sync"/>
+         <ComboBoxItem Content="AMD  ·  AMF"/>
+        </ComboBox>
+       </DockPanel>
+       <TextBlock Name="GpuResult" TextWrapping="Wrap" Foreground="{DynamicResource mint}" FontSize="13" Margin="0,6,0,0"/>
+      </StackPanel>
       <TextBlock Name="Lock" Foreground="#FFCA7D" Margin="0,5,0,0" TextWrapping="Wrap"/>
      </StackPanel>
      <TextBlock Name="Guide" TextWrapping="Wrap" LineHeight="22" Foreground="#D1D9E7"/>

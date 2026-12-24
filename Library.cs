@@ -93,6 +93,7 @@ internal class Library {
     }
     public string Uuid=Guid.NewGuid().ToString(), Network="", Client="";
     public bool HD,AutoServer,StartInTray,ShowUsage,NotifyMissing,Accelerate;
+    public string GpuEncoder=GpuOptions.Auto;
     public string Accent="#61E7FA";
     public bool? AutoEnglish;
     public bool? AutoAudio;
@@ -131,7 +132,7 @@ internal class Library {
                 i.AudioIndex>=0?new XAttribute("audioLanguage",i.AudioLanguage):null,
                 i.Scanned?new XAttribute("scanned",i.Stamp):null,
                 i.Scanned&&i.SidecarStamp!=""?new XAttribute("sidecars",i.SidecarStamp):null,i.Sub.Save())));
-        root.Add(new XAttribute("hd",HD),new XAttribute("autoServer",AutoServer),new XAttribute("tray",StartInTray),new XAttribute("gpu",Accelerate),new XAttribute("notifyMissing",NotifyMissing),new XAttribute("showUsage",ShowUsage),new XAttribute("accent",Accent));
+        root.Add(new XAttribute("hd",HD),new XAttribute("autoServer",AutoServer),new XAttribute("tray",StartInTray),new XAttribute("gpu",Accelerate),new XAttribute("gpuEncoder",GpuOptions.Valid(GpuEncoder)),new XAttribute("notifyMissing",NotifyMissing),new XAttribute("showUsage",ShowUsage),new XAttribute("accent",Accent));
         if(AutoEnglish.HasValue)root.Add(new XAttribute("autoEnglish",AutoEnglish.Value));
         if(AutoAudio.HasValue)root.Add(new XAttribute("autoAudio",AutoAudio.Value));
         root.Add(new XAttribute("locale",Locale));
@@ -145,7 +146,10 @@ internal class Library {
         HD=(bool?)root.Attribute("hd")??false;
         AutoServer=(bool?)root.Attribute("autoServer")??false;
         StartInTray=(bool?)root.Attribute("tray")??false;
-        Accelerate=(bool?)root.Attribute("gpu")??false;
+        // The original GPU profile used AAC. Require explicit opt-in after migration.
+        var requested=(string)root.Attribute("gpuEncoder");
+        GpuEncoder=GpuOptions.Valid(requested);
+        Accelerate=requested==GpuEncoder&&((bool?)root.Attribute("gpu")??false);
         NotifyMissing=(bool?)root.Attribute("notifyMissing")??false;
         ShowUsage=(bool?)root.Attribute("showUsage")??false;
         Accent=(string)root.Attribute("accent")??"#61E7FA";
@@ -183,10 +187,14 @@ internal class Library {
 internal class Converter {
     public const string Input=" -protocol_whitelist file -format_whitelist aac,aiff,asf,avi,flac,flv,matroska,webm,mov,mp4,m4a,3gp,3g2,mj2,mp3,mpeg,mpegts,mpegvideo,mxf,ogg,wav -i ";
     public static bool Available=FFmpeg()!=null;
+    internal static string VideoEncoder(string encoder,bool hd){
+        string rate=hd?"-b:v 14500k -maxrate 22000k -bufsize 6000k":"-b:v 6500k -maxrate 9000k -bufsize 1835k";
+        if(encoder==null)return "-c:v mpeg2video -g 15 -bf 2 "+rate;
+        return "-c:v "+encoder+" -profile:v high -level:v 4.1 -g 25 -bf 0 "+rate;
+    }
     public static string Options(Track t,bool hd,string encoder=null){
         if(t.Music)return "-map 0:a:0 -vn -ac 2 -ar 44100 -c:a libmp3lame -b:a 256k -f mp3";
         string scale=hd?"1920:1080":"1280:720";
-        string rate=hd?"-b:v 14500k -maxrate 22000k -bufsize 6000k":"-b:v 6500k -maxrate 9000k -bufsize 1835k";
         string vf="scale="+scale+":force_original_aspect_ratio=decrease:force_divisible_by=2,pad="+scale+":(ow-iw)/2:(oh-ih)/2,setsar=1,fps=25,format=yuv420p";
         string map;
         if(t.Sub.Bitmap){
@@ -196,11 +204,9 @@ internal class Converter {
             map="-map 0:V:0 -vf \""+vf+"\"";
         }
         string audio=t.AudioIndex<0?"0:a:0?":"0:a:"+t.AudioIndex.ToString(CultureInfo.InvariantCulture);
-        if(encoder!=null){
-            return map+" -map "+audio+" -dn -c:v "+encoder+" -profile:v high -level:v 4.1 -g 25 -bf 0 "+rate+
-                " -c:a aac -profile:a aac_low -ac 2 -ar 48000 -b:a 192k -f mpegts";
-        }
-        return map+" -map "+audio+" -dn -c:v mpeg2video -g 15 -bf 2 "+rate+" -c:a ac3 -ac 2 -ar 48000 -b:a 192k -f vob";
+        // Keep the PS3 audio track identical for software and hardware encoding.
+        return map+" -map "+audio+" -dn "+VideoEncoder(encoder,hd)+
+            " -c:a ac3 -ac 2 -ar 48000 -b:a 192k "+(encoder==null?"-f vob":"-mpegts_flags +resend_headers -f mpegts");
     }
     public static string Folder(Track t){return t.Sub.Enabled&&!t.Sub.Bitmap?Caption.Cache:AppDomain.CurrentDomain.BaseDirectory;}
     public static string FFmpeg(){

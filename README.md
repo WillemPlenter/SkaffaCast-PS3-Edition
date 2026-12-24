@@ -8,7 +8,7 @@ Stream movies and music from a Windows PC to a PlayStation 3 over your home netw
 
 **Made By SkaffaWilly** · Developed with assistance from **OpenAI Codex**.
 
-**[Download v1.6.0 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v1.6.0/SkaffaCast-PS3-Edition-v1.6.0-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.6.0) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
+**[Download v1.6.1 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v1.6.1/SkaffaCast-PS3-Edition-v1.6.1-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.6.1) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
 
 ![SkaffaCast library with the included test movie](docs/images/library.png)
 
@@ -24,9 +24,9 @@ Keep the PC awake while streaming. By default, devices on the selected local sub
 
 ## Updates and Windows startup
 
-**On v1.5.0?** Open **Updates → Check for updates**, then choose **Install and restart**. A running app checks again when you ask or relaunch it.
+**On v1.5.0 or v1.6.0?** Open **Updates → Check for updates**, then choose **Install and restart**. A running app checks again when you ask or relaunch it.
 
-**Moving from v1.4.1 or earlier?** Close SkaffaCast and extract [v1.6.0](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.6.0) into a writable folder once. Your library and preferences stay in your Windows profile.
+**Moving from v1.4.1 or earlier?** Close SkaffaCast and extract [v1.6.1](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.6.1) into a writable folder once. Your library and preferences stay in your Windows profile.
 
 - **[Updates](docs/images/updates.png)** checks for a newer stable GitHub release each time SkaffaCast opens. The check runs in the background. You can also select **Check for updates** yourself. The app works offline.
 - **Install and restart** downloads the Windows ZIP, checks the file size and GitHub's SHA-256 digest, updates the application in the same folder and reopens it. Choose **Later** to keep using your current version. Stop the server and let track scans finish before installing.
@@ -54,7 +54,16 @@ Track recognition depends on the language tags and titles in the file. The app a
 - Under **Startup & appearance**, enable **Show videos without matching subtitles after a scan** to see a [single report](docs/images/report.png) after automatic subtitle selection. Click **CC** to reopen it. The list excludes music and titles set to Off by hand. Unlabelled files can be selected manually.
 - Choose an accent on the color wheel, adjust brightness or enter a hex color. **Back** discards your preview.
 - During transfers the [library banner](docs/images/activity.png) shows the title, client and active encoder. **Resources** shows CPU and RAM for the app and its FFmpeg tools, current speed, and media bytes sent this session and across sessions. These are local network transfers, including retransmitted ranges. Buffering can finish before playback does.
-- To try GPU encoding, stop the server, enable **Use GPU for live video conversion (beta)** under **Media & network**, save and start the server. SkaffaCast tries NVIDIA, Intel and AMD H.264 encoders with AAC-LC audio in MPEG-TS, then retries on CPU if none can start. Video decoding, subtitle rendering and PS3 copies still use the CPU. Driver and console compatibility vary. Disable the option if playback fails.
+### GPU encoding and sound in v1.6.1
+
+Both CPU and GPU video conversion now send **stereo AC-3 at 48 kHz**. When upgrading from v1.6.0, GPU encoding starts off again. Start playback at a low volume. Direct playback and music are unchanged.
+
+1. Stop the server and open [Settings → Media & network](docs/images/gpu.png). Enable **Use GPU for live video conversion (beta)**.
+2. Select **NVIDIA · NVENC** to try NVIDIA first. If it cannot start, SkaffaCast tries AMD and Intel before using the CPU. Picking another encoder moves it to the front of the list. Each stream retries your preference.
+3. Click **Test GPU** for a silent local encoder check. Save, start the server and check the banner during playback. This test cannot check audio on the console.
+4. If the PS3 still has trouble with H.264 in MPEG-TS, turn GPU encoding off and try the CPU path. Video decoding, subtitle rendering and PS3 copies still use the CPU.
+
+Keep both bundled FFmpeg tools when updating by hand. This build of the maintained FFmpeg 8.1 branch uses [NVENC SDK 13.0](https://github.com/FFmpeg-Builds/FFmpeg-Builds/blob/ffcad35d070bd4931eca7d11357d5bf17a106f5a/scripts.d/50-ffnvcodec.sh) for compatibility with NVIDIA cards on older driver branches.
 
 ## Playback tips
 
@@ -77,6 +86,6 @@ See [Bouwen.txt](Bouwen.txt) for the local integration tests. Run them in a clea
 
 ## Third-party tools
 
-The Windows ZIP includes separate FFmpeg and FFprobe executables from the [Gyan Essentials build](https://www.gyan.dev/ffmpeg/builds/). The [build information](docs/ffmpeg/README.txt), [GPL v3 license](docs/ffmpeg/GPL-3.txt) and [FFmpeg source for the referenced revision](https://github.com/FFmpeg/FFmpeg/tree/74e4393595) are available separately.
+The Windows ZIP includes separate FFmpeg and FFprobe executables from the [FFmpeg-Builds 8.1.4 release](https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/ffcad35d070bd4931eca7d11357d5bf17a106f5a). The [build information](docs/ffmpeg/README.txt), [GPL v3 license](docs/ffmpeg/GPL-3.txt) and [FFmpeg source for the referenced revision](https://github.com/FFmpeg/FFmpeg/tree/f8dfad36134d31b03ddeeae99437f158578bb4bd) are available separately.
 
 SkaffaCast is an independent project by SkaffaWilly and is unaffiliated with Sony Interactive Entertainment.

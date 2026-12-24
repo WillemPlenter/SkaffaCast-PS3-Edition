@@ -137,7 +137,7 @@ internal partial class Interface {
         }
         if(!lib.Items.Any(x=>x.Shareable)){StartupIssue(L.T("needFiles"),false);return;}
         try{
-            var srv=new Server(lan,ip,lib.Uuid,lib.HD,Logo(),Later){Meter=traffic,Accelerate=lib.Accelerate};
+            var srv=new Server(lan,ip,lib.Uuid,lib.HD,Logo(),Later){Meter=traffic,Accelerate=lib.Accelerate,GpuEncoder=lib.GpuEncoder};
             srv.Start(lib.Items);server=srv;lib.Network=lan.Name;StopStartupRetry();Save();
             Message(L.T("openPS3"));
         }catch(Exception ex){

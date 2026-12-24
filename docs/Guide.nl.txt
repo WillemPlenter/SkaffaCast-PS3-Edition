@@ -2,11 +2,11 @@
 Made By SkaffaWilly
 Mede ontwikkeld met OpenAI Codex.
 
-Versie 1.6.0   |   Windows 10 en 11 (64-bit)
+Versie 1.6.1   |   Windows 10 en 11 (64-bit)
 
 UPDATES EN OPSTARTEN MET WINDOWS
 
-Gebruik je versie 1.4.1 of ouder? Sluit die versie en pak 1.6.0 eenmalig uit
+Gebruik je versie 1.4.1 of ouder? Sluit die versie en pak 1.6.1 eenmalig uit
 in een map waar je mag schrijven. Start SkaffaCast.exe vanuit die map.
 Je bibliotheek blijft in je Windows-profiel staan. Maak zo nodig het oude
 taakbalkpictogram los en maak de nieuwe app vast.
@@ -65,12 +65,24 @@ Muziek en video’s waarvoor je zelf Uit koos, blijven buiten de lijst.
 
 LIVE OMZETTEN MET DE GPU (BÈTA)
 
-Stop de server, zet de GPU-optie aan in Instellingen → Media en netwerk
-en start de server opnieuw. SkaffaCast probeert H.264 via NVIDIA, Intel
-en AMD met AAC-LC in MPEG-TS. Als geen encoder start, neemt de CPU het
-over vóór de overdracht. Bovenaan zie je GPU of CPU. Het uitlezen van
-video, de ondertitels en PS3-kopieën blijven CPU-werk. Zet de optie uit
-als je PS3 de stream niet afspeelt of het beeld hapert.
+Stop de server en open Instellingen → Media en netwerk. Na de overstap
+van v1.6.0 staat de GPU-optie uit, ook als je deze eerder had ingeschakeld.
+Zet de optie aan, kies je video-encoder en klik op GPU testen.
+Deze test werkt zonder geluid en controleert alleen de encoder op de pc.
+Sla de instellingen op, start de server en begin met een laag volume.
+
+Kies NVIDIA · NVENC om eerst NVIDIA te proberen. Lukt dat niet, dan
+probeert SkaffaCast AMD en Intel voordat de CPU het overneemt. Iedere
+stream probeert je voorkeur opnieuw. Bovenaan zie je de actieve
+encoder. De Windows-zip bevat een build die geschikt is voor de NVIDIA-
+drivers uit de 570- en 580-serie. Neem bij handmatig bijwerken ook de
+meegeleverde versies van FFmpeg en FFprobe over.
+
+Beide omzetmethodes gebruiken AC-3-stereo op 48 kHz. Met GPU-versnelling
+gebruikt de video H.264 in MPEG-TS. Het uitlezen van video, ondertitels
+en PS3-kopieën blijven CPU-werk. Krijg je op de PS3 beeld zonder geluid,
+stop dan de server, zet de GPU-optie uit en probeer het opnieuw op laag
+volume. Rechtstreeks afspelen blijft hetzelfde.
 
 TAAL EN AUTOMATISCHE SPOORKEUZE
 
@@ -253,12 +265,11 @@ De werking op een fysieke PS3 en de prestaties met jouw films en netwerk
 zijn niet geverifieerd.
 
 FFmpeg en FFprobe draaien als losse programma's. Het pakket bevat de ongewijzigde
-64-bit ffmpeg.exe en ffprobe.exe van Gyan, versie 9.1 Essentials, onder de GNU GPL versie 3.
+64-bit ffmpeg.exe en ffprobe.exe van FFmpeg-Builds, versie 8.1.4, onder de GNU GPL versie 3.
 Zie de map FFmpeg-info voor de licentie en de oorspronkelijke bouwinformatie.
-https://www.gyan.dev/ffmpeg/builds/
-https://github.com/FFmpeg/FFmpeg/tree/74e4393595
-https://github.com/FFmpeg/FFmpeg/archive/74e4393595.tar.gz
+https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/ffcad35d070bd4931eca7d11357d5bf17a106f5a
+https://github.com/FFmpeg/FFmpeg/tree/f8dfad36134d31b03ddeeae99437f158578bb4bd
+https://github.com/FFmpeg/FFmpeg/archive/f8dfad36134d31b03ddeeae99437f158578bb4bd.tar.gz
 
-SHA-256 van het opgehaalde oorspronkelijke ffmpeg-release-essentials.zip
-b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd
-
+SHA-256 van het opgehaalde oorspronkelijke FFmpeg-archief
+9bf7d2ae22d288781bbd7482513df23b7b1dd95b4e0cece97d7bfd0185239945
