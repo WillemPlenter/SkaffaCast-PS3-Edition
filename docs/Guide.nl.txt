@@ -1,0 +1,203 @@
+﻿SkaffaCast  •  PS3 Edition
+Made By SkaffaWilly
+Mede ontwikkeld met OpenAI Codex.
+
+Versie 1.4.1   |   Windows 10 en 11 (64-bit)
+
+HET TAAKBALKPICTOGRAM IN VERSIE 1.4.1
+
+Pak deze versie uit in een nieuwe map en start SkaffaCast.exe vanuit die map.
+Zie je nog een oud vastgemaakt pictogram, maak dat dan los van de taakbalk.
+Klik met rechts op de draaiende versie en kies ‘Aan de taakbalk vastmaken’.
+De app gebruikt de gekleurde S van SkaffaCast als Windows-pictogram.
+
+TAAL EN AUTOMATISCHE SPOORKEUZE
+
+Sluit een eerdere versie af en pak de nieuwe zip in een eigen map uit.
+Je bestaande bibliotheek en je opgeslagen keuzes blijven op deze pc staan.
+Als je de taalkeuze in versie 1.4 al hebt gemaakt, wordt die overgenomen.
+
+• Kies bij ‘App language’ je taal. De app start in het Engels. Je kunt ook
+  Nederlands, Duits, Frans, Spaans, vereenvoudigd Chinees of Japans kiezen.
+  Je kunt dit later wijzigen via ‘Settings’ of ‘Instellingen’.
+• Kies apart je voorkeur voor geluid en ondertiteling. Elke keuze heeft een
+  eigen schakelaar. Een andere taal kiezen schakelt die optie in. Controleer
+  beide schakelaars en klik op ‘Opslaan en doorgaan’.
+• De app controleert bestaande en nieuwe films op ingebouwde sporen. Ontbreekt
+  jouw taal, dan zoekt hij voor dat spoor naar Engels. Is Engels ook afwezig,
+  dan blijft de gewone geluidskeuze van kracht en blijft automatische
+  ondertiteling uit. Dit werkt per spoor en staat los van de taal van de app.
+• Voorbeeld met Japanse audio en Nederlandse ondertiteling. Heeft een MKV
+  Japanse audio en alleen Engelse ondertitels, dan hoor je Japans en zie je
+  Engelse tekst. De app maakt geen vertalingen.
+• Taalherkenning is afhankelijk van de taalcode en de spoortitel in het bestand.
+  Gewone ondertitels krijgen voorrang op SDH en daarna op alleen vertalingen.
+  Herkend regisseurscommentaar wordt overgeslagen. Bij een grote MKV kan het
+  voorbereiden van een tekstspoor enkele minuten duren. Wacht tot de scan klaar is.
+• Selecteer een film en kies ‘Audio’ of ‘CC Ondertiteling’ om zelf een spoor
+  te kiezen. De lijst toont de beschikbare sporen. Na ‘Opslaan’ gaat jouw keuze
+  voor, ook als je de originele audio of ‘Uit’ kiest. Met ‘Terug naar auto’
+  gebruik je weer de ingeschakelde automatische voorkeur voor die film.
+• Als je een schakelaar uitzet, vervallen alleen de automatische keuzes voor
+  dat type spoor. Open de map op de PS3 opnieuw en herstart de film om nieuwe
+  keuzes te gebruiken. Eerder gemaakte PS3-kopieën blijven ongewijzigd.
+• De schakelaar voor Engelse ondertitels uit versie 1.3 wordt overgenomen.
+  Versie 1.2 maakte geen onderscheid tussen ‘Uit’ en nog geen keuze.
+
+EERST EVEN TESTEN
+
+De map Testfilm bevat een stille film van 20 seconden. Voeg de MKV toe.
+Zet automatische ondertitels op Engels en wacht op ‘Engels · Auto’. Start de
+server en speel de film af onder Video op de PS3. Bij de blauwe tijdlijn
+verschijnt de tekst 'English subtitles are working.' Je kunt ook handmatig
+Nederlands of het losse .nl.srt-bestand kiezen via 'CC Ondertiteling'.
+
+SNEL BEGINNEN
+
+1. Pak de hele zip uit op de Windows-pc waar de films of muziek staan.
+   Laat SkaffaCast.exe, ffmpeg.exe en ffprobe.exe in dezelfde map staan.
+   Dubbelklik op SkaffaCast.exe.
+   De app gebruikt .NET Framework 4.8. Je hoeft geen serverdienst te installeren.
+
+2. Sleep bestanden of mappen in het venster. Je kunt ook 'Bestanden toevoegen'
+   of 'Map kiezen' gebruiken. De app onthoudt je selectie op deze pc.
+
+3. Controleer het netwerkadres bovenin. Verbind de PS3 en de pc met dezelfde
+   router. Kies bij Instellingen zo nodig de juiste wifi- of ethernetadapter.
+   Gebruik alleen een vertrouwd thuisnetwerk. Standaard kunnen alle apparaten
+   op het gekozen lokale subnet de gedeelde bestanden opvragen en kopiëren.
+   Je kunt bij Instellingen het IPv4-adres van de PS3 opgeven om de toegang
+   daartoe te beperken. De PS3 toont het adres bij de netwerkinstellingen.
+
+4. Klik op 'Start server'. Sta SkaffaCast in Windows Firewall alleen toe op
+   privénetwerken. Je hoeft geen routerpoorten naar internet open te zetten.
+
+5. Ga op de PS3 naar Instellingen → Netwerkinstellingen → Mediaserver
+   verbinding en kies Inschakelen. Open vervolgens op de PS3 een van deze
+   routes en kies je bestand.
+
+   Video  → SkaffaCast PS3 Edition → Films
+   Muziek → SkaffaCast PS3 Edition → Muziek
+
+   Verschijnt het pictogram niet, kies dan 'Zoeken naar mediaservers'
+   onder Video of Muziek. Open bij wijzigingen de map opnieuw.
+
+6. De pc moet aan en wakker blijven. Je kunt SkaffaCast minimaliseren.
+   Klik op 'Stop server' of sluit SkaffaCast om alle streams te stoppen.
+   De server start nooit automatisch bij het openen van de app.
+
+
+ONDERTITELING KIEZEN
+
+1. Selecteer één film op de pc. Klik op 'CC Ondertiteling'.
+2. Kies een ingebouwd spoor of een los bestand. SkaffaCast zoekt in de
+   map van de film naar bestanden met dezelfde naam en eventueel een taalcode.
+   Zo zie je bij Film.mkv bijvoorbeeld Film.srt, Film.nl.srt en Film.en.srt.
+   Voor andere bestandsnamen klik je op 'Bestand kiezen'. Je kunt ook
+   één ondertitelbestand in het venster slepen met de film geselecteerd.
+3. Kies bij tekstondertitels eventueel een andere grootte of timing.
+   De knoppen − en + verschuiven de tekst met 0,1 seconde. Voer bijvoorbeeld
+   0,5 in om de tekst een halve seconde later te tonen of -0,5 voor eerder.
+4. Klik op 'Opslaan'. De app onthoudt de keuze per film. De eerste keer
+   kan een tekstspoor uit een grote MKV halen enkele minuten duren.
+5. Start de film op de PS3. Stond hij al aan, stop dan het afspelen, open
+   de map opnieuw en start de film opnieuw. Om de ondertitels uit te zetten
+   kies je op de pc 'CC Ondertiteling' → 'Uit' → 'Opslaan'.
+
+SkaffaCast voegt de ondertiteling aan de videobeelden toe. Je kunt dus
+geen andere taal kiezen met de PS3-controller. Het origineel blijft intact.
+Een nieuw gemaakte PS3-kopie bevat de gekozen ondertiteling permanent.
+
+• Losse bestanden kunnen SRT, WebVTT (.vtt), ASS of SSA zijn. UTF-8 wordt
+  aanbevolen. Bij ASS en SSA kan de opmaak per regel voorrang krijgen.
+• Ingebouwde sporen zijn te kiezen als de film een ondersteund spoor bevat,
+  bijvoorbeeld SubRip, ASS of Blu-ray PGS. De lijst toont de taal voor zover
+  bekend. De grootte en timing van beeldondertitels zoals PGS liggen vast.
+• Tekst wordt lokaal bewaard in %LOCALAPPDATA%\SkaffaCastPS3\Ondertitels.
+  Na een wijziging in een los bestand kies je het opnieuw en sla je op.
+  Bij het verwijderen van een film uit de lijst kan de tekst bewaard blijven.
+  Je kunt deze map na afsluiten leegmaken en de sporen later opnieuw kiezen.
+• De app haalt geen ondertitels van internet op en vertaalt geen dialogen.
+
+
+MKV EN BLU-RAYBESTANDEN
+
+Een lokaal, onbeveiligd MKV-bestand wordt tijdens het afspelen omgezet.
+Je hoeft een grote film dus niet vooraf te kopiëren. SkaffaCast leest het
+eerste videospoor zonder albumhoes en het gekozen audiospoor. Zonder keuze
+wordt bij omzetting het eerste aanwezige geluidsspoor gebruikt.
+De meegeleverde FFmpeg-versie maakt MPEG-2-video met AC-3-stereogeluid.
+De uitvoer is 25 beelden per seconde. HDR-tonemapping wordt niet toegepast.
+SkaffaCast leest geen schijven, Blu-raymenu's, ISO-images of beveiligde media.
+
+• 720p is de standaard. Kies dit bij wifi of een minder snelle pc.
+• Stop de server en selecteer bij Instellingen 1080p voor meer detail.
+  Een netwerkkabel tussen de pc, router en PS3 wordt aanbevolen.
+• Bij live omzetting kunnen de eerste seconden langer duren. Doorspoelen
+  en hervatten zijn dan beperkt en de duur kan onbekend blijven.
+• Hapert de film of ziet de PS3 de stream als niet-ondersteund? Selecteer
+  de film en klik op 'PS3-kopie maken'. Kies een nieuwe bestandsnaam.
+  Na afloop staat de aparte .mpg in de lijst. Dit kan enkele gigabytes
+  per uur kosten. Gebruik op een externe schijf bij grote bestanden
+  een bestandssysteem dat bestanden groter dan 4 GB ondersteunt.
+• Het origineel blijft intact. Voor bestaande bestanden en PS3-kopieën
+  ondersteunt de server het opvragen van delen van een bestand. De
+  beschikbare afspeelknoppen hangen ook van de PS3 en het bestand af.
+
+
+MUZIEK EN ANDERE FILMS
+
+MP3, WAV, M4A, WMA, MP4, MPG, AVI, M2TS en enkele andere formaten worden
+doorgaans ongewijzigd verzonden. Bij ondertitels of een specifieke audiokeuze
+kan omzetting nodig zijn. Bij één automatisch gekozen audiospoor zonder ondertitels
+kan het origineel rechtstreeks worden gedeeld. ‘Origineel’ is gebaseerd
+op de extensie. De PS3 kan niet elke combinatie van beeld en geluid lezen.
+Selecteer bij problemen het bestand en klik op 'Live omzetten'. Open de map
+op de PS3 opnieuw. Met 'Origineel delen' schakel je terug. Bij FLAC, OGG en
+andere niet rechtstreeks gedeelde audio maakt FFmpeg tijdens het streamen MP3.
+
+
+JE BIBLIOTHEEK
+
+• Mappen worden inclusief submappen ingelezen. Voeg de map opnieuw toe
+  om nieuwe of gewijzigde bestanden mee te nemen. Verborgen bestanden,
+  systeemmappen en koppelingen worden overgeslagen. Gebruik lokale bestanden.
+• 'Uit lijst halen' verwijdert geen bestanden van de schijf. Stop de server
+  om ook een al lopende overdracht direct af te breken.
+• De lijst en instellingen staan in %LOCALAPPDATA%\SkaffaCastPS3\bibliotheek.xml
+  per Windows-gebruiker. De zip bevat geen persoonlijke bestanden of instellingen.
+  Pak voor een andere pc hetzelfde zipbestand uit en kies daar de lokale media.
+• Bij een ander IP-adres of netwerk kun je de server stoppen en opnieuw starten.
+
+
+ALS DE PS3 NIETS VINDT
+
+Controleer of beide apparaten op hetzelfde lokale IPv4-subnet zitten. Gebruik
+geen gastnetwerk met apparaatisolatie. Controleer of een VPN lokaal verkeer
+blokkeert. SkaffaCast gebruikt SSDP-multicast op UDP 1900 en HTTP op TCP 51923.
+Controleer of de firewall de uitgepakte SkaffaCast.exe op je privénetwerk toelaat.
+Kijk ook of het ingestelde PS3-adres na een routerherstart nog klopt.
+De app past zelf geen firewall- of routerinstellingen aan.
+
+Officiële uitleg van Sony
+https://manuals.playstation.net/document/nl/ps3/current/settings/connectdlna.html
+https://manuals.playstation.net/document/nl/ps3/current/video/filetypes.html
+https://manuals.playstation.net/document/nl/ps3/current/music/filetypes.html
+
+TECHNISCHE GEGEVENS
+
+SkaffaCast is een onafhankelijke toepassing. De lokale tests omvatten SSDP, UPnP,
+HTTP en korte, stille filmfragmenten met losse SRT, ingebouwde tekst en PGS.
+De werking op een fysieke PS3 en de prestaties met jouw films en netwerk
+zijn niet geverifieerd.
+
+FFmpeg en FFprobe draaien als losse programma's. Het pakket bevat de ongewijzigde
+64-bit ffmpeg.exe en ffprobe.exe van Gyan, versie 9.1 Essentials, onder de GNU GPL versie 3.
+Zie de map FFmpeg-info voor de licentie en de oorspronkelijke bouwinformatie.
+https://www.gyan.dev/ffmpeg/builds/
+https://github.com/FFmpeg/FFmpeg/tree/74e4393595
+https://github.com/FFmpeg/FFmpeg/archive/74e4393595.tar.gz
+
+SHA-256 van het opgehaalde oorspronkelijke ffmpeg-release-essentials.zip
+b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd
+

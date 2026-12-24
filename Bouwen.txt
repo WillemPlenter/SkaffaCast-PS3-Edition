@@ -1,0 +1,46 @@
+﻿SkaffaCast 1.4.1   |   Broncode voor Windows x64
+
+Uitpakken in een aparte map. Bouwen met de .NET Framework 4.8-compiler
+en WPF. Start in deze map vanuit PowerShell het volgende commando.
+
+.\build.ps1
+
+Het resultaat is SkaffaCast.exe. Plaats ffmpeg.exe en ffprobe.exe uit het draagbare pakket
+in dezelfde map voor het uitlezen van sporen, live omzetting en PS3-kopieën.
+
+Het meegeleverde originele logo SkaffaCast.png wordt rechtstreeks in de
+toepassing opgenomen. BuildIcons.ps1 maakt de Windows- en DLNA-pictogrammen
+van de S. Deze pictogrammen zijn al inbegrepen.
+
+De vertalingen staan in Languages.txt. De kolommen zijn de sleutel en de
+teksten in het Engels, Nederlands, Duits, Frans, Spaans, vereenvoudigd
+Chinees en Japans. Houd bij wijzigingen de scheidingstekens en tijdelijke
+waarden zoals {0} intact. De XML-eigenschap
+autoEnglish bewaart de ondertitelschakelaar voor bestaande gebruikers.
+preferredAudio en preferredSubs bevatten de onafhankelijke voorkeuren.
+
+Taskbar.cs gebruikt de taakbalk-ID SkaffaWilly.SkaffaCast.PS3Edition en
+de pictogramgroep 32512 van de .NET Framework-compiler. Behoud /win32icon
+en de ingesloten SkaffaCast.ico bij een eigen build.
+
+Optionele lokale integratietest in een aparte werkmap
+Kopieer ook ffmpeg.exe en ffprobe.exe hierheen. De onderstaande opdrachten maken een
+korte, stille beeldtest en bestanden voor automatisch testen. Voer ze
+alleen uit in een schone testmap. De test gebruikt de netwerkloopback.
+
+.\ffmpeg.exe -v error -f lavfi -i "testsrc2=size=1920x1080:rate=24000/1001:duration=2" -an -c:v libx264 -preset ultrafast -pix_fmt yuv420p sample.mkv
+.\ffmpeg.exe -v error -i sample.mkv -vf fps=25 -c:v mpeg2video -f vob sample.mpg
+Copy-Item 'sample.nl.srt' 'Avond aan zee.nl.srt'
+.\ffmpeg.exe -v error -i sample.mkv -i sample.en.srt -i sample.nl.srt -map 0:v:0 -map 1:s:0 -map 2:s:0 -metadata:s:s:0 language=eng -metadata:s:s:1 language=nld -c copy 'Avond aan zee.mkv'
+.\ffmpeg.exe -v error -i sample.mkv -i test.sup -map 0:v:0 -map 1:s:0 -c copy -metadata:s:s:0 language=nld pgstest.mkv
+.\ffmpeg.exe -v error -i sample.mkv -i test.sup -map 0:v:0 -map 1:s:0 -map 1:s:0 -map 1:s:0 -c copy -disposition:s:0 hearing_impaired+default -disposition:s:1 0 -metadata:s:s:0 language=eng -metadata:s:s:0 "title=English (SDH)" -metadata:s:s:1 language=eng -metadata:s:s:1 title=English -metadata:s:s:2 language=bul -metadata:s:s:2 title=Bulgarian english-pgs.mkv
+[IO.File]::WriteAllBytes("$pwd\blank.pcm",[byte[]]::new(192000))
+.\ffmpeg.exe -v error -i 'Avond aan zee.mkv' -f s16le -ar 48000 -ac 1 -i blank.pcm -f s16le -ar 48000 -ac 2 -i blank.pcm -map 0:v -map 1:a -map 2:a -map 0:s -metadata:s:a:0 language=nld -metadata:s:a:1 language=eng -c copy multiaudio.mkv
+.\ffmpeg.exe -v error -i multiaudio.mkv -map 0:v:0 -map 0:a:1 -c:v copy -c:a aac -metadata:s:a:0 language=eng single.mp4
+.\build.ps1 -Test
+Start-Process -FilePath '.\SkaffaCastTests.exe' -WorkingDirectory $pwd -ArgumentList '--test' -PassThru -Wait -WindowStyle Hidden
+Get-Content results.txt
+
+Een exitcode 0 betekent dat alle controles geslaagd zijn. Bij fouten
+verschijnen details in failure.txt. De test maakt ook PNG-afbeeldingen
+van de interface die lokale paden en netwerkinformatie kunnen bevatten.

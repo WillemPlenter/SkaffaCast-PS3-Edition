@@ -1,0 +1,161 @@
+welcome|Set up SkaffaCast|SkaffaCast instellen|SkaffaCast einrichten|Configurer SkaffaCast|Configurar SkaffaCast|设置 SkaffaCast|SkaffaCast の設定
+intro|Choose your interface language and whether to select audio and subtitles automatically. You can change these options in Settings.|Kies de taal van de app en of je geluid en ondertiteling automatisch wilt selecteren. Dit kan later ook via Instellingen.|Wähle die Sprache der App und lege fest, ob Ton und Untertitel automatisch gewählt werden. Du kannst dies später in den Einstellungen ändern.|Choisissez la langue de l’application et activez si besoin la sélection automatique des pistes. Vous pourrez modifier ces choix dans les réglages.|Elige el idioma de la aplicación y si quieres seleccionar automáticamente el audio y los subtítulos. Puedes cambiarlo en Ajustes.|请选择界面语言，并决定是否自动选择音轨和字幕。之后可以在设置中更改。|表示言語を選び、音声と字幕の自動選択を設定してください。後から設定画面で変更できます。
+uiLang|App language|Taal van de app|App-Sprache|Langue de l’application|Idioma de la aplicación|界面语言|表示言語
+autoSound|Select audio automatically|Automatisch geluid kiezen|Ton automatisch wählen|Choix auto de l’audio|Audio automático|自动选择音轨|音声の自動選択
+autoSub|Select subtitles automatically|Automatisch ondertitels kiezen|Untertitel automatisch wählen|Choix auto des sous-titres|Subtítulos automáticos|自动选择字幕|字幕の自動選択
+fallback|If a language is missing, SkaffaCast tries English for that track. Your choices for individual movies take priority.|Ontbreekt een taal? Dan probeert SkaffaCast Engels voor dat spoor. Je eigen keuze per film gaat voor.|Fehlt eine Sprache, wird für diese Spur Englisch verwendet, sofern verfügbar. Deine Auswahl pro Film hat Vorrang.|Si une langue manque, SkaffaCast cherche une piste en anglais. Vos choix par film sont prioritaires.|Si falta un idioma, se busca una pista en inglés. Tus preferencias para cada película tienen prioridad.|如果某个音轨或字幕没有所选语言，将优先尝试英语。单独为影片设置的选项优先。|選んだ言語がない場合は、その音声または字幕に英語を使います。作品ごとの設定が優先されます。
+continue|Save and continue|Opslaan en doorgaan|Speichern und weiter|Enregistrer et continuer|Guardar y continuar|保存并继续|保存して続ける
+on|On|Aan|Ein|Oui|Sí|开|オン
+off|Off|Uit|Aus|Non|No|关|オフ
+settings|Settings|Instellingen|Einstellungen|Réglages|Ajustes|设置|設定
+save|Save|Opslaan|Speichern|Enregistrer|Guardar|保存|保存
+saved|Settings saved.|Instellingen opgeslagen.|Einstellungen gespeichert.|Réglages enregistrés.|Ajustes guardados.|设置已保存。|設定を保存しました。
+back|Back|Terug|Zurück|Retour|Volver|返回|戻る
+close|Close|Sluiten|Schließen|Fermer|Cerrar|关闭|閉じる
+cancel|Cancel|Annuleren|Abbrechen|Annuler|Cancelar|取消|キャンセル
+eng|English|Engels|Englisch|Anglais|Inglés|英语|英語
+nld|Dutch|Nederlands|Niederländisch|Néerlandais|Neerlandés|荷兰语|オランダ語
+deu|German|Duits|Deutsch|Allemand|Alemán|德语|ドイツ語
+fra|French|Frans|Französisch|Français|Francés|法语|フランス語
+spa|Spanish|Spaans|Spanisch|Espagnol|Español|西班牙语|スペイン語
+zho|Chinese|Chinees|Chinesisch|Chinois|Chino|中文|中国語
+jpn|Japanese|Japans|Japanisch|Japonais|Japonés|日语|日本語
+ita|Italian|Italiaans|Italienisch|Italien|Italiano|意大利语|イタリア語
+network|Home network|Thuisnetwerk|Heimnetzwerk|Réseau local|Red doméstica|家庭网络|ホームネットワーク
+client|PS3 IP only (optional)|Alleen dit PS3-IP (optioneel)|Nur diese PS3-IP (optional)|IP de la PS3 (facultatif)|Solo IP de la PS3 (opcional)|仅限此 PS3 IP（可选）|PS3 の IP に制限（任意）
+access|Leave blank to allow all devices on the selected subnet.|Laat leeg voor alle apparaten op het gekozen lokale subnet.|Leer lassen, um alle Geräte im gewählten Subnetz zuzulassen.|Laissez vide pour autoriser tous les appareils du sous-réseau.|Deja en blanco para permitir todos los dispositivos de la subred.|留空以允许所选子网中的所有设备访问。|空欄の場合、選択したサブネットの全端末がアクセスできます。
+quality|Conversion quality|Beeldkwaliteit bij omzetten|Qualität der Konvertierung|Qualité de conversion|Calidad de conversión|转码画质|変換時の画質
+sd|720p   •   Recommended for Wi-Fi|720p   •   Aanbevolen voor wifi|720p   •   Empfohlen für WLAN|720p   •   Recommandé en Wi-Fi|720p   •   Recomendado para Wi-Fi|720p   •   建议用于无线网络|720p   •   Wi-Fi 向け
+hd|1080p   •   Fast PC and wired network|1080p   •   Snelle pc en kabel|1080p   •   Schneller PC und LAN-Kabel|1080p   •   PC rapide et réseau câblé|1080p   •   PC rápido y red por cable|1080p   •   高性能电脑和有线网络|1080p   •   高性能 PC と有線 LAN 向け
+lock|Stop the server to change the network or video quality.|Stop de server om netwerk en beeldkwaliteit te wijzigen.|Für Netzwerk und Bildqualität zuerst den Server stoppen.|Arrêtez le serveur pour modifier le réseau ou la qualité.|Detén el servidor para cambiar la red o la calidad.|请先停止服务器再更改网络或画质。|ネットワークや画質の変更にはサーバーを停止してください。
+badIp|Enter the PS3’s IPv4 address on this network or leave it blank.|Vul een ander IPv4-adres op dit thuisnetwerk in of laat het veld leeg.|IPv4-Adresse der PS3 in diesem Netzwerk eingeben oder leer lassen.|Entrez l’adresse IPv4 de la PS3 sur ce réseau ou laissez vide.|Introduce la IPv4 de la PS3 en esta red o deja el campo vacío.|输入同一网络中 PS3 的 IPv4 地址或留空。|このネットワーク内の PS3 の IPv4 アドレスを入力するか、空欄にしてください。
+ffReady|FFmpeg ready|FFmpeg gereed|FFmpeg bereit|FFmpeg prêt|FFmpeg listo|FFmpeg 已就绪|FFmpeg 準備完了
+ffMissing|FFmpeg missing|FFmpeg ontbreekt|FFmpeg fehlt|FFmpeg absent|Falta FFmpeg|缺少 FFmpeg|FFmpeg がありません
+privacy|Only the files in your library are shared when you start the server.|Alleen de bestanden in je lijst worden gedeeld zodra je de server start.|Beim Serverstart werden nur Dateien aus der Mediathek freigegeben.|Seuls les fichiers de votre bibliothèque sont partagés au démarrage du serveur.|Al iniciar el servidor solo se comparten los archivos de tu biblioteca.|启动服务器后仅共享媒体库中的文件。|サーバー起動時にライブラリ内のファイルだけが共有されます。
+libCap|LIBRARY|BIBLIOTHEEK|MEDIATHEK|BIBLIOTHÈQUE|BIBLIOTECA|媒体库|ライブラリ
+library|Library|Bibliotheek|Mediathek|Bibliothèque|Biblioteca|媒体库|ライブラリ
+all|All|Alles|Alle|Tout|Todo|全部|すべて
+movies|Movies|Films|Filme|Films|Películas|电影|映画
+music|Music|Muziek|Musik|Musique|Música|音乐|音楽
+connect|Connect PS3|PS3 verbinden|PS3 verbinden|Connecter la PS3|Conectar PS3|连接 PS3|PS3 に接続
+folder|Add folder|Map kiezen|Ordner wählen|Ajouter un dossier|Añadir carpeta|添加文件夹|フォルダー追加
+files|Add files|Bestanden toevoegen|Dateien hinzufügen|Ajouter des fichiers|Añadir archivos|添加文件|ファイル追加
+inactive|Server offline|Server staat uit|Server offline|Serveur arrêté|Servidor inactivo|服务器未启动|サーバー停止中
+active|SkaffaCast is online|SkaffaCast is online|SkaffaCast ist online|SkaffaCast est en ligne|SkaffaCast en línea|SkaffaCast 已上线|SkaffaCast 起動中
+start|Start server|Start server|Server starten|Démarrer|Iniciar servidor|启动服务器|サーバー開始
+stop|Stop server|Stop server|Server stoppen|Arrêter|Detener servidor|停止服务器|サーバー停止
+noNet|No local network found|Geen lokaal netwerk gevonden|Kein lokales Netz gefunden|Aucun réseau local détecté|No se encontró una red local|未找到本地网络|ネットワークが見つかりません
+scope|All devices on this subnet|Toegang voor apparaten op dit lokale subnet|Alle Geräte in diesem Subnetz|Tous les appareils de ce sous-réseau|Todos los dispositivos de la subred|允许此子网中的所有设备访问|このサブネットの全端末
+only|Access limited to {0}|Alleen toegankelijk voor {0}|Zugriff nur für {0}|Accès réservé à {0}|Acceso solo para {0}|仅限 {0} 访问|{0} のみアクセス可
+video|Live video|Live video|Live-Video|Vidéo en direct|Vídeo en directo|实时视频|ライブ変換
+find|Search by title or folder|Zoeken op titel of map|Titel oder Ordner suchen|Titre ou dossier|Buscar título o carpeta|搜索标题或文件夹|タイトルやフォルダーで検索
+title|TITLE|TITEL|TITEL|TITRE|TÍTULO|标题|タイトル
+type|TYPE|TYPE|TYP|TYPE|TIPO|类型|種類
+size|SIZE|GROOTTE|GRÖSSE|TAILLE|TAMAÑO|大小|サイズ
+playback|PLAYBACK|AFSPELEN|WIEDERGABE|LECTURE|REPRODUCCIÓN|播放|再生
+item|{0} file|{0} bestand|{0} Datei|{0} fichier|{0} archivo|{0} 个文件|{0} ファイル
+items|{0} files|{0} bestanden|{0} Dateien|{0} fichiers|{0} archivos|{0} 个文件|{0} ファイル
+selected|{0} selected|{0} geselecteerd|{0} ausgewählt|Sélection : {0}|Selección: {0}|已选 {0} 项|{0} 件選択中
+empty|Add your first movie or song|Voeg je eerste film of nummer toe|Füge einen Film oder ein Lied hinzu|Ajoutez un film ou un morceau|Añade tu primera película o canción|添加第一部电影或第一首歌曲|映画や曲を追加しましょう
+emptyFilm|Add your first movie|Voeg je eerste film toe|Füge deinen ersten Film hinzu|Ajoutez votre premier film|Añade tu primera película|添加第一部电影|映画を追加しましょう
+emptyMusic|Add your first song|Voeg je eerste nummer toe|Füge dein erstes Lied hinzu|Ajoutez votre premier morceau|Añade tu primera canción|添加第一首歌曲|曲を追加しましょう
+drop|Drop files or folders here, or add them above.|Sleep bestanden of mappen hierheen, of kies ze bovenaan.|Dateien oder Ordner hier ablegen oder oben auswählen.|Déposez des fichiers ou dossiers ici ou ajoutez-les en haut.|Arrastra aquí archivos o carpetas o añádelos arriba.|将文件或文件夹拖至此处，或使用上方的按钮添加。|ここにファイルやフォルダーをドロップするか、上のボタンで追加してください。
+none|No results|Geen resultaten|Keine Ergebnisse|Aucun résultat|Sin resultados|无结果|該当なし
+retry|Try another title or folder.|Probeer een andere titel of map.|Anderen Titel oder Ordner suchen.|Essayez un autre titre ou dossier.|Prueba con otro título o carpeta.|请尝试其他标题或文件夹。|別のタイトルやフォルダーで検索してください。
+audio|Audio|Audio|Ton|Audio|Audio|音频|音声
+soundtrack|Audio track|Geluidsspoor|Tonspur|Piste audio|Pista de audio|音轨|音声トラック
+fileAudio|Use original audio|Originele audio gebruiken|Originalton verwenden|Audio d’origine|Usar audio original|使用原始音频|元の音声を使う
+audioHelp|Choose a track for this movie. Selecting a track converts the video for playback and PS3 copies.|Kies een geluidsspoor voor deze film. Bij een specifiek spoor wordt de video voor afspelen en PS3-kopieën omgezet.|Tonspur für diesen Film wählen. Bei einer festen Auswahl wird das Video für Wiedergabe und PS3-Kopien konvertiert.|Choisissez une piste pour ce film. Ce choix convertit la vidéo pour la lecture et les copies PS3.|Elige una pista para esta película. Una pista específica convierte el vídeo para la reproducción y las copias de PS3.|选择此影片的音轨。指定音轨后，播放和制作 PS3 副本时将进行转码。|この映画の音声を選択します。トラックを指定すると再生時と PS3 用コピー作成時に動画を変換します。
+noAudio|No audio tracks found.|Geen geluidssporen gevonden.|Keine Tonspuren gefunden.|Aucune piste audio trouvée.|No se encontraron pistas de audio.|未找到音轨。|音声トラックがありません。
+audioSaved|Audio saved. Restart playback to hear the change.|Audio opgeslagen. Start de film opnieuw om de wijziging te horen.|Ton gespeichert. Wiedergabe neu starten.|Audio enregistré. Relancez la lecture.|Audio guardado. Reinicia la reproducción.|已保存音频设置，请重新播放。|音声を保存しました。再生をやり直してください。
+subs|Subtitles|Ondertiteling|Untertitel|Sous-titres|Subtítulos|字幕|字幕
+subHint|Choose a file or embedded track|Kies een tekstbestand of een spoor uit de film|Datei oder eingebettete Spur wählen|Choisir un fichier ou une piste intégrée|Elige un archivo o una pista integrada|选择字幕文件或内嵌字幕|ファイルまたは内蔵字幕を選択
+mode|Transcode|Live omzetten|Umwandeln|Convertir|Convertir|实时转码|ライブ変換
+originalMode|Play original|Origineel delen|Original|Original|Original|播放原文件|元の形式
+modeHint|Convert during playback if the PS3 cannot play the original.|Schakel live omzetting in als de PS3 het origineel niet kan afspelen.|Beim Abspielen umwandeln, falls die PS3 das Original nicht lesen kann.|Convertir à la volée si la PS3 ne lit pas l’original.|Convierte al reproducir si la PS3 no lee el original.|如果 PS3 无法播放原文件，可启用实时转码。|PS3 で再生できない場合はライブ変換を有効にします。
+copy|Make PS3 copy|PS3-kopie maken|PS3-Kopie|Copie PS3|Copia PS3|制作 PS3 副本|PS3 用コピー
+copyHint|Create a separate file for easier seeking.|Maak vooraf een apart bestand om te kunnen doorspoelen.|Zum Spulen eine separate Datei erstellen.|Créer un fichier séparé pour faciliter l’avance rapide.|Crea un archivo aparte para poder avanzar.|制作可快进的独立文件。|早送り用に別ファイルを作成します。
+remove|Remove|Uit lijst halen|Entfernen|Retirer|Quitar|移除|リストから削除
+removeHint|The file stays on your computer.|Het bestand blijft op je computer staan.|Die Datei bleibt auf dem PC.|Le fichier reste sur votre ordinateur.|El archivo se conserva en tu equipo.|本地文件不会删除。|PC 上のファイルは削除されません。
+addSub|+  Choose file|+  Bestand kiezen|+  Datei wählen|+  Fichier|+  Elegir archivo|+  选择文件|+  ファイル選択
+reset|Use auto|Terug naar auto|Automatisch|Choix auto|Automático|恢复自动|自動に戻す
+resetHint|Restore automatic selection for this movie.|Gebruik voor deze film weer de automatische keuze en sluit dit venster.|Automatische Auswahl für diesen Film wiederherstellen.|Rétablir le choix automatique pour ce film.|Restablece la selección automática de esta película.|为此影片恢复自动选择。|この映画の自動選択を復元します。
+textSize|Text size|Tekstgrootte|Schriftgröße|Taille du texte|Tamaño del texto|字幕大小|文字サイズ
+small|Small|Klein|Klein|Petite|Pequeño|小|小
+regular|Standard|Standaard|Standard|Normale|Normal|标准|標準
+large|Large|Groot|Groß|Grande|Grande|大|大
+timing|Timing in seconds|Timing in seconden|Versatz in Sekunden|Décalage en secondes|Ajuste en segundos|时间偏移（秒）|タイミング（秒）
+earlier|0.1 seconds earlier|0,1 seconde eerder|0,1 s früher|0,1 s plus tôt|0,1 s antes|提前 0.1 秒|0.1 秒早く
+later|0.1 seconds later|0,1 seconde later|0,1 s später|0,1 s plus tard|0,1 s después|延后 0.1 秒|0.1 秒遅く
+delay|Positive values delay the text.|Een positief getal toont de tekst later.|Positive Werte verzögern den Text.|Une valeur positive retarde le texte.|Un valor positivo retrasa el texto.|正值会延迟字幕。|正の値で字幕を遅らせます。
+noSubs|No subtitles|Geen ondertiteling|Keine Untertitel|Sans sous-titres|Sin subtítulos|无字幕|字幕なし
+external|External file|Los bestand|Externe Datei|Fichier externe|Archivo externo|外部文件|外部ファイル
+track|Track|Spoor|Spur|Piste|Pista|轨道|トラック
+unknown|Unknown language|Taal onbekend|Unbekannte Sprache|Langue inconnue|Idioma desconocido|未知语言|言語不明
+forced|Forced|Alleen vertalingen|Erzwungen|Forcés|Forzados|强制字幕|強制字幕
+pickCaption|Choose subtitles for this movie|Kies ondertiteling bij deze film|Untertitel für diesen Film auswählen|Choisir les sous-titres du film|Elige los subtítulos de la película|选择影片字幕|映画の字幕を選択
+subHelp|Choose an embedded track or an SRT, VTT, ASS or SSA file. Your choice is saved for this movie.|Kies een spoor uit de film of een los SRT-, VTT-, ASS- of SSA-bestand. De app onthoudt de keuze per film.|Eingebettete Spur oder SRT-, VTT-, ASS- oder SSA-Datei wählen. Die Auswahl wird für diesen Film gespeichert.|Choisissez une piste intégrée ou un fichier SRT, VTT, ASS ou SSA. Votre choix est mémorisé par film.|Elige una pista integrada o un archivo SRT, VTT, ASS o SSA. Se guarda por película.|选择内嵌字幕或 SRT、VTT、ASS、SSA 文件。每部影片的选择都会保存。|内蔵字幕または SRT、VTT、ASS、SSA ファイルを選択してください。映画ごとに保存されます。
+bitmap|Image subtitles have fixed size and timing. They appear in the video during playback.|Dit spoor bevat afbeeldingen met een vaste grootte en timing. SkaffaCast voegt ze toe aan het beeld tijdens het afspelen.|Bilduntertitel haben feste Größe und Zeiten. Sie werden bei der Wiedergabe eingeblendet.|La taille et le minutage des sous-titres graphiques sont fixes. Ils apparaissent à la lecture.|Los subtítulos gráficos tienen tamaño y tiempo fijos y se muestran al reproducir.|图形字幕的大小和时间固定，播放时会叠加在画面上。|画像字幕のサイズとタイミングは固定です。再生時に映像に重ねて表示されます。
+textHelp|Text appears in the stream and new PS3 copies. Positive values delay the text.|De tekst verschijnt in de stream en in nieuwe PS3-kopieën. Gebruik een positief getal om de tekst later te tonen.|Text erscheint im Stream und in neuen PS3-Kopien. Positive Werte verzögern den Text.|Le texte apparaît en lecture et dans les nouvelles copies PS3. Une valeur positive le retarde.|El texto se muestra en la transmisión y en nuevas copias PS3. Un valor positivo lo retrasa.|字幕将显示在播放画面和新建的 PS3 副本中。正值会延迟字幕。|字幕は配信と新しい PS3 用コピーに表示されます。正の値で字幕を遅らせます。
+offsetError|Enter a value between −30 and 30 seconds.|Kies een tijd tussen −30 en 30 seconden, bijvoorbeeld 0,5.|Wert zwischen −30 und 30 Sekunden eingeben.|Entrez une valeur entre −30 et 30 secondes.|Introduce un valor entre −30 y 30 segundos.|请输入 −30 到 30 秒之间的值。|−30～30 秒で入力してください。
+readingTracks|Reading embedded tracks…|Ingebouwde sporen zoeken…|Spuren werden gesucht…|Recherche des pistes…|Buscando pistas…|正在读取内嵌轨道…|トラックを検索中…
+noEmbedded|No supported subtitle tracks found.|Geen ondersteunde ingebouwde sporen gevonden.|Keine unterstützten Untertitel gefunden.|Aucun sous-titre compatible trouvé.|No hay subtítulos compatibles.|未找到支持的内嵌字幕。|対応する内蔵字幕がありません。
+extract|Extracting text… Large movies can take a few minutes.|Tekst uit de film halen… Dit kan bij een grote film enkele minuten duren.|Text wird extrahiert… Große Filme können einige Minuten dauern.|Extraction du texte… Cela peut prendre quelques minutes.|Extrayendo texto… Puede tardar varios minutos.|正在提取字幕，大文件可能需要几分钟。|字幕を抽出中です。大きい動画では数分かかります。
+saving|Saving…|Keuze opslaan…|Speichern…|Enregistrement…|Guardando…|正在保存…|保存中…
+changed|The movie changed. Add it again.|De film is gewijzigd. Voeg het bestand opnieuw toe.|Film geändert. Erneut hinzufügen.|Le film a changé. Ajoutez-le à nouveau.|La película cambió. Vuelve a añadirla.|影片已更改，请重新添加。|映画が変更されました。もう一度追加してください。
+subSaved|Subtitles saved.|Ondertiteling opgeslagen.|Untertitel gespeichert.|Sous-titres enregistrés.|Subtítulos guardados.|字幕已保存。|字幕を保存しました。
+subOff|Subtitles off.|Ondertiteling uit.|Untertitel aus.|Sous-titres désactivés.|Subtítulos desactivados.|字幕已关闭。|字幕をオフにしました。
+subCancel|Cancelled. Your previous choice was kept.|Geannuleerd. De vorige keuze is behouden.|Abgebrochen. Bisherige Auswahl beibehalten.|Annulé. Votre choix précédent est conservé.|Cancelado. Se conserva tu elección anterior.|已取消，保留原来的选择。|キャンセルしました。以前の選択を保持します。
+missing|Missing|Ontbreekt|Fehlt|Absent|No disponible|文件缺失|ファイルなし
+chooseAgain|Reselect subs|Kies subs opnieuw|Neu wählen|Resélectionner|Volver a elegir|重选字幕|字幕を再選択
+direct|Original|Origineel|Original|Original|Original|原始文件|オリジナル
+needsFF|Needs FFmpeg|FFmpeg nodig|FFmpeg nötig|FFmpeg requis|Falta FFmpeg|需要 FFmpeg|FFmpeg が必要
+liveSub|Live with subs|Live met subs|Mit Untertiteln|Avec sous-titres|Con subtítulos|实时字幕|字幕付き
+live|Live via FFmpeg|Live via FFmpeg|Live mit FFmpeg|Via FFmpeg|Con FFmpeg|实时转码|リアルタイム変換
+scanning|Scanning tracks|Sporen zoeken|Spuren suchen|Recherche des pistes|Buscando pistas|正在扫描轨道|トラックを検索中
+scanDone|Automatic selection in {0} of {1} movies.|Automatische keuze bij {0} van {1} films.|Automatische Auswahl bei {0} von {1} Filmen.|Choix automatique pour {0} films sur {1}.|Selección automática en {0} de {1} películas.|已为 {1} 部影片中的 {0} 部自动选择轨道。|{1} 本中 {0} 本で自動選択しました。
+errors|Scan errors|Scanfouten|Scanfehler|Erreurs de lecture|Errores de análisis|扫描错误|スキャンエラー
+reopen|Reopen the PS3 folder and restart playback.|Open de map opnieuw en start de film opnieuw op de PS3.|PS3-Ordner erneut öffnen und Wiedergabe neu starten.|Rouvrez le dossier sur la PS3 et relancez la lecture.|Vuelve a abrir la carpeta en la PS3 y reinicia la reproducción.|请在 PS3 上重新打开文件夹并重新播放。|PS3 でフォルダーを開き直し、再生をやり直してください。
+running|SkaffaCast is already open. Check the taskbar.|SkaffaCast is al geopend. Kijk in de taakbalk.|SkaffaCast ist bereits geöffnet. Prüfe die Taskleiste.|SkaffaCast est déjà ouvert. Vérifiez la barre des tâches.|SkaffaCast ya está abierto. Revisa la barra de tareas.|SkaffaCast 已打开，请查看任务栏。|SkaffaCast は起動済みです。タスクバーを確認してください。
+chooseMedia|Choose music and movies|Kies muziek en films|Musik und Filme auswählen|Choisir des fichiers multimédias|Elige música y películas|选择音乐和电影|音楽と映画を選択
+media|Music and movies|Muziek en films|Musik und Filme|Musique et films|Música y películas|音乐和电影|音楽と映画
+allFiles|All files|Alle bestanden|Alle Dateien|Tous les fichiers|Todos los archivos|所有文件|すべてのファイル
+chooseFolder|Add media from this folder and its subfolders|Voeg de mediabestanden uit deze map en de submappen toe|Medien aus diesem Ordner und Unterordnern hinzufügen|Ajouter les médias de ce dossier et de ses sous-dossiers|Añadir los archivos multimedia de esta carpeta y sus subcarpetas|添加此文件夹及子文件夹中的媒体|サブフォルダーを含むメディアを追加
+dragSub|Select one movie, then drop the subtitle file again.|Selecteer één film en sleep het ondertitelbestand opnieuw naar dit venster.|Wähle einen Film und ziehe die Untertiteldatei erneut hierher.|Sélectionnez un film, puis déposez à nouveau le fichier de sous-titres.|Selecciona una película y vuelve a arrastrar el archivo de subtítulos.|请选择一部影片，再次拖入字幕文件。|映画を1本選び、もう一度字幕ファイルをドロップしてください。
+playOriginal|Streaming the original.|Origineel delen.|Original wird gestreamt.|Lecture de l’original.|Reproduciendo original.|正在传输原文件。|元の形式で配信します。
+transcoding|Live conversion on.|Live omzetting ingeschakeld.|Live-Konvertierung aktiv.|Conversion en direct activée.|Conversión en directo activada.|已开启实时转码。|ライブ変換を有効にしました。
+stopping|Stopping conversion…|Omzetten wordt gestopt…|Konvertierung wird beendet…|Arrêt de la conversion…|Deteniendo conversión…|正在停止转码…|変換を停止中…
+saveFail|Could not save your library.|De lijst kon niet worden opgeslagen.|Mediathek konnte nicht gespeichert werden.|Enregistrement de la bibliothèque impossible.|No se pudo guardar la biblioteca.|无法保存媒体库。|ライブラリを保存できません。
+guideTitle|Connect your PS3|Verbinden met je PS3|PS3 verbinden|Connecter votre PS3|Conectar la PS3|连接 PS3|PS3 と接続
+guide|1. Connect the PC and PS3 to the same router. Use Ethernet for large movies.\n\n2. Add files and start the server. Allow SkaffaCast through Windows Firewall only on trusted private networks.\n\n3. On the PS3, enable Settings → Network Settings → Media Server Connection.\n\n4. Open Video or Music → SkaffaCast PS3 Edition. If needed, choose Search for Media Servers.\n\nKeep SkaffaCast open during playback.|1. Verbind de pc en de PS3 met dezelfde router. Gebruik een kabel voor grote films.\n\n2. Voeg bestanden toe en start de server. Sta SkaffaCast in Windows Firewall alleen toe op vertrouwde privénetwerken.\n\n3. Schakel op de PS3 Instellingen → Netwerkinstellingen → Mediaserver verbinding in.\n\n4. Open Video of Muziek → SkaffaCast PS3 Edition. Kies zo nodig Zoeken naar mediaservers.\n\nLaat SkaffaCast open tijdens het afspelen.|1. PC und PS3 mit demselben Router verbinden. Für große Filme ein LAN-Kabel verwenden.\n\n2. Dateien hinzufügen und den Server starten. SkaffaCast in der Windows-Firewall nur in vertrauten privaten Netzwerken zulassen.\n\n3. Auf der PS3 Einstellungen → Netzwerk-Einstellungen → Medienserver-Verbindung aktivieren.\n\n4. Video oder Musik → SkaffaCast PS3 Edition öffnen. Bei Bedarf nach Medienservern suchen.\n\nSkaffaCast während der Wiedergabe geöffnet lassen.|1. Connectez le PC et la PS3 au même routeur. Préférez un câble pour les gros fichiers.\n\n2. Ajoutez vos fichiers et démarrez le serveur. Dans le pare-feu Windows, autorisez SkaffaCast uniquement sur les réseaux privés de confiance.\n\n3. Sur la PS3, activez Paramètres → Paramètres réseau → Connexion au serveur multimédia.\n\n4. Ouvrez Vidéo ou Musique → SkaffaCast PS3 Edition. Si besoin, recherchez les serveurs multimédias.\n\nGardez SkaffaCast ouvert pendant la lecture.|1. Conecta el PC y la PS3 al mismo router. Usa un cable para archivos grandes.\n\n2. Añade archivos e inicia el servidor. Permite SkaffaCast en el firewall de Windows solo en redes privadas de confianza.\n\n3. En PS3, activa Ajustes → Ajustes de red → Conexión al servidor multimedia.\n\n4. Abre Vídeo o Música → SkaffaCast PS3 Edition. Si hace falta, busca servidores multimedia.\n\nMantén SkaffaCast abierto durante la reproducción.|1. 电脑和 PS3 连接同一路由器。大文件建议使用网线。\n\n2. 添加文件并启动服务器。仅在可信的专用网络中允许 SkaffaCast 通过 Windows 防火墙。\n\n3. 在 PS3 上启用设置 → 网络设置 → 媒体服务器连接。\n\n4. 打开视频或音乐 → SkaffaCast PS3 Edition。如有需要，请搜索媒体服务器。\n\n播放期间请保持 SkaffaCast 运行。|1. PC と PS3 を同じルーターに接続します。大きな動画には有線 LAN をおすすめします。\n\n2. ファイルを追加しサーバーを起動します。Windows ファイアウォールでは信頼できるプライベートネットワークのみ許可します。\n\n3. PS3 の設定 → ネットワーク設定 → メディアサーバー接続を有効にします。\n\n4. ビデオまたはミュージック → SkaffaCast PS3 Edition を開きます。必要に応じてメディアサーバーを検索します。\n\n再生中は SkaffaCast を開いたままにします。
+stopped|Server stopped. Sharing is off.|Server gestopt. Er worden geen bestanden gedeeld.|Server gestoppt. Freigabe beendet.|Serveur arrêté. Partage désactivé.|Servidor detenido. Ya no se comparten archivos.|服务器已停止，共享已关闭。|サーバーと共有を停止しました。
+checkNet|Check your network and the PS3 address.|Controleer je netwerkverbinding en het PS3-adres.|Netzwerk und PS3-Adresse prüfen.|Vérifiez le réseau et l’adresse de la PS3.|Comprueba la red y la dirección de la PS3.|请检查网络和 PS3 地址。|ネットワークと PS3 のアドレスを確認してください。
+needFiles|Check that media, subtitles and ffmpeg.exe are available.|Controleer of de media, ondertitels en ffmpeg.exe beschikbaar zijn.|Medien, Untertitel und ffmpeg.exe prüfen.|Vérifiez les fichiers, les sous-titres et ffmpeg.exe.|Comprueba los archivos, subtítulos y ffmpeg.exe.|请检查媒体文件、字幕和 ffmpeg.exe。|メディア、字幕、ffmpeg.exe を確認してください。
+openPS3|Open SkaffaCast PS3 Edition under Video or Music on your PS3.|Open ‘SkaffaCast PS3 Edition’ onder Video of Muziek op je PlayStation 3.|Auf der PS3 unter Video oder Musik SkaffaCast PS3 Edition öffnen.|Sur votre PS3, ouvrez SkaffaCast PS3 Edition dans Vidéo ou Musique.|Abre SkaffaCast PS3 Edition en Vídeo o Música en la PS3.|请在 PS3 的视频或音乐下打开 SkaffaCast PS3 Edition。|PS3 のビデオまたはミュージックで SkaffaCast PS3 Edition を開きます。
+port|Check your network and whether port 51923 is free.|Controleer je netwerk en of poort 51923 vrij is.|Netzwerk und Verfügbarkeit von Port 51923 prüfen.|Vérifiez le réseau et la disponibilité du port 51923.|Comprueba la red y si el puerto 51923 está libre.|检查网络和端口 51923 是否可用。|ネットワークとポート 51923 の空きを確認してください。
+failed|Unable to start|Starten mislukt|Start fehlgeschlagen|Échec du démarrage|Error de inicio|启动失败|起動できません
+loading|Reading files…|Bestanden inlezen…|Dateien werden gelesen…|Lecture des fichiers…|Leyendo archivos…|正在读取文件…|ファイルを読み込み中…
+added|{0} added   •   {1} updated   •   {2} skipped|{0} toegevoegd   •   {1} bijgewerkt   •   {2} overgeslagen|{0} hinzugefügt   •   {1} aktualisiert   •   {2} übersprungen|Ajouts {0}   •   Mises à jour {1}   •   Ignorés {2}|{0} añadidos   •   {1} actualizados   •   {2} omitidos|已添加 {0}   •   已更新 {1}   •   已跳过 {2}|追加 {0}   •   更新 {1}   •   スキップ {2}
+removed|Removed from the library. Your files are still on the PC.|Uit de bibliotheek gehaald. De originele bestanden staan nog op de pc.|Aus der Mediathek entfernt. Die Dateien bleiben auf dem PC.|Retiré de la bibliothèque. Vos fichiers restent sur le PC.|Eliminado de la biblioteca. Los archivos siguen en el PC.|已从媒体库移除，原文件仍在电脑上。|ライブラリから削除しました。元のファイルは PC に残ります。
+copyName|Choose a new name for the PS3 copy|Kies een nieuwe naam voor de PS3-kopie|Namen für die PS3-Kopie wählen|Nom de la copie PS3|Nombre de la copia PS3|选择 PS3 副本的名称|PS3 用コピーの名前を指定
+newName|Choose a new filename ending in {0}.|Kies een nieuwe bestandsnaam die eindigt op {0}.|Neuen Dateinamen mit Endung {0} wählen.|Choisissez un nouveau nom se terminant par {0}.|Elige un nombre nuevo que termine en {0}.|请选择以 {0} 结尾的新文件名。|末尾が {0} の新しい名前を指定してください。
+copying|Creating PS3 copy…|PS3-kopie maken…|PS3-Kopie wird erstellt…|Création de la copie PS3…|Creando copia PS3…|正在制作 PS3 副本…|PS3 用コピー作成中…
+copied|Copy saved and added to your library.|Kopie opgeslagen en aan de bibliotheek toegevoegd.|Kopie gespeichert und zur Mediathek hinzugefügt.|Copie enregistrée et ajoutée à la bibliothèque.|Copia guardada y añadida a la biblioteca.|副本已保存并添加到媒体库。|コピーを保存し、ライブラリに追加しました。
+cancelled|Conversion cancelled.|Omzetten geannuleerd.|Konvertierung abgebrochen.|Conversion annulée.|Conversión cancelada.|转码已取消。|変換をキャンセルしました。
+copyFailed|No copy was made.|Geen kopie gemaakt.|Keine Kopie erstellt.|Aucune copie créée.|No se creó la copia.|未创建副本。|コピーを作成できませんでした。
+localSub|Choose a local SRT, VTT, ASS or SSA file.|Kies een lokaal SRT-, VTT-, ASS- of SSA-bestand.|Lokale SRT-, VTT-, ASS- oder SSA-Datei wählen.|Choisissez un fichier local SRT, VTT, ASS ou SSA.|Elige un archivo SRT, VTT, ASS o SSA local.|请选择本地 SRT、VTT、ASS 或 SSA 文件。|ローカルの SRT、VTT、ASS、SSA ファイルを選択してください。
+timeout|Reading the file timed out.|Het inlezen duurt te lang. Probeer een los SRT-bestand.|Zeitüberschreitung beim Lesen.|Délai de lecture dépassé.|Tiempo de lectura agotado.|读取文件超时。|読み込みがタイムアウトしました。
+unreadable|Cannot read track.|Ondertiteling niet leesbaar.|Spur nicht lesbar.|Piste illisible.|No se puede leer la pista.|无法读取轨道。|トラックを読み込めません。
+needProbe|Place ffprobe.exe next to SkaffaCast.exe.|Plaats ffprobe.exe naast SkaffaCast.exe om ingebouwde sporen te lezen.|ffprobe.exe neben SkaffaCast.exe ablegen.|Placez ffprobe.exe à côté de SkaffaCast.exe.|Coloca ffprobe.exe junto a SkaffaCast.exe.|请将 ffprobe.exe 放在 SkaffaCast.exe 旁。|ffprobe.exe を SkaffaCast.exe と同じ場所に置いてください。
+needVideo|Choose a local video file.|Kies een lokaal videobestand.|Lokale Videodatei wählen.|Choisissez une vidéo locale.|Elige un vídeo local.|请选择本地视频。|ローカル動画を選択してください。
+needFF|Place ffmpeg.exe next to SkaffaCast.exe.|Plaats ffmpeg.exe naast SkaffaCast.exe.|ffmpeg.exe neben SkaffaCast.exe ablegen.|Placez ffmpeg.exe à côté de SkaffaCast.exe.|Coloca ffmpeg.exe junto a SkaffaCast.exe.|请将 ffmpeg.exe 放在 SkaffaCast.exe 旁。|ffmpeg.exe を SkaffaCast.exe と同じ場所に置いてください。
+limit|Choose a subtitle file up to 32 MB.|Kies een tekstbestand van maximaal 32 MB.|Untertiteldatei bis 32 MB wählen.|Choisissez un fichier de 32 Mo maximum.|Elige un archivo de hasta 32 MB.|请选择不超过 32 MB 的字幕文件。|32 MB 以下のファイルを選択してください。
+emptyTrack|This track has no text. Choose another.|Dit spoor bevat geen tekst. Kies een ander spoor.|Leere Spur. Andere Spur wählen.|Piste vide. Choisissez-en une autre.|Pista sin texto. Elige otra.|此轨道没有文本，请选择其他轨道。|テキストのないトラックです。別のものを選択してください。
+reselect|Select the subtitles again.|Kies de ondertiteling opnieuw om de tekst klaar te zetten.|Untertitel erneut auswählen.|Sélectionnez à nouveau les sous-titres.|Selecciona los subtítulos de nuevo.|请重新选择字幕。|字幕を選び直してください。
+checkSource|Check the source and choose a new filename.|Controleer het bronbestand en kies een nieuwe bestandsnaam.|Quelle prüfen und neuen Namen wählen.|Vérifiez la source et choisissez un autre nom.|Comprueba el origen y elige otro nombre.|检查源文件并选择新文件名。|元ファイルを確認し新しい名前を選んでください。
+convertFail|Conversion failed.|Omzetten mislukt.|Konvertierung fehlgeschlagen.|Échec de la conversion.|Error de conversión.|转码失败。|変換できませんでした。
+networkError|Network error|Netwerkfout|Netzwerkfehler|Erreur réseau|Error de red|网络错误|ネットワークエラー
+opened|Library opened by {0}|Bibliotheek geopend door {0}|Mediathek geöffnet von {0}|Bibliothèque ouverte par {0}|Biblioteca abierta por {0}|{0} 已打开媒体库|{0} がライブラリを開きました
+stream|Streaming to {0}|Stream naar {0}|Stream an {0}|Diffusion vers {0}|Transmitiendo a {0}|正在向 {0} 传输|{0} に配信中
+ffFail|FFmpeg could not play the file.|FFmpeg kon het bestand niet openen.|FFmpeg konnte die Datei nicht abspielen.|FFmpeg ne peut pas lire le fichier.|FFmpeg no pudo reproducir el archivo.|FFmpeg 无法播放此文件。|FFmpeg で再生できませんでした。
+autoLabel|Auto|Auto|Auto|Auto|Auto|自动|自動

@@ -1,0 +1,20 @@
+1
+00:00:00,180 --> 00:00:03,940
+Het losse SRT-bestand werkt.
+
+2
+00:00:04,180 --> 00:00:07,940
+Je kijkt nu met externe ondertitels.
+
+3
+00:00:08,180 --> 00:00:11,940
+Deze tekst staat in een apart bestand.
+
+4
+00:00:12,180 --> 00:00:15,940
+Je kunt ook een ingebouwd spoor kiezen.
+
+5
+00:00:16,180 --> 00:00:19,940
+Veel kijkplezier met SkaffaCast!
+

@@ -1,0 +1,103 @@
+﻿SkaffaCast  •  PS3 Edition
+Made By SkaffaWilly
+Developed with assistance from OpenAI Codex.
+Version 1.4.1   |   Windows 10 and 11 (64-bit)
+
+TASKBAR ICON IN VERSION 1.4.1
+
+Extract the ZIP to a new folder. If an old pinned icon remains, unpin it,
+start SkaffaCast.exe from this folder, then pin the running app again.
+Version 1.4.1 uses the colored S from the SkaffaCast logo on the taskbar.
+
+GET STARTED
+
+1. Close any earlier version. Extract the entire ZIP into its own folder on
+   the PC with your media. Keep SkaffaCast.exe, ffmpeg.exe and ffprobe.exe
+   together. Open SkaffaCast.exe. The app uses .NET Framework 4.8.
+2. Select your app language and audio and subtitle preferences, then click
+   Save and continue. You can change all three later in Settings.
+3. Drag local files or folders into the library, or choose Add folder or
+   Add files. Wait for any automatic track scan to finish.
+4. Connect your PC and PS3 to the same trusted network. Check the network
+   in Settings. By default, devices on the selected subnet can read and
+   copy shared files while the server is on. To restrict access, enter the
+   PS3's IPv4 address under PS3 IP only. Click Save.
+5. Click Start server. Allow SkaffaCast on private networks in Windows
+   Firewall. No router port forwarding is required.
+6. On the PS3 enable Settings → Network Settings → Media Server Connection.
+   Open Video or Music → SkaffaCast PS3 Edition → Movies or Music.
+   The folder names follow the language you selected in SkaffaCast.
+   Try Search for Media Servers if necessary. Keep the PC awake and leave
+   the app running. Stop server or close the app to stop sharing.
+
+AUDIO AND SUBTITLES
+
+The interface starts in English. Dutch, German, French, Spanish, Simplified
+Chinese and Japanese are available. These settings are independent of the
+languages you select for movie audio and subtitles.
+
+Each track preference has its own switch. On a new installation both are off.
+Selecting a different preferred language turns on the corresponding switch.
+A previous automatic English subtitles setting is retained after an upgrade.
+
+For each enabled switch the app looks for the selected language inside the
+movie. If unavailable, it tries English for that track. If neither language
+is found, audio stays at the usual setting and automatic subtitles stay off.
+For example, if you prefer Japanese speech and Dutch subtitles, a movie with
+Japanese audio and English subtitles alone will play in Japanese with English
+subtitles. Language detection depends on track tags and titles. SkaffaCast
+does not translate dialogue or download subtitles.
+
+Select a movie and click Audio or CC Subtitles to choose a specific track.
+The picker lists tracks found in that file. A saved choice takes priority,
+including the original audio option or subtitles set to Off. With automatic
+selection enabled, use the reset button in that picker to restore automatic
+selection for that movie. Turning a switch off only clears automatic choices
+of that kind. Reopen the PS3 folder and restart playback after a change.
+
+Automatic selection skips recognized commentary. Regular subtitles rank ahead
+of SDH and forced subtitles within the chosen language. Preparing text tracks
+in a large MKV may take a few minutes. The included silent 20-second test
+movie in Testfilm has Dutch and English subtitles. Select English subtitles
+or try a missing language to check the fallback.
+
+External SRT, WebVTT, ASS and SSA files can be selected manually. A file named
+Movie.nl.srt next to Movie.mkv will appear in the subtitle picker. Use UTF-8.
+Set text size and timing before saving. Positive offsets delay subtitles.
+Blu-ray PGS image subtitles have fixed size and timing. Subtitles are added
+to video frames, so switch tracks on the PC. Original files stay unchanged.
+
+PLAYBACK AND TROUBLESHOOTING
+
+• MKV files are converted as you watch. Selecting a specific audio track or
+  adding subtitles may require conversion even for MP4. An automatic choice
+  of the only audio track preserves direct playback where possible.
+  Converted movies use MPEG-2 video at 25 fps and AC-3 stereo. Without a
+  selection, conversion uses the first audio track, if present. The app
+  handles local, unprotected files. Discs, ISO images, Blu-ray menus and
+  HDR tone mapping are unsupported.
+• Start at 720p. For 1080p use a fast PC and a wired connection. Stop the
+  server before changing network or quality. If playback stutters or you
+  need seeking, use Make PS3 copy to save a separate file with the selected
+  tracks. Allow several GB of space per hour. Existing copies never change.
+• Direct playback depends on the codecs in the file. Try Transcode if the
+  PS3 rejects it. FLAC and other unsupported music formats convert to MP3.
+• If the PS3 cannot find the server, check the selected network, firewall,
+  VPN, guest Wi-Fi isolation and any configured PS3 IP address. SkaffaCast
+  uses SSDP on UDP 1900 and HTTP on TCP 51923.
+
+LOCAL DATA
+
+Folders include subfolders. Add a folder again to refresh it. Removing an
+item from the list leaves your originals on disk. Preferences and the library
+are stored per Windows user in %LOCALAPPDATA%\SkaffaCastPS3\bibliotheek.xml.
+The Ondertitels subfolder stores extracted text and can be cleared after
+closing the app. You may then need to select text tracks again. The portable
+ZIP contains no personal media or settings. On another PC select local files
+there. The server stays off until you start it.
+
+SkaffaCast is an independent application. FFmpeg and FFprobe are separate,
+unmodified programs from the Gyan 9.1 Essentials build. See FFmpeg-info for
+the GNU GPL v3 license and build information, and Lees mij.txt for source
+links and the original archive checksum.
+

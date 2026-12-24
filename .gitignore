@@ -1,0 +1,34 @@
+# Local builds and dependencies
+*.exe
+*.pdb
+*.zip
+*.tmp
+bin/
+obj/
+.vs/
+*.user
+
+# Local settings, test reports and extracted subtitle cache
+*.xml
+*.xml.*
+test-cache/
+Ondertitels/
+results.txt
+failure.txt
+*.log
+
+# Generated test media and screenshots
+/*.mkv
+/*.mp4
+/*.mpg
+/*.mp3
+/*.pcm
+/*.ass
+/*.srt
+!/sample.en.srt
+!/sample.nl.srt
+/*.png
+!/logo.png
+!/SkaffaCast.png
+Thumbs.db
+Desktop.ini
