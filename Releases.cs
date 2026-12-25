@@ -19,7 +19,7 @@ internal sealed class Release {
     internal static readonly Version Installed=Three(Assembly.GetExecutingAssembly().GetName().Version);
     internal static Version Three(Version v){return new Version(v.Major,v.Minor,v.Build);}
     internal Version Version;
-    internal string Digest;
+    internal string Digest,Notes;
     internal long Bytes;
     internal string FileName {get{return "SkaffaCast-PS3-Edition-v"+Version+"-Windows-x64.zip";}}
     internal string Url {get{return "https://github.com/"+Repository+"/releases/download/v"+Version+"/"+FileName;}}
@@ -28,6 +28,7 @@ internal sealed class Release {
         [DataMember(IsRequired=true)] public string tag_name {get;set;}
         [DataMember(IsRequired=true)] public bool draft {get;set;}
         [DataMember(IsRequired=true)] public bool prerelease {get;set;}
+        [DataMember] public string body {get;set;}
         [DataMember] public Asset[] assets {get;set;}
     }
     [DataContract] sealed class Asset {
@@ -45,7 +46,7 @@ internal sealed class Release {
         if(!Regex.IsMatch(info.tag_name??"",@"\Av[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}\z")||
            !Version.TryParse(info.tag_name.Substring(1),out v)||info.tag_name!="v"+v)throw new InvalidDataException();
         if(v<=Three(installed))return null;
-        var next=new Release{Version=v};
+        var next=new Release{Version=v,Notes=(info.body??"").Trim()};
         var a=(info.assets??new Asset[0]).SingleOrDefault(x=>x!=null&&x.name==next.FileName);
         if(a==null||a.state!="uploaded"||a.browser_download_url!=next.Url||a.size<=0||a.size>536870912||
             !Regex.IsMatch(a.digest??"",@"\Asha256:[0-9a-fA-F]{64}\z"))throw new InvalidDataException();

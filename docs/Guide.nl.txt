@@ -1,12 +1,84 @@
 ﻿SkaffaCast  •  PS3 Edition
-Made By SkaffaWilly
+Made By Skaffawilly.nl
 Mede ontwikkeld met OpenAI Codex.
 
-Versie 1.6.1   |   Windows 10 en 11 (64-bit)
+Versie 2.0.0   |   Windows 10 en 11 (64-bit)
+
+LOKALE TESTVERSIE 2.0.0
+
+Sluit een andere SkaffaCast af, pak de hele zip uit in een eigen map en
+start SkaffaCast.exe. De app gebruikt de bestaande Windows-bibliotheek
+in %LocalAppData%\SkaffaCastPS3. Een kopie van bibliotheek.xml bewaart
+je oude instellingen als je later teruggaat. Dit pakket is lokaal gebouwd.
+Op GitHub staat de laatst gepubliceerde versie.
+
+IP-ADRESSEN EN BEDIENING
+
+• De oogknoppen PC en PS3 werken afzonderlijk. Bij de start zijn beide
+  adressen afgeschermd, ook onderaan en in de uitleg bij de stream.
+  Klik nog eens om ze te verbergen. Het IP-filter voor de PS3 blijft
+  hetzelfde. Toon PS3 om het adres in de netwerkinstellingen te wijzigen.
+• Sluit een oude weergave van de server op de PS3 af en open de map
+  opnieuw. Test pauze en hervatten en kies met driehoek 'Ga naar'.
+  Live audio en video ondersteunen tijdverzoeken. Rechtstreeks gedeelde
+  bestanden ondersteunen bytebereiken. De PS3 bepaalt welke toetsen bij
+  het bestand werken. Bij een lange pauze kan de verbinding sluiten.
+  Bij een sprong start de omzetting opnieuw vanaf de nieuwe positie.
+• Voor je eerste vergelijking met v1.6.1 kun je dezelfde resolutie en
+  encoder gebruiken. Probeer daarna een startbuffer van 10 of 15 s.
+  Open Verbruik om te zien wat de pc heeft klaargezet en hoe snel
+  FFmpeg werkt. De PS3 geeft geen betrouwbare afspeelklok terug.
+  ≈ geeft een schatting aan. Pauzeren en vooruit laden kunnen voor
+  afwijkingen zorgen. Een voltooide overdracht verdwijnt uit de balk.
+
+INSTELLINGEN → EXTRA
+
+Stop de server om deze opties te wijzigen. Scrol omlaag voor Opslaan.
+
+• Kies 0 tot 60 seconden startbuffer in stappen van 5. Bij 0 start de
+  stream meteen. De buffer op de pc kan tot 160 MiB per stream gebruiken.
+  Een korte film begint zodra die klaarstaat. De PS3 kan bij lang wachten
+  afhaken. De buffer kan haperingen door trage omzetting helpen opvangen.
+  Voor direct afspelen leest de pc vooruit. De console beheert zijn eigen
+  netwerkbuffer. Een tijdsprong slaat de startbuffer over.
+• Gebalanceerd behoudt de oude videobitrates. Kies Wifi geoptimaliseerd
+  voor lagere pieken, Automatisch voor een schatting op basis van eerdere
+  overdrachten naar hetzelfde apparaat tijdens deze sessie, Maximale
+  kwaliteit of een eigen waarde van 2–30 Mbps. Het gekozen profiel geldt
+  bij het openen van een nieuwe omzetting. De werkelijke snelheid varieert.
+• Bij ondersteunde framerates blijft de originele waarde behouden. Zet
+  dit uit om weer 25 fps te gebruiken. GPU-decodering is optioneel en
+  vereist GPU-encoding. Bij problemen met starten valt de app terug.
+  Smart Remux hergebruikt geschikt H.264-beeld zonder ingebrande tekst
+  en zet geluid om naar stereo. De pc kan wakker blijven bij overdrachten.
+• Het PS3-menu voor sporen, de hoofdstukken en de kijkgeschiedenis zijn
+  optioneel. Onder Audio kun je ook ondertitels kiezen. Start de film
+  opnieuw om te wisselen. Hoofdstukken openen de video op een vaste
+  tijd. Hervatten gebruikt een geschatte positie met een kleine terugloop.
+  De ster en het vinkje bij een titel bedienen Favorieten en Bekeken.
+• De slimme indeling herkent bijvoorbeeld S02E03 en 2x03. Ze groepeert
+  muziek op artiest en album en leest lokale M3U/M3U8-lijsten in mappen
+  met gedeelde muziek. Alleen al gedeelde nummers komen erin. Titels
+  opschonen verandert de bestandsnaam op de schijf niet.
+• Covers komen uit gelijknamige jpg/png-bestanden, poster.jpg, folder.jpg
+  of cover.jpg, of uit een videobeeld. Ze staan lokaal in de map Covers.
+  Het inlezen gebeurt op de achtergrond. Open de PS3-map zo nodig opnieuw.
+• Met + bij mapcontrole deel je bestaande én nieuwe media in de gekozen
+  mappen en submappen. De app controleert ongeveer elke 30 seconden.
+  Met − stop je de controle. Verwijder ongewenste titels uit de bibliotheek.
+• Bediening via telefoon staat standaard uit. Gebruik dit alleen op een
+  vertrouwd netwerk. HTTP is onversleuteld. Start de server, toon PC en
+  open Instellingen → Extra voor de link en tijdelijke code onderaan.
+  Open de link op je telefoon en vul de code in om de stream te bekijken,
+  titels te zoeken en favorieten en bekeken-status te wijzigen. De code
+  verandert bij elke serverstart. Het PS3-adresfilter blokkeert ook de
+  telefoon. De knoppen voor afspelen zelf blijven op de PS3.
+• Bij Updates vind je de uitklapbare wijzigingen van de aangeboden
+  versie. Zonder nieuwe versie zie je de wijzigingen van deze build.
 
 UPDATES EN OPSTARTEN MET WINDOWS
 
-Gebruik je versie 1.4.1 of ouder? Sluit die versie en pak 1.6.1 eenmalig uit
+Gebruik je versie 1.4.1 of ouder? Sluit die versie en pak 2.0.0 eenmalig uit
 in een map waar je mag schrijven. Start SkaffaCast.exe vanuit die map.
 Je bibliotheek blijft in je Windows-profiel staan. Maak zo nodig het oude
 taakbalkpictogram los en maak de nieuwe app vast.
@@ -45,7 +117,7 @@ Bovenaan zie je de titel en het apparaat dat het bestand ontvangt.
 Door buffering kan de overdracht eerder stoppen dan de film. Verbruik
 toont CPU en RAM van de app en de FFmpeg-processen, de huidige snelheid
 en verzonden media per sessie en in totaal. Opnieuw verzonden stukken
-tellen mee. Het totaal begint bij deze versie en staat in traffic.txt
+tellen mee. Het totaal staat in traffic.txt
 naast het bestand van je bibliotheek.
 
 ZOEKEN EN LOSSE ONDERTITELS
@@ -79,8 +151,7 @@ drivers uit de 570- en 580-serie. Neem bij handmatig bijwerken ook de
 meegeleverde versies van FFmpeg en FFprobe over.
 
 Beide omzetmethodes gebruiken AC-3-stereo op 48 kHz. Met GPU-versnelling
-gebruikt de video H.264 in MPEG-TS. Het uitlezen van video, ondertitels
-en PS3-kopieën blijven CPU-werk. Krijg je op de PS3 beeld zonder geluid,
+gebruikt de video H.264 in MPEG-TS. Ondertitels en PS3-kopieën gebruiken de CPU. Krijg je op de PS3 beeld zonder geluid,
 stop dan de server, zet de GPU-optie uit en probeer het opnieuw op laag
 volume. Rechtstreeks afspelen blijft hetzelfde.
 
@@ -135,7 +206,7 @@ SNEL BEGINNEN
 2. Sleep bestanden of mappen in het venster. Je kunt ook 'Bestanden toevoegen'
    of 'Map kiezen' gebruiken. De app onthoudt je selectie op deze pc.
 
-3. Controleer het netwerkadres bovenin. Verbind de PS3 en de pc met dezelfde
+3. Klik op PC om het netwerkadres te controleren. Verbind de PS3 en de pc met dezelfde
    router. Kies bij Instellingen zo nodig de juiste wifi- of ethernetadapter.
    Gebruik alleen een vertrouwd thuisnetwerk. Standaard kunnen alle apparaten
    op het gekozen lokale subnet de gedeelde bestanden opvragen en kopiëren.
@@ -200,7 +271,7 @@ Je hoeft een grote film dus niet vooraf te kopiëren. SkaffaCast leest het
 eerste videospoor zonder albumhoes en het gekozen audiospoor. Zonder keuze
 wordt bij omzetting het eerste aanwezige geluidsspoor gebruikt.
 Standaard maakt FFmpeg MPEG-2-video met AC-3-stereogeluid.
-De uitvoer is 25 beelden per seconde. HDR-tonemapping wordt niet toegepast.
+Bij een ongeschikte framerate kiest de app 25 fps. HDR-tonemapping wordt niet toegepast.
 SkaffaCast leest geen schijven, Blu-raymenu's, ISO-images of beveiligde media.
 
 • 720p is de standaard. Kies dit bij wifi of een minder snelle pc.

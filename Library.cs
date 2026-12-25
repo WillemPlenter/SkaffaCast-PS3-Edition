@@ -12,6 +12,20 @@ using System.Security.Cryptography;
 namespace SkaffaCast {
 internal class Track : System.ComponentModel.INotifyPropertyChanged {
     public string FileName, Group, Id;
+    public MediaInfo Info;
+    public bool Favorite,Watched;
+    public long Added=DateTime.UtcNow.Ticks,Played;
+    public double Resume,Offset,Limit;
+    public bool Seeked;
+    public string OriginalId,Art;
+    public string DisplayTitle {get{return Pretty?MediaNames.Clean(Title):Title;}}
+    public bool Pretty;
+    public string Badge {get{return (Favorite?"★  ":"")+(Watched?"✓  ":"");}}
+    public string ImageFile {get{return Art;}}
+    public void Carry(Track old){
+        Favorite=old.Favorite;Added=old.Added;
+        if(Stamp==old.Stamp&&Bytes==old.Bytes){Watched=old.Watched;Played=old.Played;Resume=old.Resume;Info=old.Info;Art=old.Art;}
+    }
     public string Ext { get {return Path.GetExtension(FileName).ToLowerInvariant();} }
     public string Format { get {return Ext.TrimStart('.').ToUpperInvariant();} }
     public string Title { get {return Path.GetFileNameWithoutExtension(FileName);} }
@@ -30,7 +44,7 @@ internal class Track : System.ComponentModel.INotifyPropertyChanged {
     public string AudioInfo {get{return AudioIndex<0?"":L.T("audio")+"  ·  "+(AudioLanguage==""?L.T("track")+" "+(AudioIndex+1):Caption.Language(AudioLanguage)+(ManualAudio?" #"+(AudioIndex+1):""));}}
     public void Notify(){
         var changed=PropertyChanged;
-        if(changed!=null)foreach(string key in new[]{"Status","SubInfo","Ink","AudioInfo"})
+        if(changed!=null)foreach(string key in new[]{"Status","SubInfo","Ink","AudioInfo","DisplayTitle","Badge","ImageFile"})
             changed(this,new System.ComponentModel.PropertyChangedEventArgs(key));
     }
     Caption sub=new Caption();
@@ -57,7 +71,7 @@ internal class Track : System.ComponentModel.INotifyPropertyChanged {
     public long Bytes, Stamp;
     public string OutExt {get{return Direct?Ext:Music?".mp3":".mpg";}}
     public string Mime { get {return Library.Mimes[OutExt];} }
-    public string Features {get{return (OutExt==".mp3"?"DLNA.ORG_PN=MP3;":"")+(Direct?"DLNA.ORG_OP=01;DLNA.ORG_CI=0;":"DLNA.ORG_OP=00;DLNA.ORG_CI=1;")+"DLNA.ORG_FLAGS=01700000000000000000000000000000";}}
+    public string Features {get{return (OutExt==".mp3"?"DLNA.ORG_PN=MP3;":"")+(Direct?"DLNA.ORG_OP=01;DLNA.ORG_CI=0;":"DLNA.ORG_OP=10;DLNA.ORG_CI=1;")+"DLNA.ORG_FLAGS=01700000000000000000000000000000";}}
     public Track(string file,string group){
         FileName=file; Group=group??""; Id=Library.Key(file);
         try{
@@ -91,6 +105,7 @@ internal class Library {
         }
         return true;
     }
+    internal Preferences Options=new Preferences();
     public string Uuid=Guid.NewGuid().ToString(), Network="", Client="";
     public bool HD,AutoServer,StartInTray,ShowUsage,NotifyMissing,Accelerate;
     public string GpuEncoder=GpuOptions.Auto;
@@ -123,7 +138,7 @@ internal class Library {
     public void Save(string path){
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         var root=new XElement("SkaffaCast",new XAttribute("uuid",Uuid),new XAttribute("net",Network),new XAttribute("client",Client),
-            Items.Select(i=>new XElement("file",new XAttribute("group",i.Group),new XAttribute("live",i.ForceLive),new XAttribute("path",i.FileName),
+            Items.Select(i=>new XElement("file",new XAttribute("added",i.Added),new XAttribute("played",i.Played),new XAttribute("favorite",i.Favorite),new XAttribute("watched",i.Watched),new XAttribute("resume",i.Resume),new XAttribute("modified",i.Stamp),new XAttribute("group",i.Group),new XAttribute("live",i.ForceLive),new XAttribute("path",i.FileName),
                 new XAttribute("manualSub",i.ManualSub||(!i.Scanned&&i.Sub.Enabled)),
                 i.ManualAudio||i.AudioScanned?new XAttribute("audioStamp",i.Stamp):null,
                 i.SingleAudio?new XAttribute("singleAudio",true):null,
@@ -137,12 +152,14 @@ internal class Library {
         if(AutoAudio.HasValue)root.Add(new XAttribute("autoAudio",AutoAudio.Value));
         root.Add(new XAttribute("locale",Locale));
         root.Add(new XAttribute("preferredAudio",PreferredAudio),new XAttribute("preferredSubs",PreferredSubs));
+        root.Add(Options.Xml());
         root.Save(path+".tmp");
         if(File.Exists(path))File.Replace(path+".tmp",path,null);else File.Move(path+".tmp",path);
     }
     public void Load(string path){
         if(!File.Exists(path))return;
         var root=XElement.Load(path);
+        Options=Preferences.Read(root.Element("options"));
         HD=(bool?)root.Attribute("hd")??false;
         AutoServer=(bool?)root.Attribute("autoServer")??false;
         StartInTray=(bool?)root.Attribute("tray")??false;
@@ -163,6 +180,13 @@ internal class Library {
         Network=(string)root.Attribute("net")??""; Client=(string)root.Attribute("client")??"";
         Items=root.Elements("file").Select(e=>{
             var t=new Track((string)e.Attribute("path")??e.Value,(string)e.Attribute("group")){ForceLive=(bool?)e.Attribute("live")??false,Sub=Caption.Load(e.Element("subtitle"))};
+            t.Pretty=Options.Clean;
+            t.Added=(long?)e.Attribute("added")??t.Stamp;
+            t.Favorite=(bool?)e.Attribute("favorite")??false;
+            if(t.Stamp==(long?)e.Attribute("modified")){
+                t.Watched=(bool?)e.Attribute("watched")??false;t.Played=(long?)e.Attribute("played")??0;
+                t.Resume=Math.Max(0,(double?)e.Attribute("resume")??0);
+            }
             // Version 1.2 stored only explicit subtitle selections.
             t.ManualSub=(bool?)e.Attribute("manualSub")??t.Sub.Enabled;
             t.Scanned=!t.ManualSub&&AutoEnglish==true&&!t.Missing&&(long?)e.Attribute("scanned")==t.Stamp&&t.Sub.Ready;
@@ -187,25 +211,33 @@ internal class Library {
 internal class Converter {
     public const string Input=" -protocol_whitelist file -format_whitelist aac,aiff,asf,avi,flac,flv,matroska,webm,mov,mp4,m4a,3gp,3g2,mj2,mp3,mpeg,mpegts,mpegvideo,mxf,ogg,wav -i ";
     public static bool Available=FFmpeg()!=null;
-    internal static string VideoEncoder(string encoder,bool hd){
+    internal static string VideoEncoder(string encoder,bool hd,int target=0,int peak=0){
         string rate=hd?"-b:v 14500k -maxrate 22000k -bufsize 6000k":"-b:v 6500k -maxrate 9000k -bufsize 1835k";
+        if(target>0)rate="-b:v "+target+"k -maxrate "+peak+"k -bufsize "+Math.Min(target,hd?6000:1835)+"k";
         if(encoder==null)return "-c:v mpeg2video -g 15 -bf 2 "+rate;
         return "-c:v "+encoder+" -profile:v high -level:v 4.1 -g 25 -bf 0 "+rate;
     }
-    public static string Options(Track t,bool hd,string encoder=null){
+    public static string Options(Track t,bool hd,string encoder=null,Preferences prefs=null,double observed=0){
         if(t.Music)return "-map 0:a:0 -vn -ac 2 -ar 44100 -c:a libmp3lame -b:a 256k -f mp3";
+        int kbps=prefs==null?0:prefs.Rate(hd,observed);
+        int peak=prefs==null?0:prefs.Peak(hd,kbps);
+        string fps=prefs!=null&&prefs.Native&&t.Info!=null&&t.Info.Frame!=""?t.Info.Frame:"25";
         string scale=hd?"1920:1080":"1280:720";
-        string vf="scale="+scale+":force_original_aspect_ratio=decrease:force_divisible_by=2,pad="+scale+":(ow-iw)/2:(oh-ih)/2,setsar=1,fps=25,format=yuv420p";
+        string vf="scale="+scale+":force_original_aspect_ratio=decrease:force_divisible_by=2,pad="+scale+":(ow-iw)/2:(oh-ih)/2,setsar=1,fps="+fps+",format=yuv420p";
         string map;
         if(t.Sub.Bitmap){
             map="-filter_complex \"[0:V:0]"+vf+"[base];[0:s:"+t.Sub.Index+"]scale="+scale+":flags=bilinear,format=yuva420p[bitmap];[base][bitmap]overlay=eof_action=pass:repeatlast=0[outv]\" -map \"[outv]\"";
         }else{
-            if(t.Sub.Enabled)vf+=","+t.Sub.Filter();
+            if(t.Sub.Enabled){
+                string at=t.Offset.ToString("0.###",CultureInfo.InvariantCulture);
+                vf+=t.Offset==0?","+t.Sub.Filter():",setpts=PTS+"+at+"/TB,"+t.Sub.Filter()+",setpts=PTS-"+at+"/TB";
+            }
             map="-map 0:V:0 -vf \""+vf+"\"";
         }
         string audio=t.AudioIndex<0?"0:a:0?":"0:a:"+t.AudioIndex.ToString(CultureInfo.InvariantCulture);
         // Keep the PS3 audio track identical for software and hardware encoding.
-        return map+" -map "+audio+" -dn "+VideoEncoder(encoder,hd)+
+        if(encoder=="remux")map="-map 0:V:0";
+        return map+" -map "+audio+" -dn "+(encoder=="remux"?"-c:v copy -bsf:v h264_mp4toannexb":VideoEncoder(encoder,hd,kbps,peak))+
             " -c:a ac3 -ac 2 -ar 48000 -b:a 192k "+(encoder==null?"-f vob":"-mpegts_flags +resend_headers -f mpegts");
     }
     public static string Folder(Track t){return t.Sub.Enabled&&!t.Sub.Bitmap?Caption.Cache:AppDomain.CurrentDomain.BaseDirectory;}

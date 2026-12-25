@@ -11,25 +11,26 @@ using System.Windows.Threading;
 using System.Globalization;
 
 namespace SkaffaCast {
-internal sealed class Traffic {
+internal sealed partial class Traffic {
     readonly object gate=new object();
     readonly List<Transfer> active=new List<Transfer>();
     long session,previous,stored;
     internal long Session {get{return Interlocked.Read(ref session);}}
     internal long Total {get{return previous+Session;}}
-    internal sealed class Transfer:IDisposable {
+    internal sealed partial class Transfer:IDisposable {
         internal readonly string Title,Client,Mode;
         readonly Traffic owner;
         bool started;
         internal Transfer(Traffic meter,string title,string ip,string mode){Mode=mode;Title=title;Client=ip;owner=meter;}
+        internal void Start(){if(!started){lock(owner.gate)owner.active.Add(this);started=true;}}
         internal void Sent(int count){
             if(count<=0)return;
             Interlocked.Add(ref owner.session,count);
-            if(!started){lock(owner.gate)owner.active.Add(this);started=true;}
+            Start();Advance(count);
         }
-        public void Dispose(){if(started)lock(owner.gate)owner.active.Remove(this);}
+        public void Dispose(){if(started){lock(owner.gate)owner.active.Remove(this);started=false;Finish();}}
     }
-    internal Transfer Begin(Track t,IPAddress ip,string mode=""){return new Transfer(this,t.Title,ip.ToString(),mode);}
+    internal Transfer Begin(Track t,IPAddress ip,string mode=""){return new Transfer(this,t.DisplayTitle,ip.ToString(),mode){Item=t};}
     internal Transfer[] Active {get{lock(gate)return active.ToArray();}}
     internal void Load(string file){
         try{
@@ -97,15 +98,17 @@ internal partial class Interface {
     internal void Observe(){
         double now=clock.Elapsed.TotalSeconds;
         if(now-persisted>=15){traffic.Save(TotalsPath);persisted=now;}
+        if(!testing)BackgroundTick();
         if(inTray)return;
         var active=traffic.Active;
         var current=active.LastOrDefault();
+        LiveInfo(current);
         Show("Idle",current==null);Show("Playing",current!=null);
         Find<FrameworkElement>("WaveView").Opacity=current==null?1:.24;
         if(current!=null){
             T("NowTitle").Text=current.Title;
-            T("NowLabel").Text=L.T("streaming")+"   ·   "+current.Client+(current.Mode==""?"":"   ·   "+current.Mode)+(active.Length==1?"":"   +"+(active.Length-1));
-            Find<FrameworkElement>("Playing").ToolTip=String.Join("\n",active.Select(a=>a.Title+"   ·   "+a.Client));
+            T("NowLabel").Text=L.T("streaming")+"   ·   "+(showPs?current.Client:L.T("hiddenIp"))+(current.Mode==""?"":"   ·   "+current.Mode)+(active.Length==1?"":"   +"+(active.Length-1));
+            Find<FrameworkElement>("Playing").ToolTip=String.Join("\n",active.Select(a=>a.Title+"   ·   "+(showPs&&a.Client==current.Client?a.Client:L.T("hiddenIp"))));
         }else{
             T("NowTitle").Text=T("NowLabel").Text="";
             Find<FrameworkElement>("Playing").ToolTip=null;

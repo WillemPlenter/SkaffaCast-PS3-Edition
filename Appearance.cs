@@ -137,6 +137,7 @@ internal partial class Interface {
         PickHex(lib.Accent,true);
     }
     void PersonalPage(bool personal){
+        Show("Advanced",false);B("AdvancedTab").SetResourceReference(Control.ForegroundProperty,"soft");
         Show("Personal",personal);Show("Extras",personal);Show("AutoPanel",!personal);Show("Prefs",!personal);
         if(personal)Find<Image>("Wheel").Source=Wheel();
         B("GeneralTab").SetResourceReference(Control.ForegroundProperty,personal?"soft":"mint");
@@ -144,7 +145,7 @@ internal partial class Interface {
         Find<ScrollViewer>("DialogScroll").ScrollToTop();
     }
     void LoadPersonal(bool settings){
-        editingSettings=settings;
+        editingSettings=settings;Show("Advanced",false);
         Show("SettingsTabs",settings);Show("Personal",askingEnglish);Show("Extras",false);
         if(!settings)return;
         Find<CheckBox>("AutoServe").IsChecked=lib.AutoServer;

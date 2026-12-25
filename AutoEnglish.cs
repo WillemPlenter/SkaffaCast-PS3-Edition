@@ -24,7 +24,7 @@ internal partial class Interface {
     }
     void AnswerEnglish(bool enabled){
         if(!SaveStartup()){if(editingSettings)PersonalPage(true);return;}
-        if(editingSettings)SavePersonal();
+        if(editingSettings){SavePersonal();SaveV2();}
         bool audio=Find<CheckBox>("AutoAudio").IsChecked==true;
         var prefAudio=Preferred("AudioLang");var prefSubs=Preferred("SubLang");
         bool newAudio=prefAudio!=lib.PreferredAudio,newSubs=prefSubs!=lib.PreferredSubs;
@@ -93,7 +93,8 @@ internal partial class Interface {
                     try{
                         var xml=await Task.Run(()=>Caption.ProbeXml(movie,job.Token));
                         job.Token.ThrowIfCancellationRequested();
-                        var tracks=NeedAudio(movie)?AudioTrack.Parse(xml):null;
+                        movie.Info=MediaInfo.Read(movie,xml);
+                        var tracks=NeedAudio(movie)?movie.Info.Sounds:null;
                         var sound=tracks==null?null:AudioTrack.Best(tracks,lib.PreferredAudio);
                         Caption choice=null;string sidecarStamp="";
                         if(NeedSubs(movie)){

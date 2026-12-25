@@ -6,11 +6,22 @@
 
 Stream movies and music from a Windows PC to a PlayStation 3 over your home network. Choose files or folders on the PC, start the server, then play them from the PS3's **Video** or **Music** menu.
 
-**Made By SkaffaWilly** · Developed with assistance from **OpenAI Codex**.
+**[Made By Skaffawilly.nl](https://skaffawilly.nl/)** · Developed with assistance from **OpenAI Codex**.
 
-**[Download v1.6.1 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v1.6.1/SkaffaCast-PS3-Edition-v1.6.1-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v1.6.1) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
+**Version v2.0.0** · [Changes and setup](docs/Guide.en.txt) · [Wijzigingen en installatie](docs/Guide.nl.txt)
+
+**[Download v2.0.0 for Windows x64](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/download/v2.0.0/SkaffaCast-PS3-Edition-v2.0.0-Windows-x64.zip)** · [Release notes](https://github.com/WillemPlenter/SkaffaCast-PS3-Edition/releases/tag/v2.0.0) · [English guide](docs/Guide.en.txt) · [Nederlandse handleiding](docs/Guide.nl.txt)
 
 ![SkaffaCast library with the included test movie](docs/images/library.png)
+
+## New in v2.0.0
+
+- Show or hide PC and PS3 addresses separately. They start hidden. Use **Settings → Advanced** for optional features.
+- Try **Go To** in the PS3 video menu. Live conversions accept DLNA time seeking. Direct files preserve byte ranges. The receiver controls pause, resume and button availability.
+- Choose a 0–60 s buffer, a video bitrate profile, source frame rates, GPU decoding or Smart Remux. See queue, encoding speed and estimated playback position under **Resources**.
+- Optional PS3 track selection, chapters, resume, series grouping, music playlists, local covers and favorite or watched status.
+- Watch only explicitly selected folders. Optional paired phone controls expose library information and favorite / watched actions over unencrypted HTTP on the same permitted network. Use a trusted network.
+- **Updates** shows release notes from the GitHub response or the changes in the installed build.
 
 ## Play your first movie
 
@@ -54,14 +65,14 @@ Track recognition depends on the language tags and titles in the file. The app a
 - Under **Startup & appearance**, enable **Show videos without matching subtitles after a scan** to see a [single report](docs/images/report.png) after automatic subtitle selection. Click **CC** to reopen it. The list excludes music and titles set to Off by hand. Unlabelled files can be selected manually.
 - Choose an accent on the color wheel, adjust brightness or enter a hex color. **Back** discards your preview.
 - During transfers the [library banner](docs/images/activity.png) shows the title, client and active encoder. **Resources** shows CPU and RAM for the app and its FFmpeg tools, current speed, and media bytes sent this session and across sessions. These are local network transfers, including retransmitted ranges. Buffering can finish before playback does.
-### GPU encoding and sound in v1.6.1
+### GPU encoding and sound
 
 Both CPU and GPU video conversion now send **stereo AC-3 at 48 kHz**. When upgrading from v1.6.0, GPU encoding starts off again. Start playback at a low volume. Direct playback and music are unchanged.
 
 1. Stop the server and open [Settings → Media & network](docs/images/gpu.png). Enable **Use GPU for live video conversion (beta)**.
 2. Select **NVIDIA · NVENC** to try NVIDIA first. If it cannot start, SkaffaCast tries AMD and Intel before using the CPU. Picking another encoder moves it to the front of the list. Each stream retries your preference.
 3. Click **Test GPU** for a silent local encoder check. Save, start the server and check the banner during playback. This test cannot check audio on the console.
-4. If the PS3 still has trouble with H.264 in MPEG-TS, turn GPU encoding off and try the CPU path. Video decoding, subtitle rendering and PS3 copies still use the CPU.
+4. If the PS3 still has trouble with H.264 in MPEG-TS, turn GPU encoding off and try the CPU path. GPU decoding is optional. Subtitle rendering and PS3 copies still use the CPU.
 
 Keep both bundled FFmpeg tools when updating by hand. This build of the maintained FFmpeg 8.1 branch uses [NVENC SDK 13.0](https://github.com/FFmpeg-Builds/FFmpeg-Builds/blob/ffcad35d070bd4931eca7d11357d5bf17a106f5a/scripts.d/50-ffnvcodec.sh) for compatibility with NVIDIA cards on older driver branches.
 

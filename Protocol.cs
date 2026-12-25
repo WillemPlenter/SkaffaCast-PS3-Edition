@@ -7,7 +7,7 @@ using System.Xml.Linq;
 using System.Collections.Generic;
 
 namespace SkaffaCast {
-internal class Catalog {
+internal partial class Catalog {
     internal const string CD="urn:schemas-upnp-org:service:ContentDirectory:1", CM="urn:schemas-upnp-org:service:ConnectionManager:1", Device="urn:schemas-upnp-org:device:MediaServer:1";
     internal static readonly XNamespace D="urn:schemas-upnp-org:device-1-0", S="http://schemas.xmlsoap.org/soap/envelope/", P="urn:schemas-upnp-org:service-1-0", Didl="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/", Dc="http://purl.org/dc/elements/1.1/", Up="urn:schemas-upnp-org:metadata-1-0/upnp/", Dlna="urn:schemas-dlna-org:device-1-0";
     internal static readonly string Sources=String.Join(",",Library.Mimes.Values.Distinct().Select(m=>"http-get:*:"+m+":*"));
@@ -29,18 +29,12 @@ internal class Catalog {
         }
         return n;
     }
-    internal Catalog(IEnumerable<Track> tracks,string url,uint version){
+    internal Catalog(IEnumerable<Track> tracks,string url,uint version,Preferences prefs=null){
         Version=version;host=url;
         Insert("0","-1","SkaffaCast",null);
         Insert("1","0",L.T("music"),null); Insert("2","0",L.T("movies"),null);
-        foreach(var t in tracks.Where(x=>x.Shareable).Select(x=>x.Snapshot())){
-            string parent=t.Music?"1":"2";
-            foreach(string part in t.Group.Split(new[]{'/'},StringSplitOptions.RemoveEmptyEntries))
-                parent=Insert("d"+Library.Key(parent+"/"+part),parent,part,null).Id;
-            Insert(t.Id,parent,t.Title,t); Tracks[t.Id]=t;
-        }
-        foreach(var n in nodes.Values.Where(x=>x.Children.Count>1&&x.Id!="0"))
-            n.Children=n.Children.OrderBy(x=>x.File!=null).ThenBy(x=>x.Title,StringComparer.CurrentCultureIgnoreCase).ToList();
+        options=prefs??new Preferences();
+        Organize(tracks.Where(x=>x.Shareable).Select(x=>x.Snapshot()).ToList());
     }
     internal static string Xml(XElement root){return "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n"+root.ToString(SaveOptions.DisableFormatting);}
     static XElement Service(string name,string urn,string path){
@@ -53,7 +47,7 @@ internal class Catalog {
         return Xml(new XElement(D+"root",new XAttribute(XNamespace.Xmlns+"dlna",Dlna),Spec(D),new XElement(D+"URLBase",host),
             new XElement(D+"device",new XElement(D+"deviceType",Device),new XElement(D+"friendlyName","SkaffaCast PS3 Edition"),
                 new XElement(D+"manufacturer","SkaffaWilly"),new XElement(D+"modelDescription","DLNA Media Server"),
-                new XElement(D+"modelName","SkaffaCast PS3 Edition"),new XElement(D+"modelNumber","1.6.1"),new XElement(D+"serialNumber",uuid),
+                new XElement(D+"modelName","SkaffaCast PS3 Edition"),new XElement(D+"modelNumber",Release.Installed.ToString()),new XElement(D+"serialNumber",uuid),
                 new XElement(D+"UDN","uuid:"+uuid),new XElement(Dlna+"X_DLNADOC","DMS-1.50"),
                 new XElement(D+"iconList",new XElement(D+"icon",new XElement(D+"mimetype","image/png"),new XElement(D+"width",120),new XElement(D+"height",120),new XElement(D+"depth",32),new XElement(D+"url",IconPath))),
                 new XElement(D+"serviceList",Service("ContentDirectory",CD,"content"),Service("ConnectionManager",CM,"connection")))));
@@ -94,7 +88,9 @@ internal class Catalog {
         x.Add(new XElement(Dc+"title",n.Title),new XElement(Up+"class",dir?"object.container.storageFolder":n.File.Music?"object.item.audioItem.musicTrack":"object.item.videoItem"));
         if(!dir){
             var t=n.File;
-            x.Add(new XElement(Didl+"res",new XAttribute("protocolInfo","http-get:*:"+t.Mime+":"+t.Features),t.Direct?new XAttribute("size",t.Bytes):null,host+"media/"+t.Id+t.OutExt));
+            if(options.Covers&&t.Art!=null)x.Add(new XElement(Up+"albumArtURI",host+"art/"+(t.OriginalId??t.Id)+".jpg"));
+            var length=t.Info==null?0:t.Info.Duration-t.Offset;
+            x.Add(new XElement(Didl+"res",length>0?new XAttribute("duration",MediaInfo.Clock(length)+".000"):null,new XAttribute("protocolInfo","http-get:*:"+t.Mime+":"+t.Features),t.Direct?new XAttribute("size",t.Bytes):null,host+"media/"+t.Id+t.OutExt));
         }
         return x;
     }

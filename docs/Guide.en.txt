@@ -1,11 +1,73 @@
 ﻿SkaffaCast  •  PS3 Edition
-Made By SkaffaWilly
+Made By Skaffawilly.nl
 Developed with assistance from OpenAI Codex.
-Version 1.6.1   |   Windows 10 and 11 (64-bit)
+Version 2.0.0   |   Windows 10 and 11 (64-bit)
+
+LOCAL TEST BUILD 2.0.0
+
+Exit other copies. Extract the whole ZIP to its own folder and run
+SkaffaCast.exe. This build uses the existing library in
+%LocalAppData%\SkaffaCastPS3. Keep a copy of bibliotheek.xml if you plan
+to switch back. GitHub lists the most recently published version.
+
+PRIVACY AND PS3 PLAYBACK
+
+• PC and PS3 reveal their addresses independently. Both start hidden,
+  including status messages and tooltips. Reveal PS3 to edit the client
+  filter in Media & network. Hiding an address does not change access.
+• Reopen the library on the console. Try pause, resume and Go To from
+  the triangle menu. Live streams accept DLNA time seeks. Originals
+  support byte ranges. Actual buttons depend on the PS3 and the format.
+  A long pause may disconnect. Seeking restarts conversion at the offset.
+• For a comparison leave your previous resolution and encoder in place.
+  Then try 10 or 15 s of prebuffering. Resources shows the server queue,
+  FFmpeg speed and frame rate. The ≈ symbol marks an estimate. Pauses,
+  seeks and buffering can affect accuracy. When a transfer ends, the
+  active banner clears even if the console is still playing buffered data.
+
+SETTINGS → ADVANCED
+
+Stop the server to change these options. Scroll down to Save.
+
+• Select 0–60 seconds in steps of five. 0 starts immediately. PC buffering
+  uses up to 160 MiB per stream. Short clips begin when fully buffered.
+  The console may time out on long waits. The queue helps with slow
+  encoding. Originals use file read-ahead. PS3 network buffering is
+  independent. Seeking skips the initial wait.
+• Balanced retains the prior video rates. Wi-Fi optimized lowers peaks.
+  Automatic estimates capacity from earlier transfers to the same device
+  in this server session. Maximum quality and custom 2–30 Mbps are also
+  available. Profiles apply to new conversions. Actual transfer rates vary.
+• Supported source frame rates are preserved. Turn this off to use 25 fps.
+  Optional GPU decoding requires GPU encoding and falls back at startup.
+  Smart Remux copies compatible H.264 video when no subtitle burn-in is
+  needed and converts audio to stereo. Keep the PC awake during transfers
+  with the sleep prevention switch.
+• Track menus, chapters and local history are optional. Pick an audio
+  track and then a subtitle combination before starting. Reopen to change
+  tracks. Chapter links use fixed intervals. Resume is approximate and
+  backs up slightly. Use the star and check mark to toggle favorites and
+  watched status.
+• Group shows named like S02E03 or 2x03, artists, albums and local M3U
+  or M3U8 playlists alongside shared songs. Only shared tracks appear.
+  Clean titles leave files on disk intact. Local images named like the
+  video (.jpg/.png), poster.jpg, folder.jpg and cover.jpg take priority
+  over video thumbnails. The cache uses the Covers directory. Indexing
+  runs in the background. Reopen the PS3 folder to see new items.
+• Use + under Watch selected folders to share current and future media
+  including subfolders. Checks run roughly every 30 seconds. Removing a
+  folder with − stops monitoring. Remove unwanted items from the library.
+• Phone controls are off by default. Only enable them on trusted networks.
+  HTTP is unencrypted. Start the server, reveal PC and open Advanced to
+  see the URL and pairing code at the bottom. Enter it on a phone to see
+  stream status, search titles and change favorites and watched status.
+  The code rotates at server restart. The PS3-only filter blocks phones.
+  Playback buttons remain on the PS3.
+• Expand What’s new in Updates for the offered release or current build.
 
 UPDATES AND WINDOWS STARTUP
 
-Moving from 1.4.1 or earlier? Close the app and extract 1.6.1 into a
+Moving from 1.4.1 or earlier? Close the app and extract 2.0.0 into a
 writable folder. Open SkaffaCast.exe there. Your library stays in your
 Windows profile. If necessary, unpin the old shortcut and pin the new app.
 
@@ -39,7 +101,7 @@ The banner shows the title being sent and the client. A buffered transfer
 can finish before playback does. Resources shows CPU and RAM for the app
 and its FFmpeg tools, live speed and sent media per session and in total.
 Counts include repeated requests. The total is stored in traffic.txt
-beside your library and starts at zero when you first use this version.
+beside your library.
 
 SEARCH AND EXTERNAL SUBTITLES
 
@@ -70,7 +132,7 @@ includes a build compatible with NVIDIA's 570 and 580 driver series.
 Keep the included FFmpeg and FFprobe together when updating manually.
 
 Both conversion paths use stereo AC-3 at 48 kHz. GPU video uses H.264 in
-MPEG-TS. Decoding, subtitles and saved copies still use the CPU. If the
+MPEG-TS. Subtitles and saved copies use the CPU. If the
 console plays video without audio, stop the server, turn off GPU encoding
 and restart playback at low volume. Direct playback is unchanged.
 
@@ -129,20 +191,20 @@ External SRT, WebVTT, ASS and SSA files can be selected manually. A file named
 Movie.nl.srt next to Movie.mkv will appear in the subtitle picker. Use UTF-8.
 Set text size and timing before saving. Positive offsets delay subtitles.
 Blu-ray PGS image subtitles have fixed size and timing. Subtitles are added
-to video frames, so switch tracks on the PC. Original files stay unchanged.
+to video frames, so restart playback after a change. Original files stay unchanged.
 
 PLAYBACK AND TROUBLESHOOTING
 
 • MKV files are converted as you watch. Selecting a specific audio track or
   adding subtitles may require conversion even for MP4. An automatic choice
   of the only audio track preserves direct playback where possible.
-  By default, conversion uses MPEG-2 video at 25 fps and AC-3 stereo. Without a
+  By default, conversion uses MPEG-2 video at supported rates and AC-3 stereo. Without a
   selection, conversion uses the first audio track, if present. The app
   handles local, unprotected files. Discs, ISO images, Blu-ray menus and
   HDR tone mapping are unsupported.
 • Start at 720p. For 1080p use a fast PC and a wired connection. Stop the
-  server before changing network or quality. If playback stutters or you
-  need seeking, use Make PS3 copy to save a separate file with the selected
+  server before changing network or quality. If playback stutters or the
+  PS3 cannot seek, use Make PS3 copy to save a separate file with the selected
   tracks. Allow several GB of space per hour. Existing copies never change.
 • Direct playback depends on the codecs in the file. Try Transcode if the
   PS3 rejects it. FLAC and other unsupported music formats convert to MP3.

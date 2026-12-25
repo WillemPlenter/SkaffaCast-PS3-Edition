@@ -101,8 +101,13 @@ internal partial class Interface {
         bool available=nextRelease!=null;
         Show("UpdateDot",available);
         if(!updatesOpen)return;
+        var headline=available?nextRelease.Version:Release.Installed;
+        Find<Expander>("News").Header=L.T("news")+"   ·   v"+headline;
+        T("Notes").Text=available?(String.IsNullOrWhiteSpace(nextRelease.Notes)?L.T("noNotes"):nextRelease.Notes):L.T("changes");
+        T("Snippet").Text=T("Notes").Text.Split('\n')[0].TrimStart('#',' ');
         bool blocked=server!=null||Scanning;
         string caption=installing?(handingOff?"restarting":"downloading"):resultKey;
+        Show("UpdateInfo",installError!=null||caption!="autoCheck");
         T("UpdateTitle").Text=caption=="available"?L.F(caption,nextRelease.Version):L.T(caption);
         T("UpdateInfo").Text=installError!=null?L.T(installError):
             installing?L.T("verifying"):available?L.T(blocked?"stopFirst":"restartHelp"):L.T("autoCheck");
@@ -111,6 +116,7 @@ internal partial class Interface {
         Show("DownloadBar",installing);
         B("Back").Content=L.T(installing?"cancel":available?"laterUpdate":"close");
         B("Back").IsEnabled=!handingOff;
+        B("Apply").MinWidth=205;
         B("Apply").Content=L.T(available?"install":"checkNow");
         B("Apply").IsEnabled=!checkRunning&&!installing&&(!available||!blocked);
     }

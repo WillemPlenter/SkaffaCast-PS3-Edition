@@ -78,7 +78,7 @@ internal partial class Interface {
                 tray.MouseClick+=(s,e)=>{if(e.Button==Forms.MouseButtons.Left)Restore();};
                 tray.BalloonTipClicked+=(s,e)=>Restore();
             }
-            tray.Visible=true;inTray=true;window.Hide();window.ShowInTaskbar=false;
+            HideAddresses();Observe();tray.Visible=true;inTray=true;window.Hide();window.ShowInTaskbar=false;
         }catch(Exception){Restore();}
     }
     internal void Restore(){
@@ -93,6 +93,7 @@ internal partial class Interface {
         Observe();PromptUpdate();PromptMissing();
     }
     void ShutdownDesktop(){
+        lifetime.Cancel();if(!testing)Power.Awake(false);
         monitor.Stop();StopStartupRetry();
         if(!testing)traffic.Save(TotalsPath);
         if(handler!=null)handler.Unregister(null);
@@ -118,13 +119,13 @@ internal partial class Interface {
             return;
         }
         StopStartupRetry();
-        if(inTray&&tray!=null)tray.ShowBalloonTip(5000,"SkaffaCast PS3 Edition",message,Forms.ToolTipIcon.Warning);
+        if(inTray&&tray!=null)tray.ShowBalloonTip(5000,"SkaffaCast PS3 Edition",Masked(message),Forms.ToolTipIcon.Warning);
     }
     internal void Toggle(bool automatic=false){
         if(!automatic)StopStartupRetry();
         if(server!=null){
             if(automatic)return;
-            server.Dispose();server=null;State();Observe();Message(L.T("stopped"));
+            server.Dispose();server=null;HideAddresses();State();Observe();Message(L.T("stopped"));
             if(!testing)traffic.Save(TotalsPath);
             PromptUpdate();return;
         }
@@ -137,12 +138,13 @@ internal partial class Interface {
         }
         if(!lib.Items.Any(x=>x.Shareable)){StartupIssue(L.T("needFiles"),false);return;}
         try{
-            var srv=new Server(lan,ip,lib.Uuid,lib.HD,Logo(),Later){Meter=traffic,Accelerate=lib.Accelerate,GpuEncoder=lib.GpuEncoder};
+            var srv=new Server(lan,ip,lib.Uuid,lib.HD,Logo(),Later){Meter=traffic,Options=lib.Options,Accelerate=lib.Accelerate,GpuEncoder=lib.GpuEncoder};
+            srv.Control=(id,favorite)=>window.Dispatcher.BeginInvoke(new Action(()=>{if(!closing&&server==srv&&!busy)ChangeFlag(id,favorite);}));
             srv.Start(lib.Items);server=srv;lib.Network=lan.Name;StopStartupRetry();Save();
             Message(L.T("openPS3"));
         }catch(Exception ex){
             if(automatic)StartupIssue(L.T("port"),false);
-            else MessageBox.Show(window,L.T("port")+"\n\n"+ex.Message,L.T("failed"));
+            else MessageBox.Show(window,L.T("port")+"\n\n"+Masked(ex.Message),L.T("failed"));
         }
         State();
     }

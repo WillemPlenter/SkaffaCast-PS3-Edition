@@ -268,6 +268,7 @@ internal partial class Checks {
         TestPreferences();
         TestUpdates();
         TestSix();
+        V2();
     }
 }
 }

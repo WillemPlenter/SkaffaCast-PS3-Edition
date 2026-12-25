@@ -1,4 +1,4 @@
-﻿SkaffaCast 1.6.1   |   Broncode voor Windows x64
+﻿SkaffaCast 2.0.0   |   Broncode voor Windows x64
 
 Uitpakken in een aparte map. Bouwen met de .NET Framework 4.8-compiler
 en WPF. Start in deze map vanuit PowerShell het volgende commando.
@@ -50,6 +50,12 @@ Copy-Item 'sample.nl.srt' 'Avond aan zee.nl.srt'
 .\ffmpeg.exe -v error -i 'Avond aan zee.mkv' -f s16le -ar 48000 -ac 1 -i blank.pcm -f s16le -ar 48000 -ac 2 -i blank.pcm -map 0:v -map 1:a -map 2:a -map 0:s -metadata:s:a:0 language=nld -metadata:s:a:1 language=eng -c copy multiaudio.mkv
 .\ffmpeg.exe -v error -i multiaudio.mkv -map 0:v:0 -map 0:a:1 -c:v copy -c:a aac -metadata:s:a:0 language=eng single.mp4
 .\ffmpeg.exe -y -v error -i multiaudio.mkv -i test.sup -map 0:v:0 -map 0:a:0 -map 1:s:0 -c:v copy -c:a ac3 -b:a 384k -ac 6 -c:s copy test-surround.mkv
+.\ffmpeg.exe -y -v error -f lavfi -i "testsrc2=size=480x270:rate=24000/1001:duration=8" -an -c:v libx264 -preset ultrafast -pix_fmt yuv420p buffer.mkv
+if($LASTEXITCODE){throw 'buffer mkv'}
+.\ffmpeg.exe -y -v error -stream_loop 8 -i "multiaudio.mkv" -t 18 -map 0:v:0 -map 0:a:0 -map 0:s:0 -c copy "buffer-hd.mkv"
+if($LASTEXITCODE){throw 'buffer HD mkv'}
+# Optioneel, voeg de 50 seconden lange pauzetest toe
+Set-Content -LiteralPath 'pause-test.flag' -Value 'true'
 .\build.ps1 -Test
 Start-Process -FilePath '.\SkaffaCastTests.exe' -WorkingDirectory $pwd -ArgumentList '--test' -PassThru -Wait -WindowStyle Hidden
 Get-Content results.txt

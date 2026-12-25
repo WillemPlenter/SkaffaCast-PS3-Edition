@@ -30,16 +30,17 @@ internal partial class Checks {
         Check(failed,name);
     }
     static void TestUpdates(){
-        var v=new Version(1,10,0);
+        var v=new Version(2,10,0);
         var expected=new Release{Version=v};
         byte[] bytes=Encoding.UTF8.GetBytes("test zip");
         string digest;
         using(var hash=SHA256.Create())digest=BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
-        string json=@"{'draft':false,'prerelease':false,'tag_name':'v1.10.0','assets':[{'name':'"+expected.FileName+"','size':8,'state':'uploaded','digest':'sha256:"+digest+"','browser_download_url':'"+expected.Url+"'}]}";
+        string json=@"{'body':'## Added\n- A test item\n## Fixed\n- B','draft':false,'prerelease':false,'tag_name':'v2.10.0','assets':[{'name':'"+expected.FileName+"','size':8,'state':'uploaded','digest':'sha256:"+digest+"','browser_download_url':'"+expected.Url+"'}]}";
         json=json.Replace('\'','"');
         var release=ParseTest(json);
+        Check(release.Notes.Contains("## Fixed")&&release.Notes.Contains("A test item"),"read complete release notes from mock GitHub");
         Check(release.Version==v&&release.Digest==digest,"numeric update ordering and GitHub asset metadata");
-        Check(ParseTest(json.Replace("1.10.0",Release.Installed.ToString()))==null&&ParseTest(json.Replace("1.10.0","1.5.0"))==null,"no offer for same or older version");
+        Check(ParseTest(json.Replace("2.10.0",Release.Installed.ToString()))==null&&ParseTest(json.Replace("2.10.0","1.5.0"))==null,"no offer for same or older version");
         Check(ParseTest(json.Replace("false","true"))==null,"exclude drafts and prereleases");
         Reject(()=>ParseTest(json.Replace("sha256:","")),"require SHA-256");
         Reject(()=>ParseTest(json.Replace("github.com","example.org")),"reject wrong repo URL");
@@ -101,7 +102,7 @@ internal partial class Checks {
         box.IsChecked=true;Click(ui,"Apply");
         Until(()=>ui.Find<StackPanel>("UpdatePanel").Visibility==Visibility.Visible,"show update after onboarding");
         Check(saved==Startup.Command(Installer.Exe)&&writes==1&&saved.EndsWith("\" --startup"),"startup quotes the current app path");
-        Check(ui.Find<Button>("Apply").IsEnabled&&ui.Find<TextBlock>("UpdateTitle").Text.Contains("1.10.0"),"offer new release for explicit installation");
+        Check(ui.Find<Button>("Apply").IsEnabled&&ui.Find<TextBlock>("UpdateTitle").Text.Contains("2.10.0"),"offer new release for explicit installation");
         Click(ui,"Back");Click(ui,"Settings");box.IsChecked=false;Click(ui,"Back");
         Check(ui.startup.Enabled&&writes==1,"cancel startup change");
         Click(ui,"Settings");box.IsChecked=false;Click(ui,"Apply");

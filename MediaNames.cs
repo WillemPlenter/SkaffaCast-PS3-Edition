@@ -10,6 +10,22 @@ namespace SkaffaCast {
 internal static class MediaNames {
     static readonly Regex Breaks=new Regex(@"[^\p{L}\p{N}]+",RegexOptions.Compiled);
     static readonly Regex Episode=new Regex(@"(?<![\p{L}\p{N}])(?:(?:season|seizoen|s)[ ._-]*(?<s>\d{1,3})[ ._-]*(?:episode|aflevering|ep|e)[ ._-]*|(?<s>\d{1,3})x)(?<e>\d{1,4})(?!\d|e\d)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant|RegexOptions.Compiled);
+    static readonly Regex Technical=new Regex(@"(?i)(?:^|[\s\[\(\-])(?:\d{3,4}[ip]\b|[248]k\b|blu[ -]?ray|web[ .-]?(?:dl|rip)|hdtv|b[dr]rip|dvdrip|x26[45]|h[ .]?26[45]|hevc|hdr10?|dts|aac|ac3|remux)\b.*");
+    internal static string Clean(string name){
+        var nice=Technical.Replace(Regex.Replace(name,@"[._\s]+"," "),"").Trim(' ','-','[');
+        return nice.Length==0?name:nice;
+    }
+    internal static bool Series(Track file,out string name,out int season,out int episode){
+        var m=Episode.Match(file.Title);season=episode=0;name="";
+        if(!m.Success||!Int32.TryParse(m.Groups["s"].Value,out season)||!Int32.TryParse(m.Groups["e"].Value,out episode))return false;
+        name=Clean(file.Title.Substring(0,m.Index).Trim(' ','.','_','-'));
+        if(name.Length==0){
+            var dir=new DirectoryInfo(file.Location);
+            if(dir.Parent!=null&&Regex.IsMatch(dir.Name,@"(?i)^(season|seizoen|s)[ ._-]*\d+$"))dir=dir.Parent;
+            name=Clean(dir.Name);
+        }
+        return name.Length>0;
+    }
     internal static string Words(string text){
         return Breaks.Replace(text.Normalize(NormalizationForm.FormKC).ToLowerInvariant()," ").Trim();
     }

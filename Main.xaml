@@ -120,7 +120,7 @@
      <Border BorderBrush="#303747" BorderThickness="0,1,0,0" Padding="12,13,0,1" Margin="0,10,0,0">
       <StackPanel><TextBlock Name="FF" Foreground="{DynamicResource mint}" FontSize="13"/><TextBlock Name="Quality" Margin="0,4,0,0" Foreground="{StaticResource soft}" FontSize="12"/></StackPanel>
      </Border>
-     <TextBlock FontSize="12" Foreground="#A2AFC3" Margin="12,10,0,0">Made By <Run FontWeight="SemiBold" Foreground="#E8F0FF">SkaffaWilly</Run></TextBlock>
+     <Button Name="Creator" Background="Transparent" Margin="0,7,0,0" Padding="0,4" ToolTip="https://skaffawilly.nl/"><TextBlock FontSize="11" Foreground="{StaticResource soft}">Made By <Run FontWeight="SemiBold" Foreground="{DynamicResource mint}">Skaffawilly.nl</Run></TextBlock></Button>
     </StackPanel><Grid/>
    </DockPanel>
   </Border>
@@ -133,22 +133,25 @@
      <Button Name="Files" Style="{StaticResource primary}"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" Margin="0,0,9,0" VerticalAlignment="Center"/><TextBlock Text="{DynamicResource files}"/></StackPanel></Button>
     </StackPanel>
    </Grid>
-   <Border Name="Hero" Grid.Row="1" CornerRadius="14" Margin="0,22,0,22" BorderBrush="#314558" BorderThickness="1" Height="123">
+   <Border Name="Hero" Grid.Row="1" CornerRadius="14" Margin="0,16,0,16" BorderBrush="#314558" BorderThickness="1" Height="136">
     <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.3"><GradientStop Color="#193443"/><GradientStop Color="#172B4C" Offset=".55"/><GradientStop Color="#282641" Offset="1"/></LinearGradientBrush></Border.Background>
     <Grid>
      <Viewbox Name="WaveView" Stretch="Fill" Margin="285,0,10,0" ClipToBounds="True"><Canvas Name="Waves" Width="520" Height="120"/></Viewbox>
      <StackPanel Margin="23,0,190,0" VerticalAlignment="Center">
       <StackPanel Name="Idle" Orientation="Horizontal"><Ellipse Name="Lamp" Width="9" Height="9" Fill="#A2AFC3" Margin="0,1,9,0"/><TextBlock Name="State" Text="{DynamicResource inactive}" FontSize="20" FontWeight="SemiBold"/></StackPanel>
       <StackPanel Name="Playing" Visibility="Collapsed">
-       <TextBlock Name="NowLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource mint}" TextTrimming="CharacterEllipsis"/>
+       <DockPanel><TextBlock Name="PlayClock" DockPanel.Dock="Right" FontSize="12" Margin="7,0,0,0" Foreground="{DynamicResource mint}" FontWeight="SemiBold"/><TextBlock Name="NowLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource mint}" TextTrimming="CharacterEllipsis"/></DockPanel>
+       <ProgressBar Name="Timeline" Maximum="1" Height="3" Margin="0,6,0,1" Foreground="{DynamicResource mint}" Background="#323A51" BorderThickness="0" Visibility="Collapsed"/>
        <TextBlock Name="NowTitle" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
       </StackPanel>
       <TextBlock Name="Address" Margin="0,6,0,0" Foreground="#C5D2E0" TextTrimming="CharacterEllipsis"/>
       <TextBlock Name="Scope" FontSize="12" Margin="0,4,0,0" Foreground="#ACBDCB" TextTrimming="CharacterEllipsis"/>
      </StackPanel>
-     <Button Name="Start" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,22,0" Background="#F1F4FF" Foreground="#172434" MinWidth="152" Padding="12,12">
+     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,22,0"><Button Name="Start" HorizontalAlignment="Center" Background="#F1F4FF" Foreground="#172434" MinWidth="152" Padding="12,12">
       <StackPanel Orientation="Horizontal"><TextBlock Name="Play" Text="&#xE768;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock Name="ActionText" Text="{DynamicResource start}"/></StackPanel>
      </Button>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0"><Button Name="HostEye" ToolTip="{DynamicResource hostEye}" Background="#80223146" Padding="8,4" Margin="3,0" MinWidth="60"><StackPanel Orientation="Horizontal"><TextBlock Name="HostEyeIcon" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/><TextBlock Text="PC" FontSize="12" Margin="6,0,0,0"/></StackPanel></Button><Button Name="PsEye" ToolTip="{DynamicResource psEye}" Background="#80223146" Padding="8,4" Margin="3,0" MinWidth="60"><StackPanel Orientation="Horizontal"><TextBlock Name="PsEyeIcon" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/><TextBlock Text="PS3" FontSize="12" Margin="6,0,0,0"/></StackPanel></Button></StackPanel>
+     </StackPanel>
     </Grid>
    </Border>
    <StackPanel Grid.Row="2" Margin="0,0,0,13">
@@ -165,11 +168,13 @@
     <TextBlock Name="Summary" Foreground="{StaticResource soft}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,6,0"/>
    </DockPanel>
    <Border Name="Stats" Visibility="Collapsed" Margin="0,12,0,0" Background="{DynamicResource surface}" BorderBrush="#2D394C" BorderThickness="1" CornerRadius="9" Padding="5,8" ToolTip="{DynamicResource usageTip}">
-    <UniformGrid Columns="5"><StackPanel Margin="9,0,3,0"><TextBlock Text="CPU" FontSize="12" Foreground="{StaticResource soft}" TextTrimming="CharacterEllipsis"/><TextBlock Name="Cpu" Margin="0,2,0,0" Foreground="{DynamicResource mint}" FontSize="15" FontWeight="SemiBold"/></StackPanel>
+    <StackPanel><UniformGrid Columns="5"><StackPanel Margin="9,0,3,0"><TextBlock Text="CPU" FontSize="12" Foreground="{StaticResource soft}" TextTrimming="CharacterEllipsis"/><TextBlock Name="Cpu" Margin="0,2,0,0" Foreground="{DynamicResource mint}" FontSize="15" FontWeight="SemiBold"/></StackPanel>
 <StackPanel Margin="9,0,3,0"><TextBlock Text="RAM" FontSize="12" Foreground="{StaticResource soft}" TextTrimming="CharacterEllipsis"/><TextBlock Name="Ram" Margin="0,2,0,0" Foreground="{DynamicResource mint}" FontSize="15" FontWeight="SemiBold"/></StackPanel>
 <StackPanel Margin="9,0,3,0"><TextBlock Text="{DynamicResource liveRate}" FontSize="12" Foreground="{StaticResource soft}" TextTrimming="CharacterEllipsis"/><TextBlock Name="Rate" Margin="0,2,0,0" Foreground="{DynamicResource mint}" FontSize="15" FontWeight="SemiBold"/></StackPanel>
 <StackPanel Margin="9,0,3,0"><TextBlock Text="{DynamicResource sessionData}" FontSize="12" Foreground="{StaticResource soft}" TextTrimming="CharacterEllipsis"/><TextBlock Name="Session" Margin="0,2,0,0" Foreground="{DynamicResource mint}" FontSize="15" FontWeight="SemiBold"/></StackPanel>
 <StackPanel Margin="9,0,3,0"><TextBlock Text="{DynamicResource totalData}" FontSize="12" Foreground="{StaticResource soft}" TextTrimming="CharacterEllipsis"/><TextBlock Name="Total" Margin="0,2,0,0" Foreground="{DynamicResource mint}" FontSize="15" FontWeight="SemiBold"/></StackPanel></UniformGrid>
+     <TextBlock Name="Health" Margin="9,7,5,0" TextWrapping="Wrap" Foreground="{StaticResource soft}" FontSize="12" Visibility="Collapsed"/>
+    </StackPanel>
    </Border>
    </StackPanel>
    <Border Grid.Row="3" Background="{DynamicResource surface}" BorderThickness="1" BorderBrush="#293347" CornerRadius="12" Padding="7,0,7,5">
@@ -185,7 +190,8 @@
         <Grid ToolTip="{Binding FileName}"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="77"/><ColumnDefinition Width="82"/><ColumnDefinition Width="116"/></Grid.ColumnDefinitions>
          <Grid Margin="0,0,12,0">
           <Border CornerRadius="7" HorizontalAlignment="Left" VerticalAlignment="Center" Width="37" Height="37" Background="#273148"><TextBlock FontFamily="Segoe MDL2 Assets" Text="{Binding Glyph}" Foreground="{Binding Color}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-          <StackPanel Margin="50,0,0,0"><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/><TextBlock FontSize="12" Margin="0,2,0,0" Text="{Binding Location}" TextTrimming="CharacterEllipsis" Foreground="#91A2BA"/></StackPanel>
+          <Image Source="{Binding ImageFile}" Width="37" Height="40" Stretch="UniformToFill" HorizontalAlignment="Left"/>
+          <StackPanel Margin="50,0,0,0"><DockPanel><TextBlock Text="{Binding Badge}" Foreground="{DynamicResource mint}"/><TextBlock Text="{Binding DisplayTitle}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/></DockPanel><TextBlock FontSize="12" Margin="0,2,0,0" Text="{Binding Location}" TextTrimming="CharacterEllipsis" Foreground="#91A2BA"/></StackPanel>
          </Grid>
          <TextBlock Grid.Column="1" Text="{Binding Format}" VerticalAlignment="Center" FontSize="13" Foreground="#BBC6D8"/>
          <TextBlock Grid.Column="2" Text="{Binding Size}" VerticalAlignment="Center" FontSize="13" Foreground="#BBC6D8"/>
@@ -206,13 +212,15 @@
    </Border>
    <Grid Grid.Row="4" Name="Commands" Margin="0,13,0,0" Visibility="Collapsed">
     <TextBlock Name="Selected" Foreground="{StaticResource soft}" VerticalAlignment="Center" FontSize="13"/>
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Right"><StackPanel Orientation="Horizontal">
+     <Button Name="Star" ToolTip="{DynamicResource favorites}" Margin="0,0,6,0" Padding="9,6" FontSize="16"/>
+     <Button Name="Done" ToolTip="{DynamicResource watched}" Margin="0,0,6,0" Padding="9,6" FontSize="16"/>
      <Button Name="Sound" Content="{DynamicResource audio}" Margin="0,0,7,0" Padding="11,8" Background="{DynamicResource nav}" Foreground="{DynamicResource mint}"/>
      <Button Name="Subs" Background="{DynamicResource nav}" Foreground="{DynamicResource mint}" Padding="12,8" Margin="0,0,9,0" ToolTip="{DynamicResource subHint}"><StackPanel Orientation="Horizontal"><TextBlock Text="CC" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,7,0"/><TextBlock Text="{DynamicResource subs}"/></StackPanel></Button>
      <Button Name="Mode" Content="{DynamicResource mode}" Padding="9,8" Margin="0,0,7,0" ToolTip="{DynamicResource modeHint}"/>
      <Button Name="Convert" Content="{DynamicResource copy}" Padding="9,8" Margin="0,0,7,0" ToolTip="{DynamicResource copyHint}"/>
      <Button Name="Remove" Content="{DynamicResource remove}" Padding="10,8" Foreground="#FFB7B6" ToolTip="{DynamicResource removeHint}"/>
-    </StackPanel>
+    </StackPanel></Viewbox>
    </Grid>
    <DockPanel Grid.Row="5" Margin="1,14,0,0">
     <Button Name="Cancel" Content="{DynamicResource cancel}" DockPanel.Dock="Right" Visibility="Collapsed" Padding="10,3"/>
@@ -220,14 +228,47 @@
    </DockPanel>
   </Grid>
   <Grid Grid.ColumnSpan="2" Background="#B5090C14" Name="Overlay" Visibility="Collapsed">
-   <Border Width="586" Background="{DynamicResource modal}" BorderBrush="#354359" BorderThickness="1" Padding="24,19" CornerRadius="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+   <Border Width="600" Margin="0,10,0,10" Background="{DynamicResource modal}" BorderBrush="#354359" BorderThickness="1" Padding="24,19" CornerRadius="16" HorizontalAlignment="Center" VerticalAlignment="Center">
     <ScrollViewer Name="DialogScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
     <StackPanel>
      <TextBlock Name="DialogTitle" FontSize="23" FontWeight="SemiBold" Margin="0,0,0,12"/>
-     <UniformGrid Name="SettingsTabs" Columns="2" Margin="0,0,0,14" Visibility="Collapsed">
+     <UniformGrid Name="SettingsTabs" Columns="3" Margin="0,0,0,14" Visibility="Collapsed">
       <Button Name="GeneralTab" Content="{DynamicResource general}" Margin="0,0,4,0" Padding="5,8"/>
       <Button Name="PersonalTab" Content="{DynamicResource personal}" Margin="4,0,0,0" Padding="5,8"/>
+      <Button Name="AdvancedTab" Content="{DynamicResource advanced}" Margin="6,0,0,0" Padding="4,8"/>
      </UniformGrid>
+     <StackPanel Name="Advanced" Visibility="Collapsed">
+      <TextBlock Name="AdvLock" Foreground="#FFCA7D" Text="{DynamicResource lock}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+      <StackPanel Name="AdvOptions">
+      <TextBlock Text="{DynamicResource playback}" FontWeight="SemiBold" Foreground="{DynamicResource mint}" FontSize="16" Margin="0,14,0,6"/>
+      <DockPanel Margin="0,4,10,5"><ComboBox Name="Profile" DockPanel.Dock="Right" Width="220" Padding="6,4" AutomationProperties.Name="{DynamicResource profile}"><ComboBoxItem Content="{DynamicResource profileAuto}"/><ComboBoxItem Content="{DynamicResource wifiProfile}"/><ComboBoxItem Content="{DynamicResource balanced}"/><ComboBoxItem Content="{DynamicResource maxQuality}"/><ComboBoxItem Content="{DynamicResource custom}"/></ComboBox><TextBlock Text="{DynamicResource profile}" TextWrapping="Wrap" Margin="0,0,8,0" VerticalAlignment="Center"/></DockPanel>
+      <DockPanel Margin="0,4,10,5"><ComboBox Name="Mbps" DockPanel.Dock="Right" Width="220" Padding="6,4" AutomationProperties.Name="{DynamicResource peakRate}"></ComboBox><TextBlock Text="{DynamicResource peakRate}" TextWrapping="Wrap" Margin="0,0,8,0" VerticalAlignment="Center"/></DockPanel>
+      <DockPanel Margin="0,4,10,5"><ComboBox Name="Prebuffer" DockPanel.Dock="Right" Width="220" Padding="6,4" AutomationProperties.Name="{DynamicResource prebuffer}"></ComboBox><TextBlock Text="{DynamicResource prebuffer}" TextWrapping="Wrap" Margin="0,0,8,0" VerticalAlignment="Center"/></DockPanel>
+      <TextBlock Foreground="{StaticResource soft}" Text="{DynamicResource bufferTip}" FontSize="12" TextWrapping="Wrap" Margin="0,4,14,5"/>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="NativeFps" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource nativeRate}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource nativeRate}"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="FastWrap" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource remux}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource remux}"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="AccelRead" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource hwRead}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource hwRead}"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="Awake" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource stayAwake}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource stayAwake}"/></DockPanel>
+      <TextBlock Text="{DynamicResource library}" FontWeight="SemiBold" Foreground="{DynamicResource mint}" FontSize="16" Margin="0,14,0,6"/>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="SmartView" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource smartView}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource smartView}"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="Tidy" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource tidy}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource tidy}"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="Artwork" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource artwork}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource artwork}"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="Journal" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource history}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource history}"/></DockPanel>
+      <TextBlock Foreground="{StaticResource soft}" Text="{DynamicResource estimateTip}" FontSize="12" TextWrapping="Wrap" Margin="0,4,14,5"/>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="OnConsole" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource trackMenu}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource trackMenu}"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="Marks" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource chapters}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource chapters}"/></DockPanel>
+      <DockPanel Margin="0,4,10,5"><ComboBox Name="Minutes" DockPanel.Dock="Right" Width="220" Padding="6,4" AutomationProperties.Name="{DynamicResource interval}"></ComboBox><TextBlock Text="{DynamicResource interval}" TextWrapping="Wrap" Margin="0,0,8,0" VerticalAlignment="Center"/></DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="MonitorFolders" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource monitorFolders}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource monitorFolders}"/></DockPanel>
+      <TextBlock Foreground="{StaticResource soft}" Text="{DynamicResource monitorTip}" FontSize="12" TextWrapping="Wrap" Margin="0,4,14,5"/>
+      <DockPanel Margin="0,4,10,0">
+       <StackPanel DockPanel.Dock="Right"><Button Name="RootAdd" Content="+" FontSize="16" Padding="12,4" ToolTip="{DynamicResource folder}"/><Button Name="RootDrop" Content="−" FontSize="16" Padding="12,4" Margin="0,4,0,0" ToolTip="{DynamicResource remove}"/></StackPanel>
+       <ListBox Name="Roots" Background="#121926" Foreground="White" Height="73" Margin="0,0,8,0" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+      </DockPanel>
+       <DockPanel Margin="1,8,10,5"><CheckBox DockPanel.Dock="Right" Name="Web" Template="{StaticResource Switch}" Cursor="Hand" AutomationProperties.Name="{DynamicResource webRemote}"/><TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,9,0" Text="{DynamicResource webRemote}"/></DockPanel>
+      <TextBlock Foreground="{StaticResource soft}" Text="{DynamicResource webTip}" FontSize="12" TextWrapping="Wrap" Margin="0,4,14,5"/>
+      </StackPanel>
+      <TextBlock Name="PairInfo" TextWrapping="Wrap" Foreground="{DynamicResource mint}" Margin="0,5,0,0"/>
+     </StackPanel>
      <StackPanel Name="MissingPanel" Visibility="Collapsed">
       <TextBlock Text="{DynamicResource missingHelp}" TextWrapping="Wrap" Foreground="{StaticResource soft}" Margin="0,0,0,14"/>
       <ListBox Name="MissingList" Height="245" Background="#101621" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -280,6 +321,10 @@
      </StackPanel>
      <StackPanel Name="UpdatePanel" Visibility="Collapsed">
       <TextBlock Name="Version" Foreground="{StaticResource soft}" FontSize="14" Margin="0,0,0,18"/>
+      <Border Background="{DynamicResource surface}" CornerRadius="9" Padding="12" Margin="0,0,0,14"><StackPanel>
+       <Expander Name="News" Foreground="{DynamicResource mint}" FontWeight="SemiBold"><TextBlock Name="Notes" TextWrapping="Wrap" Margin="0,8,0,1" FontWeight="Normal" Foreground="#EDF2FC" LineHeight="21"/></Expander>
+       <TextBlock Name="Snippet" Foreground="{StaticResource soft}" TextTrimming="CharacterEllipsis" Margin="3,5,0,0"/>
+      </StackPanel></Border>
       <Border Background="#122E40" CornerRadius="10" Padding="16">
        <StackPanel>
         <TextBlock Name="UpdateTitle" Foreground="{DynamicResource mint}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
@@ -359,9 +404,10 @@
      <StackPanel Name="Prefs">
       <Grid>
        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-       <StackPanel><TextBlock Text="{DynamicResource network}" FontWeight="SemiBold"/><ComboBox Name="Networks" Height="34" Padding="6" Margin="0,6,0,5"/></StackPanel>
-       <StackPanel Grid.Column="2"><TextBlock Text="{DynamicResource client}" FontWeight="SemiBold"/><TextBox Name="Client" Height="34" Padding="6" Margin="0,6,0,5"/></StackPanel>
+       <StackPanel><TextBlock Text="{DynamicResource network}" FontWeight="SemiBold"/><ComboBox Name="Networks" DisplayMemberPath="Label" Height="34" Padding="6" Margin="0,6,0,5"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="{DynamicResource client}" FontWeight="SemiBold"/><Grid><TextBox Name="Client" Height="34" Padding="6" Margin="0,6,0,5"/><Button Name="MaskClient" Content="{DynamicResource hiddenIp}" Margin="0,6,0,5" ToolTip="{DynamicResource psEye}" Padding="6" Height="34"/></Grid></StackPanel>
       </Grid>
+      <StackPanel Orientation="Horizontal" Margin="0,2,0,6"><Button Name="EditHost" ToolTip="{DynamicResource hostEye}" Background="#80223146" Padding="8,4" Margin="3,0" MinWidth="60"><StackPanel Orientation="Horizontal"><TextBlock Name="EditHostIcon" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/><TextBlock Text="PC" FontSize="12" Margin="6,0,0,0"/></StackPanel></Button><Button Name="EditPs" ToolTip="{DynamicResource psEye}" Background="#80223146" Padding="8,4" Margin="3,0" MinWidth="60"><StackPanel Orientation="Horizontal"><TextBlock Name="EditPsIcon" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center"/><TextBlock Text="PS3" FontSize="12" Margin="6,0,0,0"/></StackPanel></Button></StackPanel>
       <TextBlock Text="{DynamicResource access}" Foreground="{StaticResource soft}" FontSize="13" TextWrapping="Wrap"/>
       <TextBlock Text="{DynamicResource quality}" Margin="0,9,0,0" FontWeight="SemiBold"/>
       <ComboBox Name="Resolution" Padding="7" Margin="0,5,0,0"><ComboBoxItem Content="{DynamicResource sd}"/><ComboBoxItem Content="{DynamicResource hd}"/></ComboBox>
@@ -384,7 +430,7 @@
       <TextBlock Name="Lock" Foreground="#FFCA7D" Margin="0,5,0,0" TextWrapping="Wrap"/>
      </StackPanel>
      <TextBlock Name="Guide" TextWrapping="Wrap" LineHeight="22" Foreground="#D1D9E7"/>
-     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,13,0,0"><Button Name="Back" Content="{DynamicResource back}" Margin="0,0,10,0"/><Button Name="Apply" Content="{DynamicResource save}" Style="{StaticResource primary}"/></StackPanel>
+     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,13,0,0"><Button Name="Back" Content="{DynamicResource back}" Margin="0,0,10,0"/><Button Name="Apply" MinWidth="118" Content="{DynamicResource save}" Style="{StaticResource primary}"/></StackPanel>
     </StackPanel>
     </ScrollViewer>
    </Border>

@@ -17,7 +17,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("SkaffaCast")]
 [assembly: AssemblyCompany("SkaffaWilly")]
 [assembly: AssemblyDescription("Made By SkaffaWilly")]
-[assembly: AssemblyVersion("1.6.1.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
 namespace SkaffaCast {
 internal class Program {
     [STAThread] public static int Main(string[] args){
@@ -27,7 +27,7 @@ internal class Program {
             Taskbar.IdentifyProcess();
             var app=new Application();
 #if TEST
-            if(test){Checks.Run();return 0;}
+            if(test){if(args.Contains("--only-v2"))Checks.V2();else Checks.Run();return 0;}
 #else
             if(test)return 1;
 #endif
@@ -78,7 +78,7 @@ internal partial class Interface {
     Button B(string id){return Find<Button>(id);}
     RadioButton R(string id){return Find<RadioButton>(id);}
     void Show(string id,bool yes){Find<UIElement>(id).Visibility=yes?Visibility.Visible:Visibility.Collapsed;}
-    void Message(string txt){T("Message").Text=txt;T("Message").ToolTip=txt;}
+    internal void Message(string txt){rawMessage=txt;DrawMessage();}
     void Later(string txt){window.Dispatcher.BeginInvoke(new Action(()=>{if(!busy&&server!=null)Message(txt);}));}
     public Interface(bool test){
         if(test){path=Path.GetFullPath("test-ui.xml");Caption.Cache=Path.GetFullPath("test-cache");}
@@ -104,7 +104,7 @@ internal partial class Interface {
             var oldPath=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"LumenPS3","bibliotheek.xml");
             lib.Load(!File.Exists(path)&&File.Exists(oldPath)?oldPath:path);
         }
-        SetupLanguages();SetupCaptions();SetupUpdates(test);SetupAppearance();SetupMonitor(test);SetupMissing();SetupGpu();
+        SetupLanguages();SetupCaptions();SetupUpdates(test);SetupAppearance();SetupMonitor(test);SetupMissing();SetupGpu();SetupV2();
         B("Sound").Click+=(s,e)=>OpenAudio();
         B("AudioReset").Click+=(s,e)=>ApplyAudio(true);
         ReloadNetworks();
@@ -153,7 +153,8 @@ internal partial class Interface {
             if(subJob!=null)subJob.Cancel();
             if(busy){e.Cancel=true;if(cancel!=null){cancel.Cancel();Message(L.T("stopping"));}return;}
             closing=true;CancelGpuCheck();checkCancel.Cancel();if(scanJob!=null)scanJob.Cancel();
-            if(scanDirty)Save();
+            if(lib.Options.History)foreach(var play in traffic.Active)SavePosition(play);
+            if(scanDirty||lib.Options.History&&dirtyIndex)Save();
             if(server!=null)server.Dispose();
             ShutdownDesktop();
         };
@@ -161,7 +162,7 @@ internal partial class Interface {
         State();Refresh();Message(L.T("privacy"));
     }
     void ReloadNetworks(){
-        var list=NetworkSource();networks.ItemsSource=list;networks.SelectedItem=list.FirstOrDefault(x=>x.Name==lib.Network)??list.FirstOrDefault();
+        var list=NetworkSource();foreach(var entry in list)entry.Reveal=showHost;networks.ItemsSource=list;networks.SelectedItem=list.FirstOrDefault(x=>x.Name==lib.Network)??list.FirstOrDefault();
     }
     void Save(){
         try{lib.Save(path);}catch(Exception e){MessageBox.Show(window,L.T("saveFail")+"\n"+e.Message,"SkaffaCast");}
@@ -169,6 +170,7 @@ internal partial class Interface {
     bool DialogOpen(){return Find<Grid>("Overlay").Visibility==Visibility.Visible;}
     void CloseDialog(){
         if(installing){CancelDownload();return;}
+        B("Apply").MinWidth=92;
         CancelGpuCheck();updatesOpen=false;Show("UpdatePanel",false);
         if(subJob!=null)subJob.Cancel();
         if(preparing)return;
@@ -196,7 +198,7 @@ internal partial class Interface {
         Find<CheckBox>("Gpu").IsChecked=lib.Accelerate;
         Find<ComboBox>("GpuChoice").SelectedIndex=GpuOptions.Index(lib.GpuEncoder);
         UpdateGpuPanel();
-        client.Text=lib.Client;res.SelectedIndex=lib.HD?1:0;
+        client.Text=lib.Client;ReadV2(settings);res.SelectedIndex=lib.HD?1:0;
         Find<StackPanel>("Prefs").IsEnabled=server==null;
         T("Lock").Text=server!=null?L.T("lock"):"";
         B("Apply").Content=settings?L.T("save"):L.T("close");
@@ -232,8 +234,7 @@ internal partial class Interface {
         T("ActionText").Text=on?L.T("stop"):L.T("start");
         T("Play").Text=on?"\uE71A":"\uE768";
         Find<System.Windows.Shapes.Ellipse>("Lamp").Fill=new SolidColorBrush(on?Color.FromRgb(104,231,195):Color.FromRgb(156,174,197));
-        T("Address").Text=lan==null?L.T("noNet"):lan.ToString();
-        T("Scope").Text=lib.Client==""?L.T("scope"):L.F("only",lib.Client);
+        DrawAddresses();
         T("Quality").Text=L.T("video")+"   •   "+(lib.HD?"1080p":"720p");
     }
     internal void Refresh(){
@@ -254,6 +255,7 @@ internal partial class Interface {
         Show("Commands",n>0&&!busy);
         T("Selected").Text=n>1?L.F("selected",n):"";
         var t=rows.SelectedItem as Track;
+        SelectionFlags(t,n);
         B("Convert").IsEnabled=n==1&&t!=null&&Converter.Available&&t.Shareable&&!(NeedsScan(t)&&(scanningMovie==t||pending.Contains(t)));
         Show("Subs",n==1&&t!=null&&!t.Music&&!t.Missing);
         Show("Sound",n==1&&t!=null&&!t.Music&&!t.Missing);
@@ -282,10 +284,11 @@ internal partial class Interface {
             var map=lib.Items.ToDictionary(x=>x.FileName,StringComparer.OrdinalIgnoreCase);
             int added=0;
             foreach(var t in batch.Items){
+                t.Pretty=lib.Options.Clean;lib.Options.Ignore.Remove(t.Id);
                 Track old;
                 if(map.TryGetValue(t.FileName,out old)){
                     if(old.Stamp==t.Stamp&&old.Bytes==t.Bytes&&old.Sub.Ready&&(!old.Scanned||t.SidecarStamp==old.SidecarStamp))continue;
-                    t.Group=old.Group;t.ForceLive=old.ForceLive;
+                    t.Carry(old);t.Info=null;t.Group=old.Group;t.ForceLive=old.ForceLive;
                     if(old.Stamp==t.Stamp&&old.Bytes==t.Bytes){
                         if(old.ManualSub){t.ManualSub=true;t.Sub=old.Sub;}
                         t.SingleAudio=old.SingleAudio;t.ManualAudio=old.ManualAudio;t.AudioScanned=old.AudioScanned;t.AudioIndex=old.AudioIndex;t.AudioLanguage=old.AudioLanguage;
@@ -300,6 +303,7 @@ internal partial class Interface {
     void Remove(){
         var remove=new HashSet<Track>(rows.SelectedItems.Cast<Track>());
         if(remove.Count==0||busy)return;
+        foreach(var t in remove)if(lib.Options.Watch)lib.Options.Ignore.Add(t.Id);
         lib.Items.RemoveAll(remove.Contains);Update();Message(L.T("removed"));QueueEnglish();
     }
     async void MakeCopy(){

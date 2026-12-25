@@ -88,7 +88,7 @@ internal sealed class Caption {
         string bin=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"ffprobe.exe");
         if(!File.Exists(bin))throw new IOException(L.T("needProbe"));
         if(!Library.Safe(movie.FileName))throw new IOException(L.T("needVideo"));
-        return Run(bin,"-v error -show_entries stream=index,codec_type,codec_name,channels:stream_tags=title,language:stream_disposition=default,forced,hearing_impaired,visual_impaired,descriptions,comment -of xml"+Converter.Input+"\""+movie.FileName+"\"",cancel,25000);
+        return Run(bin,"-v error -show_entries stream=index,codec_type,codec_name,channels,pix_fmt,profile,level,width,height,avg_frame_rate,r_frame_rate,refs,field_order:format=duration,bit_rate:format_tags=artist,album,title:stream_tags=title,language:stream_disposition=default,forced,hearing_impaired,visual_impaired,descriptions,comment -of xml"+Converter.Input+"\""+movie.FileName+"\"",cancel,25000);
     }
     internal static List<Caption> ParseStreams(string xml){
         var list=new List<Caption>();int index=0;
